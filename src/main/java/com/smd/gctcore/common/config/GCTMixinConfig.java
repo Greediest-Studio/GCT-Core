@@ -54,6 +54,11 @@ public class GCTMixinConfig {
     @Config.RequiresMcRestart
     public static boolean enableJEIStartupOptimizations = true;
 
+    @Config.Comment({"是否跳过 HEI IngredientFilter.collapsedSize() 的全列表遍历计数，直接返回 size()",
+            "适用于关闭折叠分组时，消除 HEI 4.38+ 每帧绘制翻页按钮的无效遍历开销"})
+    @Config.Name("Enable HEI Collapsed Size Fast Path")
+    public static boolean enableHEICollapsedSizeCache = true;
+
     @Config.Comment({"是否禁用匠魂进化法杖右键的投射物属性"})
     @Config.Name("Enable Mixin")
     @Config.RequiresMcRestart

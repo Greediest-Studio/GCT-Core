@@ -10,6 +10,7 @@
   ],
   "client": [
     "MixinIngredientListBatchRenderer",
+    "MixinIngredientFilter",
     "MixinItemStackHelper",
     "MixinFluidStackHelper",
     "MixinJeiStarter",
