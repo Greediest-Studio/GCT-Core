@@ -24,6 +24,7 @@ import java.util.function.Predicate;
 public class ShadowberryCaveGenerator implements IWorldGenerator {
 
     private static final int TARGET_DIMENSION_ID = 42;
+    private static final ResourceLocation TARGET_BIOME_ID = new ResourceLocation("gct_additions", "reversed_forest");
     private static final int CHANCE = 200;
     private static final int MAX_GENERATION_Y = 39;
     private static final int MIN_GENERATION_Y = 8;
@@ -49,7 +50,8 @@ public class ShadowberryCaveGenerator implements IWorldGenerator {
 
         BlockPos pos = findPlacementPos(random, chunkX, chunkZ, candidate -> {
             Material material = world.getBlockState(candidate).getMaterial();
-            return !material.isLiquid() && material != Material.AIR;
+            return TARGET_BIOME_ID.equals(world.getBiome(candidate).getRegistryName())
+                    && !material.isLiquid() && material != Material.AIR;
         });
         if (pos == null) {
             return;
