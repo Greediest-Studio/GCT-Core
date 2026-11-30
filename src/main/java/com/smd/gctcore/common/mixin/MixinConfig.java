@@ -125,6 +125,9 @@ public class MixinConfig implements ILateMixinLoader {
                         && GCTMixinConfig.enableLostCitiesREIDFix);
         addMixinCFG("mixins.gctcore.netherex.json",
                 () -> modLoaded("netherex") && GCTMixinConfig.enableNetherExVillageDataNegativeCache);
+        addMixinCFG("mixins.gctcore.zenrecipereloading.json",
+                () -> modLoaded("zenrecipereloading") && modLoaded("bloodmagic")
+                        && GCTMixinConfig.enableZenRecipeReloadingBloodMagicFix);
     }
 
     @Override

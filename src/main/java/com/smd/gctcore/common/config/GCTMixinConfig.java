@@ -162,6 +162,12 @@ public class GCTMixinConfig {
     @Config.RequiresMcRestart
     public static boolean enableWorldEntitySpawnerLoadedChunkCheck = true;
 
+    @Config.Comment({"是否修复 ZenRecipeReloading 的血魔法（地狱火锻炉、炼金桌、血之祭坛）配方回滚",
+            "改为按本次新增的配方实例直接移除，避免 /ct reload 先清空 CrT 矿辞后再回滚时触发 OreDictionary.getOres(...).get(0) 越界或删除失败"})
+    @Config.Name("Enable ZenRecipeReloading BloodMagic Undo Fix")
+    @Config.RequiresMcRestart
+    public static boolean enableZenRecipeReloadingBloodMagicFix = true;
+
     static {
         ConfigAnytime.register(GCTMixinConfig.class);
     }
