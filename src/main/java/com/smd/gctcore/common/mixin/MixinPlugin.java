@@ -59,6 +59,10 @@ public class MixinPlugin implements IMixinConfigPlugin {
                 () -> GCTMixinConfig.enableWorldEntitySpawnerLoadedChunkCheck,
                 "world.MixinWorldEntitySpawner"
         );
+        addMixinGroup(
+                () -> GCTMixinConfig.enableClientCommandAutoCompleteFix,
+                "MixinClientCommandHandler"
+        );
     }
 
     private static boolean isKirinoScanPresent() {

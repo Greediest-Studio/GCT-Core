@@ -32,6 +32,7 @@
     "resources.MixinMinecraftResourceReload",
     "resources.MixinFMLClientHandlerResourceReload",
     "MixinPlayerControllerMP",
+    "MixinClientCommandHandler",
     "renderer.AccessorBufferBuilder",
     "renderer.MixinChunkRenderDispatcher"
   ]

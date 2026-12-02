@@ -168,6 +168,12 @@ public class GCTMixinConfig {
     @Config.RequiresMcRestart
     public static boolean enableZenRecipeReloadingBloodMagicFix = true;
 
+    @Config.Comment({"是否修复 ClientCommandHandler.autoComplete 在原位修改补全列表导致的崩溃",
+            "先将 getTabCompletions 返回的列表复制为可变 ArrayList 再格式化，避免 Cleanroom 实时补全或 Tab 补全时遇到不可变列表（如 /flarec）抛出 UnsupportedOperationException"})
+    @Config.Name("Enable ClientCommandHandler AutoComplete Fix")
+    @Config.RequiresMcRestart
+    public static boolean enableClientCommandAutoCompleteFix = true;
+
     static {
         ConfigAnytime.register(GCTMixinConfig.class);
     }
