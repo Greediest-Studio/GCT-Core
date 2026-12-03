@@ -35,6 +35,8 @@ import java.util.*;
  */
 public abstract class EntityCustomSpark extends Entity implements ISparkEntity {
 
+    public static final int MAX_SCAN_RANGE = 40;
+
     private static final String TAG_UPGRADE = "upgrade";
     private static final String TAG_INVIS = "invis";
 
@@ -60,6 +62,10 @@ public abstract class EntityCustomSpark extends Entity implements ISparkEntity {
 
     /** Scan range in blocks for finding other sparks */
     protected abstract int getScanRange();
+
+    public final int getSparkScanRange() {
+        return getScanRange();
+    }
 
     /** The item stack to drop when this spark dies */
     protected abstract ItemStack createSparkItem();
