@@ -2,7 +2,9 @@ package com.smd.gctcore.common.items;
 
 import baubles.api.BaubleType;
 import baubles.api.IBauble;
+import baubles.api.render.IRenderBauble;
 import com.smd.gctcore.Tags;
+import com.smd.gctcore.client.render.bauble.BirdOfEdwinRenderer;
 import com.smd.gctcore.misc.SoundRegistry;
 import net.minecraft.client.resources.I18n;
 import net.minecraft.client.util.ITooltipFlag;
@@ -26,8 +28,11 @@ import net.minecraftforge.fml.relauncher.SideOnly;
 import javax.annotation.Nullable;
 import java.util.List;
 
-@Optional.Interface(iface = "baubles.api.IBauble", modid = "baubles")
-public class BirdOfEdwin extends Item implements IBauble {
+@Optional.InterfaceList({
+        @Optional.Interface(iface = "baubles.api.IBauble", modid = "baubles"),
+        @Optional.Interface(iface = "baubles.api.render.IRenderBauble", modid = "baubles")
+})
+public class BirdOfEdwin extends Item implements IBauble, IRenderBauble {
 
     public BirdOfEdwin() {
         setRegistryName("bird_of_edwin");
@@ -56,6 +61,15 @@ public class BirdOfEdwin extends Item implements IBauble {
     @Optional.Method(modid = "baubles")
     public BaubleType getBaubleType(ItemStack itemstack) {
         return BaubleType.HEAD;
+    }
+
+    @Override
+    @SideOnly(Side.CLIENT)
+    @Optional.Method(modid = "baubles")
+    public void onPlayerBaubleRender(ItemStack stack, EntityPlayer player, RenderType type, float partialTicks) {
+        if (type == RenderType.BODY) {
+            BirdOfEdwinRenderer.render(stack, player);
+        }
     }
 
     @Override

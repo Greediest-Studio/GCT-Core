@@ -28,11 +28,8 @@ import com.smd.gctcore.common.tile.botania.TileGctManaPylon;
 import com.smd.gctcore.common.tile.botania.TileGctManaSpreader;
 import com.smd.gctcore.misc.BlockRegistry;
 import com.smd.gctcore.misc.ItemRegistry;
+import com.smd.gctcore.client.integration.astralsorcery.AstralSorceryClientModels;
 import com.smd.gctcore.misc.Mods;
-import com.smd.gctcore.common.integration.astralsorcery.AstralSorceryExpansion;
-import com.smd.gctcore.common.integration.astralsorcery.EternalCollectorCrystalTile;
-import com.smd.gctcore.client.integration.astralsorcery.EternalCollectorCrystalRenderer;
-import hellfirepvp.astralsorcery.client.util.item.ItemRenderRegistry;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockLeaves;
 import net.minecraft.client.renderer.block.model.ModelResourceLocation;
@@ -151,6 +148,8 @@ public class ClientProxy extends CommonProxy {
             registerItemModel(ItemRegistry.IMAGINATIVE_SNOWBALL);
             registerItemModel(ItemRegistry.CLOUD_SACRIFICIAL_EYE);
             registerItemModel(ItemRegistry.BIRD_OF_EDWIN);
+            ModelLoader.registerItemVariants(ItemRegistry.BIRD_OF_EDWIN,
+                    new ModelResourceLocation(new ResourceLocation(Tags.MOD_ID, "bird_of_edwin_cage"), "inventory"));
             registerItemModel(ItemRegistry.TIME_ADJUSTER);
             registerItemModel(ItemRegistry.DIAMOND_DUNGEON_KEY);
             registerItemModel(ItemRegistry.HIGHFIELD_GEM);
@@ -177,18 +176,9 @@ public class ClientProxy extends CommonProxy {
             YmirBlockModels.registerModels();
             registerSoulGemMeshModel();
             registerExtendedCraftingModels();
-            registerEternalAstralSorceryModels();
-        }
-
-        private static void registerEternalAstralSorceryModels() {
-            if (!Mods.AS.isLoading() || AstralSorceryExpansion.ETERNAL_CRYSTAL == null) return;
-            registerItemModel(AstralSorceryExpansion.ETERNAL_CRYSTAL);
-            registerItemModel(AstralSorceryExpansion.TUNED_ETERNAL_CRYSTAL);
-
-            EternalCollectorCrystalRenderer renderer = new EternalCollectorCrystalRenderer();
-            ItemRenderRegistry.register(
-                    Item.getItemFromBlock(AstralSorceryExpansion.ETERNAL_COLLECTOR_CRYSTAL), renderer);
-            ClientRegistry.bindTileEntitySpecialRenderer(EternalCollectorCrystalTile.class, renderer);
+            if (Mods.AS.isLoading()) {
+                AstralSorceryClientModels.registerModels();
+            }
         }
 
         @SubscribeEvent
