@@ -65,8 +65,6 @@ public class MixinConfig implements ILateMixinLoader {
                 () -> modLoaded("extratrees") && modLoaded("jei") && GCTMixinConfig.enableJEIStartupOptimizations);
         addMixinCFG("mixins.gctcore.tcomplement.jei.json",
                 () -> modLoaded("tcomplement") && modLoaded("jei") && GCTMixinConfig.enableJEIStartupOptimizations);
-        addMixinCFG("mixins.gctcore.thermalexpansion.jei.json",
-                () -> modLoaded("thermalexpansion") && modLoaded("jei") && GCTMixinConfig.enableJEIStartupOptimizations);
         addMixinCFG("mixins.gctcore.thermalexpansion.jei.categories.json",
                 () -> modLoaded("thermalexpansion") && modLoaded("jei"));
         addMixinCFG("mixins.gctcore.forestry.json", () -> modLoaded("forestry") && modLoaded("jei"));

@@ -4,5 +4,5 @@
   "package": "com.smd.gctcore.common.mixin.thermalexpansion",
   "compatibilityLevel": "JAVA_8",
   "refmap": "mixins.gctcore.refmap.json",
-  "client": ["MixinTransposerRecipeCategory", "TransposerIngredientsAccessor", "MixinTransposerRecipeLayout"]
+  "client": ["MixinTransposerRecipeCategory", "MixinTransposerRecipeCategoryFill"]
 }

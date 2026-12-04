@@ -1,7 +1,6 @@
 package com.smd.gctcore.common.mixin.hei;
 
 import com.smd.gctcore.common.integration.jei.HeiHashCacheHelper;
-import com.smd.gctcore.common.integration.jei.TransposerContainerCache;
 import com.smd.gctcore.common.integration.jei.TConMaterialRecipeIndex;
 import mezz.jei.api.IModPlugin;
 import mezz.jei.gui.textures.Textures;
@@ -26,7 +25,6 @@ public abstract class MixinJeiStarter {
     )
     private void gctcore$onJeiLoadStart(List<IModPlugin> plugins, Textures textures, boolean isReload, CallbackInfo ci) {
         HeiHashCacheHelper.beginLoad();
-        TransposerContainerCache.beginLoad();
         TConMaterialRecipeIndex.beginLoad();
     }
 
@@ -37,7 +35,6 @@ public abstract class MixinJeiStarter {
     )
     private void gctcore$onJeiLoadEnd(List<IModPlugin> plugins, Textures textures, boolean isReload, CallbackInfo ci) {
         HeiHashCacheHelper.endLoad();
-        TransposerContainerCache.endLoad();
         TConMaterialRecipeIndex.endLoad();
     }
 }
