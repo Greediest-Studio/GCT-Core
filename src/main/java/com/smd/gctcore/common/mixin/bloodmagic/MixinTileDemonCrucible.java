@@ -2,6 +2,7 @@ package com.smd.gctcore.common.mixin.bloodmagic;
 
 import WayofTime.bloodmagic.demonAura.WorldDemonWillHandler;
 import WayofTime.bloodmagic.soul.EnumDemonWillType;
+import WayofTime.bloodmagic.soul.IDemonWill;
 import WayofTime.bloodmagic.soul.IDemonWillConduit;
 import WayofTime.bloodmagic.soul.IDemonWillGem;
 import WayofTime.bloodmagic.soul.IDiscreteDemonWill;
@@ -9,12 +10,16 @@ import WayofTime.bloodmagic.tile.TileDemonCrucible;
 import WayofTime.bloodmagic.tile.TileInventory;
 import net.minecraft.inventory.ISidedInventory;
 import net.minecraft.item.ItemStack;
+import net.minecraft.util.EnumFacing;
 import net.minecraft.util.ITickable;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
+import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Constant;
+import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyConstant;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(TileDemonCrucible.class)
 public abstract class MixinTileDemonCrucible extends TileInventory implements ITickable, IDemonWillConduit, ISidedInventory {
@@ -87,6 +92,42 @@ public abstract class MixinTileDemonCrucible extends TileInventory implements IT
             drainGemWillToChunk(stack);
         } else if (stack.getItem() instanceof IDiscreteDemonWill) {
             drainDiscreteWillToChunk(stack);
+        } else if (stack.getItem() instanceof IDemonWill) {
+            gctcore$drainDemonWillToChunk(stack);
+        }
+    }
+
+    @Inject(method = "canInsertItem", at = @At("HEAD"), cancellable = true)
+    private void gctcore$allowDemonWillInsertion(int index, ItemStack stack, EnumFacing direction,
+            CallbackInfoReturnable<Boolean> cir) {
+        if (!stack.isEmpty() && stack.getItem() instanceof IDemonWill) {
+            cir.setReturnValue(index == 0 && getStackInSlot(0).isEmpty());
+        }
+    }
+
+    @Unique
+    private void gctcore$drainDemonWillToChunk(ItemStack stack) {
+        IDemonWill willItem = (IDemonWill) stack.getItem();
+        EnumDemonWillType type = willItem.getType(stack);
+        double remainingWill = willItem.getWill(type, stack);
+        if (remainingWill <= 0) {
+            setInventorySlotContents(0, ItemStack.EMPTY);
+            return;
+        }
+
+        double drainAmount = Math.min(remainingWill, newGemDrainRate);
+        double accepted = WorldDemonWillHandler.fillWillToMaximum(getWorld(), pos, type,
+                drainAmount, newMaxWill, false);
+        if (accepted > 0) {
+            double drained = willItem.drainWill(type, stack, accepted);
+            if (drained > 0) {
+                WorldDemonWillHandler.fillWillToMaximum(getWorld(), pos, type, drained, newMaxWill, true);
+                if (willItem.getWill(type, stack) <= 0) {
+                    setInventorySlotContents(0, ItemStack.EMPTY);
+                } else {
+                    markDirty();
+                }
+            }
         }
     }
 
