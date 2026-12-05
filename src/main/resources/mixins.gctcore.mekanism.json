@@ -11,12 +11,11 @@
     "MixinTileEntityDigitalMiner",
     "MixinTileComponentUpgrade",
     "MixinMekanismUtils",
-    "MixinTileEntityRestrictedTick",
-    "MixinMekanismQIOProcessing",
-    "MixinQIORecipeCatalogService"
+    "MixinTileEntityRestrictedTick"
   ],
   "server": [],
   "client": [
-    "MixinGuiDigitalMiner"
+    "MixinGuiDigitalMiner",
+    "MixinQIOProcessingJEI"
   ]
 }

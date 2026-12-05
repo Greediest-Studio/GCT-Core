@@ -8,6 +8,7 @@ import javax.annotation.Nullable;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
+import java.util.StringJoiner;
 
 @SortingIndex(9999)
 // must be > 1000 so we're after the srg transformer
@@ -31,7 +32,15 @@ public class MixinCore implements IFMLLoadingPlugin, IEarlyMixinLoader {
 
     @Override
     public void injectData(Map<String, Object> data) {
-
+        // QIO Processing is a separate Forge mod, even in Mekanism's All JAR.
+        StringJoiner states = new StringJoiner(";");
+        for (String entry : System.getProperty("fml.modStates", "").split("[;:]")) {
+            String state = entry.trim();
+            if (!state.isEmpty() && !state.startsWith("mekanismqioprocessing=")) {
+                states.add(state);
+            }
+        }
+        System.setProperty("fml.modStates", states.add("mekanismqioprocessing=false").toString());
     }
 
     @Override
