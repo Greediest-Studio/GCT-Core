@@ -2,6 +2,7 @@ package com.smd.gctcore.client.integration.astralsorcery;
 
 import com.smd.gctcore.Tags;
 import com.smd.gctcore.common.integration.astralsorcery.EternalCollectorCrystalTile;
+import hellfirepvp.astralsorcery.client.ClientScheduler;
 import hellfirepvp.astralsorcery.client.models.obj.OBJModelLibrary;
 import hellfirepvp.astralsorcery.client.util.RenderingUtils;
 import hellfirepvp.astralsorcery.client.util.TextureHelper;
@@ -31,12 +32,17 @@ public class EternalCollectorCrystalRenderer extends TileEntitySpecialRenderer<E
                        float partialTicks, int destroyStage, float alpha) {
         if (tile.doesSeeSky()) {
             long seed = 1553015L ^ tile.getPos().getX() ^ tile.getPos().getY() ^ tile.getPos().getZ();
+            boolean enhanced = tile.isEnhanced();
             Color color = tile.getConstellation() == null
                     ? EternalCrystalColor.COLOR
                     : tile.getConstellation().getConstellationColor();
+            long clientTick = ClientScheduler.getClientTick();
             RenderingUtils.renderLightRayEffects(x + 0.5, y + 0.5, z + 0.5, color, seed,
-                    Minecraft.getMinecraft().world.getTotalWorldTime(), 20,
-                    tile.isEnhanced() ? 1.4F : 1.0F, tile.isEnhanced() ? 50 : 50, 25);
+                    clientTick, 20, enhanced ? 1.4F : 1.0F, 50, 25);
+            if (enhanced) {
+                RenderingUtils.renderLightRayEffects(x + 0.5, y + 0.5, z + 0.5, Color.WHITE, seed,
+                        clientTick, 40, 2.0F, 15, 15);
+            }
         }
 
         GlStateManager.pushMatrix();
