@@ -24,7 +24,10 @@
     "MixinCommandHandler",
     "MixinCommandLocate",
     "kirino.MixinClassScanUtils",
-    "world.MixinWorldEntitySpawner"
+    "world.MixinWorldEntitySpawner",
+    "world.AccessorBlockStateContainer",
+    "world.AccessorBlockStatePaletteLinear",
+    "world.AccessorBlockStatePaletteHashMap"
   ],
   "server": [],
   "client": [

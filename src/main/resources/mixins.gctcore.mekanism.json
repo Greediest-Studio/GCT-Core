@@ -9,6 +9,7 @@
     "MixinLaserManager",
     "MixinLaserDigging",
     "MixinTileEntityDigitalMiner",
+    "MixinThreadMinerSearch",
     "MixinTileComponentUpgrade",
     "MixinMekanismUtils",
     "MixinTileEntityRestrictedTick"
