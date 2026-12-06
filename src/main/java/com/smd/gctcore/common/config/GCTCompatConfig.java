@@ -221,6 +221,29 @@ public class GCTCompatConfig {
         })
         @Config.Name("Mining Level NBT Key")
         public String miningLevelNbtKey = "gctMiningLevel";
+
+        @Config.Comment({
+                "Maximum number of Range Upgrades that can be installed in a Digital Miner."
+        })
+        @Config.Name("Digital Miner Range Upgrade Max Installed")
+        @Config.RangeInt(min = 1, max = 64)
+        public int digitalMinerRangeMaxInstalled = 3;
+
+        @Config.Comment({
+                "Additional maximum mining radius (in blocks) granted per installed Range Upgrade.",
+                "Added on top of Mekanism's digitalMinerMaxRadius."
+        })
+        @Config.Name("Digital Miner Range Bonus Per Upgrade")
+        @Config.RangeInt(min = 1, max = 256)
+        public int digitalMinerRangeBonusPerUpgrade = 16;
+
+        @Config.Comment({
+                "Additional energy usage multiplier per installed Range Upgrade (multiplier ^ installed).",
+                "Applied on top of Mekanism's built-in radius-based energy scaling. Set to 1.0 to disable."
+        })
+        @Config.Name("Digital Miner Range Energy Multiplier")
+        @Config.RangeDouble(min = 1.0D, max = 10.0D)
+        public double digitalMinerRangeEnergyMultiplier = 2.0D;
     }
 
     static {

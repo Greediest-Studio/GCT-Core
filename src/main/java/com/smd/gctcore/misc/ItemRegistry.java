@@ -11,6 +11,7 @@ import com.smd.gctcore.common.items.draconicevolution.ChaoticFluxCapacitor;
 import com.smd.gctcore.common.items.draconicevolution.FrostburnFluxCapacitor;
 import com.smd.gctcore.common.items.draconicevolution.OrderedFluxCapacitor;
 import com.smd.gctcore.common.items.mekanism.ItemEnergyMk2Upgrade;
+import com.smd.gctcore.common.items.mekanism.ItemMinerRangeUpgrade;
 import com.smd.gctcore.common.items.mekanism.ItemMiningLevelUpgrade;
 import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.item.Item;
@@ -44,6 +45,7 @@ public class ItemRegistry {
     public static ItemGiantTalisman GIANT_TALISMAN;
     public static Item MINING_LEVEL_UPGRADE;
     public static Item ENERGY_MK2_UPGRADE;
+    public static Item MINER_RANGE_UPGRADE;
 
     public static void init() {
         CHAOTIC_FLUX_CAPACITOR = new ChaoticFluxCapacitor();
@@ -88,6 +90,7 @@ public class ItemRegistry {
         if (Loader.isModLoaded("mekanism")) {
             MINING_LEVEL_UPGRADE = new ItemMiningLevelUpgrade();
             ENERGY_MK2_UPGRADE = new ItemEnergyMk2Upgrade();
+            MINER_RANGE_UPGRADE = new ItemMinerRangeUpgrade();
         }
     }
 
@@ -121,6 +124,9 @@ public class ItemRegistry {
         }
         if (ENERGY_MK2_UPGRADE != null) {
             event.getRegistry().register(ENERGY_MK2_UPGRADE);
+        }
+        if (MINER_RANGE_UPGRADE != null) {
+            event.getRegistry().register(MINER_RANGE_UPGRADE);
         }
     }
 }

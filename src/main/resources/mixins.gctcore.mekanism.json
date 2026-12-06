@@ -16,6 +16,8 @@
   "server": [],
   "client": [
     "MixinGuiDigitalMiner",
+    "MixinGuiDigitalMinerConfig",
+    "MixinMinerVisualRenderer",
     "MixinQIOProcessingJEI"
   ]
 }

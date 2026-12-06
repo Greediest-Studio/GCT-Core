@@ -165,6 +165,9 @@ public class ClientProxy extends CommonProxy {
             if (ItemRegistry.ENERGY_MK2_UPGRADE != null) {
                 registerItemModel(ItemRegistry.ENERGY_MK2_UPGRADE);
             }
+            if (ItemRegistry.MINER_RANGE_UPGRADE != null) {
+                registerItemModel(ItemRegistry.MINER_RANGE_UPGRADE);
+            }
             registerBlockModel(BlockRegistry.RADIANT_RESONATOR);
             registerBlockModel(BlockRegistry.RAW_QUARTZ_CLUSTER);
             registerBlockModel(BlockRegistry.STORAGE_RAW_QUARTZ);

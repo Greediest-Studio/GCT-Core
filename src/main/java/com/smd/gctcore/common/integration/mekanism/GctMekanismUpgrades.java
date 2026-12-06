@@ -5,26 +5,35 @@ import com.smd.gctcore.misc.ItemRegistry;
 import mekanism.api.EnumColor;
 import mekanism.common.Upgrade;
 import mekanism.common.base.IUpgradeTile;
+import mekanism.common.tile.machine.TileEntityDigitalMiner;
+import mekanism.common.tile.prefab.TileEntityContainerBlock;
 import mekanism.common.util.LangUtils;
 import mekanism.common.util.MekanismUtils;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.fml.common.Loader;
 
+import java.text.DecimalFormat;
+import java.text.DecimalFormatSymbols;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 /**
  * Custom Mekanism upgrades registered by Gct-Core.
  * <p>
  * Item: {@code gctcore:mining_level_upgrade}<br>
- * NBT key (default): {@code gctMiningLevel} — integer harvest level.
+ * NBT key (default): {@code gctMiningLevel} — integer harvest level.<br>
+ * Item: {@code gctcore:energy_mk2_upgrade}<br>
+ * Item: {@code gctcore:miner_range_upgrade}
  */
 public final class GctMekanismUpgrades {
 
     public static final int MAX_ENERGY_MK2_LEVEL = 8;
     public static final int MAX_ENERGY_MK2_STACK_SIZE = 64;
+    public static final int MAX_MINER_RANGE_STACK_SIZE = 64;
     public static Upgrade MINING_LEVEL;
     public static Upgrade ENERGY_MK2;
+    public static Upgrade MINER_RANGE;
 
     private GctMekanismUpgrades() {
     }
@@ -47,6 +56,14 @@ public final class GctMekanismUpgrades {
                 .stack(GctMekanismUpgrades::createEnergyMk2Stack)
                 .info(GctMekanismUpgrades::energyMk2Info)
                 .conflictsWith(Upgrade.ENERGY)
+                .register();
+        MINER_RANGE = Upgrade.builder(Tags.MOD_ID, "miner_range")
+                .maxInstalled(MekanismRangeHelper::getMaxInstalled)
+                .maxItemStackSize(MAX_MINER_RANGE_STACK_SIZE)
+                .color(EnumColor.BRIGHT_GREEN)
+                .stack(GctMekanismUpgrades::createMinerRangeStack)
+                .info(GctMekanismUpgrades::minerRangeInfo)
+                .onChanged(GctMekanismUpgrades::onMinerRangeChanged)
                 .register();
     }
 
@@ -93,5 +110,36 @@ public final class GctMekanismUpgrades {
 
     public static boolean isEnergyMk2Upgrade(Upgrade upgrade) {
         return ENERGY_MK2 != null && upgrade == ENERGY_MK2;
+    }
+
+    private static ItemStack createMinerRangeStack(int count) {
+        if (ItemRegistry.MINER_RANGE_UPGRADE == null) {
+            return ItemStack.EMPTY;
+        }
+        return new ItemStack(ItemRegistry.MINER_RANGE_UPGRADE, Math.max(1, count));
+    }
+
+    public static List<String> minerRangeInfo(Upgrade upgrade, IUpgradeTile tile) {
+        List<String> info = new ArrayList<>(3);
+        int bonus = MekanismRangeHelper.getBonusRadius(tile);
+        int maxRadius = MekanismRangeHelper.getMaxRadius(tile);
+        info.add(LangUtils.localize("upgrade.miner_range.bonus") + ": +" + bonus);
+        info.add(LangUtils.localize("upgrade.miner_range.max_radius") + ": " + maxRadius);
+        double energyMultiplier = MekanismRangeHelper.getEnergyMultiplier(tile);
+        if (energyMultiplier > 1.0001D) {
+            DecimalFormat fmt = new DecimalFormat("0.##", DecimalFormatSymbols.getInstance(Locale.ROOT));
+            info.add(LangUtils.localize("upgrade.miner_range.energy") + ": " + fmt.format(energyMultiplier) + "x");
+        }
+        return info;
+    }
+
+    private static void onMinerRangeChanged(Upgrade upgrade, TileEntityContainerBlock tile, int previousAmount, int amount) {
+        if (tile instanceof TileEntityDigitalMiner) {
+            MekanismRangeHelper.clampRadiusIfNeeded((TileEntityDigitalMiner) tile);
+        }
+    }
+
+    public static boolean isMinerRangeUpgrade(Upgrade upgrade) {
+        return MINER_RANGE != null && upgrade == MINER_RANGE;
     }
 }

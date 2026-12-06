@@ -4,9 +4,12 @@ import com.smd.gctcore.common.config.GCTCompatConfig;
 import com.smd.gctcore.common.integration.mekanism.DigitalMinerHarvestAccess;
 import com.smd.gctcore.common.integration.mekanism.GctMekanismUpgrades;
 import com.smd.gctcore.common.integration.mekanism.MekanismHarvestHelper;
+import com.smd.gctcore.common.integration.mekanism.MekanismRangeHelper;
 import io.netty.buffer.ByteBuf;
 import mekanism.api.Coord4D;
 import mekanism.api.TileNetworkList;
+import mekanism.common.config.MekanismConfig;
+import mekanism.common.config.options.IntOption;
 import mekanism.common.tile.machine.TileEntityDigitalMiner;
 import mekanism.common.util.ItemDataUtils;
 import net.minecraft.block.state.IBlockState;
@@ -17,7 +20,10 @@ import net.minecraft.world.World;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Constant;
 import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.ModifyConstant;
+import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
@@ -32,10 +38,44 @@ public abstract class MixinTileEntityDigitalMiner implements DigitalMinerHarvest
     private int gct$miningLevel;
 
     @Inject(method = "<init>", at = @At("RETURN"))
-    private void gct$supportMiningLevelUpgrade(CallbackInfo ci) {
+    private void gct$supportCustomUpgrades(CallbackInfo ci) {
+        TileEntityDigitalMiner self = (TileEntityDigitalMiner) (Object) this;
         if (GctMekanismUpgrades.MINING_LEVEL != null) {
-            ((TileEntityDigitalMiner) (Object) this).setSupportedUpgrade(GctMekanismUpgrades.MINING_LEVEL);
+            self.setSupportedUpgrade(GctMekanismUpgrades.MINING_LEVEL);
         }
+        if (GctMekanismUpgrades.MINER_RANGE != null) {
+            self.setSupportedUpgrade(GctMekanismUpgrades.MINER_RANGE);
+        }
+    }
+
+    @Redirect(
+            method = {"handlePacketData", "invoke", "setConfigurationData", "readSustainedData"},
+            at = @At(value = "INVOKE", target = "Lmekanism/common/config/options/IntOption;val()I")
+    )
+    private int gct$getUpgradedMaxRadius(IntOption option) {
+        if (option == MekanismConfig.current().general.digitalMinerMaxRadius) {
+            return MekanismRangeHelper.getMaxRadius((TileEntityDigitalMiner) (Object) this);
+        }
+        return option.val();
+    }
+
+    @Inject(method = "getPerTick", at = @At("RETURN"), cancellable = true)
+    private void gct$applyRangeEnergyMultiplier(CallbackInfoReturnable<Double> cir) {
+        double multiplier = MekanismRangeHelper.getEnergyMultiplier((TileEntityDigitalMiner) (Object) this);
+        if (multiplier > 1.0D) {
+            cir.setReturnValue(cir.getReturnValueD() * multiplier);
+        }
+    }
+
+    @Inject(method = "canDisplayVisuals", at = @At("HEAD"), cancellable = true)
+    private void gct$allowUpgradedVisuals(CallbackInfoReturnable<Boolean> cir) {
+        TileEntityDigitalMiner self = (TileEntityDigitalMiner) (Object) this;
+        cir.setReturnValue(self.getRadius() <= MekanismRangeHelper.getMaxVisualRadius(self));
+    }
+
+    @ModifyConstant(method = "getVisualizationRenderBoundingBox", constant = @Constant(intValue = 64))
+    private static int gct$expandVisualBoundingBoxCap(int original) {
+        return MekanismRangeHelper.getMaxPossibleVisualRadius();
     }
 
     @Inject(method = "canMine", at = @At("HEAD"), cancellable = true)
