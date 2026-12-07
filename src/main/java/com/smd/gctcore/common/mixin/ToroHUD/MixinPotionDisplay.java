@@ -10,7 +10,9 @@ import net.torocraft.torohud.display.PotionDisplay;
 import net.torocraft.torohud.network.MessageEntityStatsResponse;
 import org.spongepowered.asm.mixin.*;
 
+import java.util.ArrayList;
 import java.util.Collection;
+import java.util.List;
 
 import static net.torocraft.torohud.display.PotionDisplay.INVENTORY_BACKGROUND;
 
@@ -38,7 +40,7 @@ public class MixinPotionDisplay {
 
     /**
      * @author Gct-Core
-     * @reason 报空
+     * @reason Filter null PotionEffect entries and null Potion references before sorting to avoid NPE
      */
     @Overwrite(remap = false)
     private void drawEffects() {
@@ -48,12 +50,23 @@ public class MixinPotionDisplay {
             return;
         }
 
+        List<PotionEffect> validPotions = new ArrayList<>(potions.size());
+        for (PotionEffect potion : potions) {
+            if (potion != null && potion.getPotion() != null) {
+                validPotions.add(potion);
+            }
+        }
+
+        if (validPotions.isEmpty()) {
+            return;
+        }
+
+        validPotions.sort(Ordering.natural());
+
         int x = this.x + 3;
         int y = this.y + 18;
 
-        for (PotionEffect potion : Ordering.natural().sortedCopy(potions)) {
-
-            if (potion == null) {continue;}
+        for (PotionEffect potion : validPotions) {
             int textureIndex = potion.getPotion().getStatusIconIndex();
             GlStateManager.color(1.0F, 1.0F, 1.0F, 1.0F);
             GlStateManager.disableLighting();
