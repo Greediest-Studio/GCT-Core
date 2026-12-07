@@ -43,6 +43,7 @@ public class MixinConfig implements ILateMixinLoader {
         addModdedMixinCFG("mixins.gctcore.enderio.json","enderio");
         addModdedMixinCFG("mixins.gctcore.endertweaker.json","endertweaker");
         addModdedMixinCFG("mixins.gctcore.probezs.json", "probezs");
+        addModdedMixinCFG("mixins.gctcore.pvj.json", "pvj");
         addModdedMixinCFG("mixins.gctcore.thaumicadditions.json","thaumicadditions");
         addModdedMixinCFG("mixins.gctcore.nuclearcraft.json", "nuclearcraft");
         addMixinCFG("mixins.gctcore.customloadingscreen.json",
