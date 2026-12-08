@@ -174,6 +174,13 @@ public class GCTMixinConfig {
     @Config.RequiresMcRestart
     public static boolean enableClientCommandAutoCompleteFix = true;
 
+    @Config.Comment({"是否修复 Farmer's Future Delight (未世之乐) 的粗矿矿辞兼容污染",
+            "1) rawOreMode=DISABLED 时跳过 FFDRawOreOreDictionaryCompat.register()，避免无条件注册外部矿辞与双向合并别名矿辞（导致 JAOPCA 生成重复材料）",
+            "2) 即使开启粗矿模式，也禁止将 thaumcraft:quicksilver 注册为 ingotCinnabar，避免 JAOPCA 将朱砂误识别为 INGOT 材料"})
+    @Config.Name("Enable FFD RawOre OreDict Compat Fix")
+    @Config.RequiresMcRestart
+    public static boolean enableFFDRawOreOreDictFix = true;
+
     static {
         ConfigAnytime.register(GCTMixinConfig.class);
     }

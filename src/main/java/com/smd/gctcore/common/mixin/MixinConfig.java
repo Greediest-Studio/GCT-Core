@@ -130,6 +130,9 @@ public class MixinConfig implements ILateMixinLoader {
         addMixinCFG("mixins.gctcore.zenrecipereloading.json",
                 () -> modLoaded("zenrecipereloading") && modLoaded("bloodmagic")
                         && GCTMixinConfig.enableZenRecipeReloadingBloodMagicFix);
+        addMixinCFG("mixins.gctcore.farmersfuturedelight.json",
+                () -> modLoaded("farmers_future_delight")
+                        && GCTMixinConfig.enableFFDRawOreOreDictFix);
     }
 
     @Override
