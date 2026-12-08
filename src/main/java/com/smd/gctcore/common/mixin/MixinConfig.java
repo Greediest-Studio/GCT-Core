@@ -13,6 +13,8 @@ public class MixinConfig implements ILateMixinLoader {
     private static final Map<String, BooleanSupplier> MIXIN_CONFIGS = new LinkedHashMap<>();
 
     static {
+        addMixinCFG("mixins.gctcore.ambientsounds.json",
+                () -> modLoaded("ambientsounds") && GCTMixinConfig.enableAmbientSoundsBiomeCache);
         addModdedMixinCFG("mixins.gctcore.babymobs.json", "babymobs");
         addModdedMixinCFG("mixins.gctcore.aether.json", "aether_legacy");
         addModdedMixinCFG("mixins.gctcore.battletowers.json", "battletowers");

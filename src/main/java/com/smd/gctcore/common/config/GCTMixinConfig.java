@@ -7,6 +7,12 @@ import net.minecraftforge.common.config.Config;
 @Config(modid = Tags.MOD_ID, name = "GCTCore/GCTMixin")
 public class GCTMixinConfig {
 
+    @Config.Comment({"是否缓存 AmbientSounds 的群系名称、正则与匹配结果，避免声音条件检查时重复编译正则",
+            "同时缓存不匹配的结果，声音引擎重新初始化时自动清空"})
+    @Config.Name("Enable AmbientSounds Biome Cache")
+    @Config.RequiresMcRestart
+    public static boolean enableAmbientSoundsBiomeCache = true;
+
     @Config.Comment({"是否使用局部名称索引加速 GeckoLib 骨架建树"})
     @Config.Name("Enable GeckoLib Hierarchy Index")
     @Config.RequiresMcRestart
