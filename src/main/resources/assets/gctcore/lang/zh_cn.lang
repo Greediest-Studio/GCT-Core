@@ -1,4 +1,6 @@
 # Base
+item.gctcore.void_hook.name=虚空勾爪
+tooltip.gctcore.void_hook.info=穿梭虚无，踏空而行。
 key.gctcore.categories=Gct Core
 key.gctcore.mining_speed_add=挖掘速度提升
 key.gctcore.mining_speed_minus=挖掘速度降低

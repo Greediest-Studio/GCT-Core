@@ -497,3 +497,5 @@ message.gctcore.jotunheim_portal.activated=Jotunheim portal activated.
 message.gctcore.jotunheim_portal.invalid_structure=The portal structure is incomplete.
 message.gctcore.jotunheim_portal.missing_pylons=At least four Jotunheim pylons with Jotunheim mana pools are required.
 message.gctcore.jotunheim_portal.not_enough_mana=Opening the Giant Gate requires 80,000,000 mana.
+item.gctcore.void_hook.name=Void Hook
+tooltip.gctcore.void_hook.info=Traverse the void, walk on air.

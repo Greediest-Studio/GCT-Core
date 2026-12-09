@@ -46,6 +46,7 @@ public class ItemRegistry {
     public static Item MINING_LEVEL_UPGRADE;
     public static Item ENERGY_MK2_UPGRADE;
     public static Item MINER_RANGE_UPGRADE;
+    public static Item VOID_HOOK;
 
     public static void init() {
         CHAOTIC_FLUX_CAPACITOR = new ChaoticFluxCapacitor();
@@ -86,6 +87,9 @@ public class ItemRegistry {
                 .setTranslationKey("gctcore.giant_spirit_dust")
                 .setCreativeTab(CreativeTabs.MATERIALS);
         GIANT_TALISMAN = new ItemGiantTalisman();
+        if (Loader.isModLoaded("hooked")) {
+            VOID_HOOK = new VoidHookItem();
+        }
         OreDictionary.registerOre("gemHighfield", HIGHFIELD_GEM);
         if (Loader.isModLoaded("mekanism")) {
             MINING_LEVEL_UPGRADE = new ItemMiningLevelUpgrade();
@@ -127,6 +131,9 @@ public class ItemRegistry {
         }
         if (MINER_RANGE_UPGRADE != null) {
             event.getRegistry().register(MINER_RANGE_UPGRADE);
+        }
+        if (VOID_HOOK != null) {
+            event.getRegistry().register(VOID_HOOK);
         }
     }
 }

@@ -154,6 +154,9 @@ public class ClientProxy extends CommonProxy {
             registerItemModel(ItemRegistry.DIAMOND_DUNGEON_KEY);
             registerItemModel(ItemRegistry.HIGHFIELD_GEM);
             registerItemModel(ItemRegistry.GIANT_SPIRIT_DUST);
+            if (ItemRegistry.VOID_HOOK != null) {
+                registerItemModel(ItemRegistry.VOID_HOOK);
+            }
             for (int metadata = 0; metadata < ItemGiantTalisman.VARIANT_COUNT; metadata++) {
                 ModelLoader.setCustomModelResourceLocation(ItemRegistry.GIANT_TALISMAN, metadata,
                         new ModelResourceLocation(new ResourceLocation(Tags.MOD_ID,
@@ -209,6 +212,7 @@ public class ClientProxy extends CommonProxy {
         public static void stitchTextures(TextureStitchEvent.Pre event) {
             RenderNilfheimPortal.registerTextures(event);
             RenderJotunheimPortal.registerTextures(event);
+            event.getMap().registerSprite(new ResourceLocation(Tags.MOD_ID, "hooks/void/hook"));
         }
 
         private static void registerNilfheimBlockModels() {

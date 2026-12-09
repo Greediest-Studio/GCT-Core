@@ -27,6 +27,7 @@ public class MixinConfig implements ILateMixinLoader {
         addModdedMixinCFG("mixins.gctcore.thaumicconcilium.memoryleak.json", "thaumicconcilium");
         addModdedMixinCFG("mixins.gctcore.raids.json", "raids");
         addModdedMixinCFG("mixins.gctcore.bountifulbaubles.json", "bountifulbaubles");
+        addModdedMixinCFG("mixins.gctcore.hooked.json", "hooked");
         addModdedMixinCFG("mixins.gctcore.astralsorcery.json", "astralsorcery");
         addModdedMixinCFG("mixins.gctcore.tconstruct.json", "tconstruct");
         addModdedMixinCFG("mixins.gctcore.biomesoplenty.json", "biomesoplenty");
