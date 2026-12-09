@@ -11,11 +11,8 @@
   "client": [
     "MixinIngredientListBatchRenderer",
     "MixinIngredientFilter",
-    "MixinItemStackHelper",
-    "MixinFluidStackHelper",
+    "MixinHashCache",
     "MixinJeiStarter",
-    "MixinRecipeRegistry",
-    "MixinRecipeMap",
     "MixinRecipeStages"
   ],
   "server": []

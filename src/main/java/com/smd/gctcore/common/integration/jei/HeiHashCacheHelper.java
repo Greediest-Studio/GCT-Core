@@ -1,26 +1,17 @@
 package com.smd.gctcore.common.integration.jei;
 
-import it.unimi.dsi.fastutil.objects.Object2IntMap;
 import it.unimi.dsi.fastutil.objects.Object2IntOpenHashMap;
-import net.minecraft.item.ItemStack;
-import net.minecraftforge.fluids.FluidStack;
 
 import java.lang.ref.WeakReference;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
-import java.util.Map;
 
-/**
- * Keeps HEI's ItemStackHelper and FluidStackHelper hash caches active only during
- * JEI startup/reload, then clears and shrinks them so stacks and NBT compounds
- * are not pinned permanently in heap.
- */
+/** HEI 的 HashCache 只保留到本次加载结束，随后清空并收缩容量。 */
 public final class HeiHashCacheHelper {
 
     private static final Object LOCK = new Object();
-    private static final List<WeakReference<Object2IntMap<ItemStack>>> ITEM_CACHES = new ArrayList<>();
-    private static final List<WeakReference<Map<FluidStack, Integer>>> FLUID_CACHES = new ArrayList<>();
+    private static final List<WeakReference<Object2IntOpenHashMap<?>>> HASH_CACHES = new ArrayList<>();
     private static volatile boolean cachingActive = false;
 
     private HeiHashCacheHelper() {
@@ -39,58 +30,24 @@ public final class HeiHashCacheHelper {
         clearAndTrimAll();
     }
 
-    public static void registerItemHashCache(Object2IntMap<ItemStack> cache) {
-        if (cache == null) {
-            return;
-        }
+    public static void registerHashCache(Object2IntOpenHashMap<?> cache) {
         synchronized (LOCK) {
-            addWeakUnique(ITEM_CACHES, cache);
+            HASH_CACHES.add(new WeakReference<>(cache));
         }
-    }
-
-    public static void registerFluidHashCache(Map<FluidStack, Integer> cache) {
-        if (cache == null) {
-            return;
-        }
-        synchronized (LOCK) {
-            addWeakUnique(FLUID_CACHES, cache);
-        }
-    }
-
-    private static <T> void addWeakUnique(List<WeakReference<T>> refs, T target) {
-        for (Iterator<WeakReference<T>> it = refs.iterator(); it.hasNext(); ) {
-            T existing = it.next().get();
-            if (existing == null) {
-                it.remove();
-            } else if (existing == target) {
-                return;
-            }
-        }
-        refs.add(new WeakReference<>(target));
     }
 
     private static void clearAndTrimAll() {
         synchronized (LOCK) {
-            for (Iterator<WeakReference<Object2IntMap<ItemStack>>> it = ITEM_CACHES.iterator(); it.hasNext(); ) {
-                Object2IntMap<ItemStack> map = it.next().get();
+            for (Iterator<WeakReference<Object2IntOpenHashMap<?>>> it = HASH_CACHES.iterator(); it.hasNext(); ) {
+                Object2IntOpenHashMap<?> map = it.next().get();
                 if (map == null) {
                     it.remove();
                     continue;
                 }
-                map.clear();
-                if (map instanceof Object2IntOpenHashMap) {
-                    ((Object2IntOpenHashMap<?>) map).trim();
-                }
-            }
-            for (Iterator<WeakReference<Map<FluidStack, Integer>>> it = FLUID_CACHES.iterator(); it.hasNext(); ) {
-                Map<FluidStack, Integer> map = it.next().get();
-                if (map == null) {
-                    it.remove();
-                    continue;
-                }
-                map.clear();
-                if (map instanceof Object2IntOpenHashMap) {
-                    ((Object2IntOpenHashMap<?>) map).trim();
+                // 新 HEI 的 getHash/put 会并行调用，清理时沿用缓存实例的锁。
+                synchronized (map) {
+                    map.clear();
+                    map.trim();
                 }
             }
         }
