@@ -151,6 +151,15 @@ public class MixinConfig implements ILateMixinLoader {
         addMixinCFG("mixins.gctcore.jaopca.config.json",
                 () -> modLoaded("jaopca")
                         && GCTMixinConfig.enableJAOPCASkipUnchangedConfigWrite);
+        addMixinCFG("mixins.gctcore.solarflux.json",
+                () -> modLoaded("solarflux") && modLoaded("thaumcraft")
+                        && GCTMixinConfig.enableSolarFluxAsyncThaumcraftAspects);
+        addMixinCFG("mixins.gctcore.thermalexpansion.sawmill.json",
+                () -> modLoaded("thermalexpansion")
+                        && GCTMixinConfig.enableThermalExpansionSawmillOptimization);
+        addMixinCFG("mixins.gctcore.astralsorcery.preload.json",
+                () -> modLoaded("astralsorcery")
+                        && GCTMixinConfig.enableAstralPreInitReloadSkip);
     }
 
     @Override

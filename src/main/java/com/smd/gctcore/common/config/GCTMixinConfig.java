@@ -217,6 +217,24 @@ public class GCTMixinConfig {
     @Config.RequiresMcRestart
     public static boolean enableJAOPCASkipUnchangedConfigWrite = true;
 
+    @Config.Comment({"是否将 SolarFlux 的 Thaumcraft 要素追加 (CompatThaumcraft.insertAspect) 延后到 LoadComplete 阶段在后台线程执行",
+            "避免在 postInit 主线程触发全服合成表递归要素计算，同时避免被 ThaumicSpeedup 清空覆盖"})
+    @Config.Name("Enable SolarFlux Async Thaumcraft Aspects")
+    @Config.RequiresMcRestart
+    public static boolean enableSolarFluxAsyncThaumcraftAspects = true;
+
+    @Config.Comment({"是否为 ThermalExpansion 锯木机初始化 (SawmillManager.initialize) 预过滤单输入合成表",
+            "避免每个 logWood 变体都遍历全服 2 万+ 合成表"})
+    @Config.Name("Enable ThermalExpansion Sawmill Recipe Filter")
+    @Config.RequiresMcRestart
+    public static boolean enableThermalExpansionSawmillOptimization = true;
+
+    @Config.Comment({"是否跳过星辉魔法 (AstralSorcery) 在 PreInit 阶段注册监听器时触发的首次重复贴图预加载",
+            "保留 PreInit 结束后正式资源重载中的完整贴图预加载，减少重复解码耗时且不影响游戏内流畅度"})
+    @Config.Name("Enable AstralSorcery PreInit Reload Skip")
+    @Config.RequiresMcRestart
+    public static boolean enableAstralPreInitReloadSkip = true;
+
     static {
         ConfigAnytime.register(GCTMixinConfig.class);
     }

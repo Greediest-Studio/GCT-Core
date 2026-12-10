@@ -19,8 +19,23 @@ public final class PreInitResourceReloadCoalescer {
     private static boolean pendingFullReload;
     private static int deferredCount;
     private static final List<Predicate<IResourceType>> PENDING_SELECTIVE = new ArrayList<>();
+    private static final List<Runnable> FALLBACK_RELOAD_CALLBACKS = new ArrayList<>();
 
     private PreInitResourceReloadCoalescer() {
+    }
+
+    public static boolean isPreInitActive() {
+        if (!active) {
+            return false;
+        }
+        Minecraft mc = Minecraft.getMinecraft();
+        return mc != null && mc.isCallingFromMinecraftThread();
+    }
+
+    public static void registerFallbackReloadCallback(Runnable callback) {
+        if (callback != null && isPreInitActive()) {
+            FALLBACK_RELOAD_CALLBACKS.add(callback);
+        }
     }
 
     public static void beginPreInit() {
@@ -32,6 +47,7 @@ public final class PreInitResourceReloadCoalescer {
         pendingFullReload = false;
         deferredCount = 0;
         PENDING_SELECTIVE.clear();
+        FALLBACK_RELOAD_CALLBACKS.clear();
     }
 
     public static boolean deferFullReload() {
@@ -71,25 +87,36 @@ public final class PreInitResourceReloadCoalescer {
         List<Predicate<IResourceType>> selective = PENDING_SELECTIVE.isEmpty()
                 ? null
                 : new ArrayList<>(PENDING_SELECTIVE);
+        List<Runnable> fallbacks = FALLBACK_RELOAD_CALLBACKS.isEmpty()
+                ? null
+                : new ArrayList<>(FALLBACK_RELOAD_CALLBACKS);
         active = false;
         pendingFullReload = false;
         deferredCount = 0;
         PENDING_SELECTIVE.clear();
+        FALLBACK_RELOAD_CALLBACKS.clear();
 
         if (full) {
             gctcore.LOGGER.info("[GCTCore-PreInitReload] Coalesced {} PreInit resource reload call(s) into 1 full reload.", count);
             Minecraft.getMinecraft().refreshResources();
-        } else if (selective != null) {
-            gctcore.LOGGER.info("[GCTCore-PreInitReload] Coalesced {} PreInit selective resource reload call(s) into 1.", count);
-            Predicate<IResourceType> combined = type -> {
-                for (int i = 0, size = selective.size(); i < size; i++) {
-                    if (selective.get(i).test(type)) {
-                        return true;
+        } else {
+            if (selective != null) {
+                gctcore.LOGGER.info("[GCTCore-PreInitReload] Coalesced {} PreInit selective resource reload call(s) into 1.", count);
+                Predicate<IResourceType> combined = type -> {
+                    for (int i = 0, size = selective.size(); i < size; i++) {
+                        if (selective.get(i).test(type)) {
+                            return true;
+                        }
                     }
+                    return false;
+                };
+                FMLClientHandler.instance().refreshResources(combined);
+            }
+            if (fallbacks != null) {
+                for (int i = 0, size = fallbacks.size(); i < size; i++) {
+                    fallbacks.get(i).run();
                 }
-                return false;
-            };
-            FMLClientHandler.instance().refreshResources(combined);
+            }
         }
     }
 }
