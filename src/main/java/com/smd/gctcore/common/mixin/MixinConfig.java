@@ -184,6 +184,30 @@ public class MixinConfig implements ILateMixinLoader {
         addMixinCFG("mixins.gctcore.evilcraft.json",
                 () -> modLoaded("evilcraft")
                         && GCTMixinConfig.enableEvilCraftBroomTooltipOptimization);
+        addMixinCFG("mixins.gctcore.bookshelf.json",
+                () -> modLoaded("bookshelf")
+                        && GCTMixinConfig.enableItemStagesLookupOptimization);
+        addMixinCFG("mixins.gctcore.itemstages.json",
+                () -> modLoaded("itemstages") && modLoaded("bookshelf")
+                        && GCTMixinConfig.enableItemStagesLookupOptimization);
+        addMixinCFG("mixins.gctcore.modtweaker.json",
+                () -> modLoaded("modtweaker") && modLoaded("tconstruct")
+                        && GCTMixinConfig.enableModTweakerCastingOptimization);
+        addMixinCFG("mixins.gctcore.crafttweaker.json",
+                () -> modLoaded("crafttweaker")
+                        && GCTMixinConfig.enableCraftTweakerRecipeRemovalOptimization);
+        addMixinCFG("mixins.gctcore.thaumcraft.json",
+                () -> modLoaded("thaumcraft")
+                        && GCTMixinConfig.enableThaumcraftCraftingAspectIndex);
+        addMixinCFG("mixins.gctcore.unidict.json",
+                () -> modLoaded("unidict")
+                        && GCTMixinConfig.enableUniDictRegexOptimization);
+        addMixinCFG("mixins.gctcore.thebetweenlands.recipes.json",
+                () -> modLoaded("thebetweenlands")
+                        && GCTMixinConfig.enableBetweenlandsRecipeConflictOptimization);
+        addMixinCFG("mixins.gctcore.nuclearcraft.fluids.json",
+                () -> modLoaded("nuclearcraft")
+                        && GCTMixinConfig.enableNuclearCraftValidFluidsOptimization);
     }
 
     @Override

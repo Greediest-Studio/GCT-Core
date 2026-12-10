@@ -68,6 +68,16 @@ public class MixinPlugin implements IMixinConfigPlugin {
                 "MixinMinecraftHeiWait",
                 "MixinGuiConnectingHeiWait"
         );
+        addMixinGroup(
+                () -> GCTMixinConfig.enableBetweenlandsRecipeConflictOptimization,
+                "AccessorOreIngredient"
+        );
+        addMixinGroup(
+                () -> GCTMixinConfig.enableThaumcraftCraftingAspectIndex,
+                "MixinForgeRegistry",
+                "MixinRegistrySimple",
+                "MixinRegistryNamespaced"
+        );
     }
 
     private static boolean isKirinoScanPresent() {

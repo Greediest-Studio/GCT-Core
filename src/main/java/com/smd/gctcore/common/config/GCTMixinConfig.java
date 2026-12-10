@@ -261,6 +261,50 @@ public class GCTMixinConfig {
     @Config.RequiresMcRestart
     public static boolean enableBetweenlandsTooltipOptimization = true;
 
+    @Config.Comment({"是否优化 Bookshelf ItemStackMap 与 ItemStages StageCompare 的物品阶段查表",
+            "1) ItemStackMap 对按 Item 相等的比较器维护按 Item 分桶的 O(1) 索引，消除大量 removeItemStage/get/containsKey 引起的 O(R*M) 全表扫描",
+            "2) StageCompare.isValid 先校验 StackUtils.areStacksSimilar 再检测 NBT，避免对不匹配物品触发 NBTTagCompound.getKeySet() 与 LoliTagMap 开销"})
+    @Config.Name("Enable ItemStages Lookup Optimization")
+    @Config.RequiresMcRestart
+    public static boolean enableItemStagesLookupOptimization = true;
+
+    @Config.Comment({"是否优化 ModTweaker 匠魂浇筑配方注册监听 (Casting.onTinkerRegister)",
+            "按待移除产物 Item 建索引并使用无拷贝匹配包装，消除每条浇筑配方循环内反复 ItemStack.copy() 触发的 OnlyOneItem 与 NBT 克隆开销"})
+    @Config.Name("Enable ModTweaker Casting Register Optimization")
+    @Config.RequiresMcRestart
+    public static boolean enableModTweakerCastingOptimization = true;
+
+    @Config.Comment({"是否优化 CraftTweaker 合成表批量删除 (ActionRemoveRecipesNoIngredients / ActionRemoveRecipeByRecipeName)",
+            "1) ActionRemoveRecipesNoIngredients 将待删输出按 Item 分桶，将 O(Recipes*Outputs) 降至 O(Recipes+Outputs)",
+            "2) ActionRemoveRecipeByRecipeName 直接按 ResourceLocation 在 ForgeRegistries.RECIPES 中 O(1) 定位"})
+    @Config.Name("Enable CraftTweaker Recipe Removal Optimization")
+    @Config.RequiresMcRestart
+    public static boolean enableCraftTweakerRecipeRemovalOptimization = true;
+
+    @Config.Comment({"是否为神秘时代6 (Thaumcraft) ThaumcraftCraftingManager.generateTagsFromCraftingRecipes 建立按产物 (Item, meta) 的配方索引",
+            "消除 ThaumicAdditions 等附属模组在 postInit 推导要素时反复全表扫描全部合成配方与 HashBiMap 查询，兼容 ThaumicSpeedup 多线程"})
+    @Config.Name("Enable Thaumcraft Crafting Aspect Index")
+    @Config.RequiresMcRestart
+    public static boolean enableThaumcraftCraftingAspectIndex = true;
+
+    @Config.Comment({"是否优化 UniDict 的矿辞后缀匹配 (UniOreDictionary.getThoseThatMatches)",
+            "将数百种金属拼接而成的巨型 (A|B|...)$ 正则回溯替换为等价的反向后缀 Trie，保留完全一致的最长后缀匹配语义"})
+    @Config.Name("Enable UniDict Suffix Regex Optimization")
+    @Config.RequiresMcRestart
+    public static boolean enableUniDictRegexOptimization = true;
+
+    @Config.Comment({"是否优化交错次元 (TheBetweenlands) RecipeRegistry.overrideConflictingRecipes 冲突检测",
+            "按原料槽数、空槽位位掩码与单物品预检剪枝 99%+ 无关配方对，保留完全一致的覆盖结果"})
+    @Config.Name("Enable Betweenlands Recipe Conflict Optimization")
+    @Config.RequiresMcRestart
+    public static boolean enableBetweenlandsRecipeConflictOptimization = true;
+
+    @Config.Comment({"是否优化核电工艺 (NuclearCraft) RecipeHelper.validFluids 有效流体表计算",
+            "由 O(全服流体 * 配方) 改为直接从配方流体原料反向收集，兼容自定义 IFluidIngredient 与 GroovyScript 重载"})
+    @Config.Name("Enable NuclearCraft Valid Fluids Optimization")
+    @Config.RequiresMcRestart
+    public static boolean enableNuclearCraftValidFluidsOptimization = true;
+
     static {
         ConfigAnytime.register(GCTMixinConfig.class);
     }

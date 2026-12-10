@@ -1,0 +1,12 @@
+{
+  "package": "com.smd.gctcore.common.mixin.crafttweaker",
+  "required": true,
+  "refmap": "mixins.gctcore.refmap.json",
+  "target": "@env(DEFAULT)",
+  "minVersion": "0.8",
+  "compatibilityLevel": "JAVA_8",
+  "mixins": [
+    "MixinActionRemoveRecipesNoIngredients",
+    "MixinActionRemoveRecipeByRecipeName"
+  ]
+}

@@ -8,7 +8,11 @@
   "compatibilityLevel": "JAVA_8",
   "mixins": [
     "IngredientInvoker",
+    "AccessorOreIngredient",
     "MixinIngredient",
+    "MixinForgeRegistry",
+    "MixinRegistrySimple",
+    "MixinRegistryNamespaced",
     "damageparticle.MixinEntityPlayer",
     "damageparticle.MixinEntity",
     "entity.MixinEntityWither",

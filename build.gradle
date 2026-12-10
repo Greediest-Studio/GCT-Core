@@ -380,6 +380,8 @@ jar {
     exclude 'io/github/classgraph/**'
     exclude 'thebetweenlands/**'
     exclude 'info/loenwind/**'
+    exclude 'net/darkhax/**'
+    exclude 'com/blamejared/**'
 }
 
 idea {
