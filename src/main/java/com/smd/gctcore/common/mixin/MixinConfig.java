@@ -160,6 +160,9 @@ public class MixinConfig implements ILateMixinLoader {
         addMixinCFG("mixins.gctcore.astralsorcery.preload.json",
                 () -> modLoaded("astralsorcery")
                         && GCTMixinConfig.enableAstralPreInitReloadSkip);
+        addMixinCFG("mixins.gctcore.thebetweenlands.json",
+                () -> modLoaded("thebetweenlands")
+                        && GCTMixinConfig.enableBetweenlandsSteepingPotTooltipOptimization);
     }
 
     @Override

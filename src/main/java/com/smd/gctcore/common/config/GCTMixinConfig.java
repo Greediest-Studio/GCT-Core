@@ -235,6 +235,12 @@ public class GCTMixinConfig {
     @Config.RequiresMcRestart
     public static boolean enableAstralPreInitReloadSkip = true;
 
+    @Config.Comment({"是否为交错次元 (TheBetweenlands) 浸泡锅配方 SteepingPotRecipes.containsInput 缓存 Ingredient 数组",
+            "避免每次查询物品 Tooltip（尤其是 HEI 构建 Tooltip 搜索索引期间）反复构造临时 Ingredient 触发 WeakHashMap 锁竞争"})
+    @Config.Name("Enable Betweenlands SteepingPot Tooltip Optimization")
+    @Config.RequiresMcRestart
+    public static boolean enableBetweenlandsSteepingPotTooltipOptimization = true;
+
     static {
         ConfigAnytime.register(GCTMixinConfig.class);
     }
