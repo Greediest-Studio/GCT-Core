@@ -12,6 +12,7 @@ import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.gen.Invoker;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(value = ItemMagnet.class, remap = false)
@@ -21,6 +22,12 @@ abstract class MixinMagnetTier {
 
     @Invoker(value = "addEntryItem", remap = false)
     abstract ItemStack gctcore$addTier(int metadata, String name, int capacity, int transfer, int level, EnumRarity rarity);
+
+    @Redirect(method = "getFilterSize", at = @At(value = "INVOKE",
+            target = "Lcofh/thermalinnovation/item/ItemMagnet;getLevel(Lnet/minecraft/item/ItemStack;)I"), require = 1)
+    private static int gctcore$filterSizeIndex(ItemStack stack) {
+        return Math.min(ConductiveTier.RESONANT, ItemMagnet.getLevel(stack));
+    }
 
     @Inject(method = "preInit", at = @At("RETURN"), require = 1)
     private void gctcore$registerTiers(CallbackInfoReturnable<Boolean> cir) {

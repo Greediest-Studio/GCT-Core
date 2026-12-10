@@ -3,7 +3,9 @@
   "defaults": {
     "model": "builtin/generated",
     "textures": {
-      "layer0": "thermalcultivation:items/watering_can/watering_can_0"
+      "layer0": "thermalcultivation:items/watering_can/watering_can_0",
+      "water_level": "thermalcultivation:items/watering_can/water_level",
+      "water_tipped": "thermalcultivation:items/watering_can/water_tipped"
     },
     "transform": {
       "thirdperson_righthand": {
@@ -148,29 +150,35 @@
       },
       "standard5": {
         "textures": {
-          "layer0": "gctcore:items/thermalcultivation/watering_can_5"
+          "layer0": "gctcore:items/thermalcultivation/watering_can_5",
+          "water_level": "gctcore:items/thermalcultivation/water_level_5",
+          "water_tipped": "gctcore:items/thermalcultivation/water_tipped_5"
         }
       },
       "standard6": {
         "textures": {
-          "layer0": "gctcore:items/thermalcultivation/watering_can_6"
+          "layer0": "gctcore:items/thermalcultivation/watering_can_6",
+          "water_level": "gctcore:items/thermalcultivation/water_level_6",
+          "water_tipped": "gctcore:items/thermalcultivation/water_tipped_6"
         }
       },
       "standard7": {
         "textures": {
-          "layer0": "gctcore:items/thermalcultivation/watering_can_7"
+          "layer0": "gctcore:items/thermalcultivation/watering_can_7",
+          "water_level": "gctcore:items/thermalcultivation/water_level_7",
+          "water_tipped": "gctcore:items/thermalcultivation/water_tipped_7"
         }
       }
     },
     "water": {
       "level": {
         "textures": {
-          "layer1": "thermalcultivation:items/watering_can/water_level"
+          "layer1": "#water_level"
         }
       },
       "tipped": {
         "textures": {
-          "layer1": "thermalcultivation:items/watering_can/water_tipped"
+          "layer1": "#water_tipped"
         },
         "transform": {
           "thirdperson_righthand": {

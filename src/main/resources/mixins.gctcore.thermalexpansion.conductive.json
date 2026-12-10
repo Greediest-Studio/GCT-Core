@@ -5,7 +5,7 @@
   "compatibilityLevel": "JAVA_8",
   "refmap": "mixins.gctcore.refmap.json",
   "mixins": [
-    "MixinTileTier", "MixinMachineTier", "MixinChargerTier", "MixinTankTier", "MixinCellTier",
+    "MixinTileTier", "MixinMachineTier", "MixinMachineThroughput", "MixinChargerTier", "MixinTankTier", "MixinCellTier",
     "MixinCacheTier", "MixinDynamoTier",
     "MixinItemBlockTier", "MixinCreativeTierStacks",
     "MixinCapacitorItem", "MixinReservoirItem", "MixinSatchelItem", "MixinSatchelFilter",
