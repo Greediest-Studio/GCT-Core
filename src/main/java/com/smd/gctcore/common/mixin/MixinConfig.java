@@ -136,6 +136,18 @@ public class MixinConfig implements ILateMixinLoader {
         addMixinCFG("mixins.gctcore.farmersfuturedelight.json",
                 () -> modLoaded("farmers_future_delight")
                         && GCTMixinConfig.enableFFDRawOreOreDictFix);
+        addMixinCFG("mixins.gctcore.extrautils2.json",
+                () -> modLoaded("extrautils2")
+                        && GCTMixinConfig.enableExtraUtils2OreDictOptimization);
+        addMixinCFG("mixins.gctcore.zenutils.json",
+                () -> modLoaded("zenutils")
+                        && GCTMixinConfig.enableReadOnlyZipFileSystem);
+        addMixinCFG("mixins.gctcore.codechickenlib.json",
+                () -> modLoaded("codechickenlib")
+                        && GCTMixinConfig.enableReadOnlyZipFileSystem);
+        addMixinCFG("mixins.gctcore.reccomplex.json",
+                () -> modLoaded("reccomplex")
+                        && GCTMixinConfig.enableReadOnlyZipFileSystem);
     }
 
     @Override

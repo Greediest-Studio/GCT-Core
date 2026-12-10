@@ -4,7 +4,9 @@ import com.smd.gctcore.common.util.AdvancementResourceScope;
 import net.minecraftforge.common.crafting.CraftingHelper;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.Redirect;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import java.io.Closeable;
 import java.io.IOException;
@@ -13,6 +15,17 @@ import java.nio.file.Path;
 
 @Mixin(value = CraftingHelper.class, remap = false)
 public abstract class MixinAdvancementArchiveReuse {
+
+    @Inject(method = "loadRecipes(Z)V", at = @At("HEAD"))
+    private static void gctcore$beginRecipeArchiveScope(boolean revertFrozen, CallbackInfo ci) {
+        AdvancementResourceScope.push();
+    }
+
+    @Inject(method = "loadRecipes(Z)V", at = @At("RETURN"))
+    private static void gctcore$endRecipeArchiveScope(boolean revertFrozen, CallbackInfo ci) {
+        AdvancementResourceScope.pop();
+    }
+
     @Redirect(method = {
             "loadFactories(Lnet/minecraftforge/fml/common/ModContainer;Ljava/lang/String;[Lnet/minecraftforge/common/crafting/CraftingHelper$FactoryLoader;)V",
             "findFiles(Lnet/minecraftforge/fml/common/ModContainer;Ljava/lang/String;Ljava/util/function/Function;Ljava/util/function/BiFunction;ZZ)Z"

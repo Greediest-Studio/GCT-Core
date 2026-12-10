@@ -1,5 +1,6 @@
 package com.smd.gctcore.common.mixin.musictriggers;
 
+import com.smd.gctcore.common.config.GCTMixinConfig;
 import net.minecraft.client.Minecraft;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
@@ -7,11 +8,14 @@ import org.spongepowered.asm.mixin.Pseudo;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Coerce;
 import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import java.util.Map;
 import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.function.Supplier;
 
 @Pseudo
 @Mixin(targets = "mods.thecomputerizer.musictriggers.api.data.channel.ChannelHelper", remap = false)
@@ -51,5 +55,19 @@ public abstract class MixinChannelHelper {
             }
         }
         cir.setReturnValue(true);
+    }
+
+    @Inject(method = "registerRemoteSource", at = @At("HEAD"), cancellable = true)
+    private static void gctcore$skipTwitchRemoteSource(
+            @Coerce Object channel,
+            @Coerce Object manager,
+            String name,
+            Supplier<?> supplier,
+            CallbackInfo ci) {
+        // LavaPlayer's TwitchStreamAudioSourceManager eagerly calls www.twitch.tv synchronously
+        // on the client main thread during mod init (~1.1s stall).
+        if (GCTMixinConfig.disableMusicTriggersTwitchSource && "Twitch".equals(name)) {
+            ci.cancel();
+        }
     }
 }

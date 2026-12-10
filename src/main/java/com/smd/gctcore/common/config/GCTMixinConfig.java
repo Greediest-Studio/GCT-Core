@@ -115,8 +115,8 @@ public class GCTMixinConfig {
     @Config.RequiresMcRestart
     public static boolean enableRandomComplementTerminalSortOptimization = true;
 
-    @Config.Comment({"是否禁止 HammerLib 启动时联网拉取链接仓库",
-            "关闭后不再请求 pastebin/gist/zeith.org，避免无网络或类加载异常导致启动崩溃"})
+    @Config.Comment({"是否禁止 HammerLib 启动时联网拉取链接仓库、每日标语与 StopModReposts 列表",
+            "关闭后不再请求 pastebin/gist/zeith.org/stopmodreposts.org，避免主线程卡顿及无网络或类加载异常导致启动崩溃"})
     @Config.Name("Disable HammerLib Link Repository Fetch")
     @Config.RequiresMcRestart
     public static boolean disableHammerLibLinkRepository = true;
@@ -192,6 +192,24 @@ public class GCTMixinConfig {
     @Config.Name("Enable FFD RawOre OreDict Compat Fix")
     @Config.RequiresMcRestart
     public static boolean enableFFDRawOreOreDictFix = true;
+
+    @Config.Comment({"是否跳过 Music Triggers 启动时注册 Twitch 远程音频源",
+            "避免 LavaPlayer 的 TwitchStreamAudioSourceManager 在 init 阶段主线程同步请求 www.twitch.tv（约 1 秒启动阻塞）"})
+    @Config.Name("Disable MusicTriggers Twitch Remote Source")
+    @Config.RequiresMcRestart
+    public static boolean disableMusicTriggersTwitchSource = true;
+
+    @Config.Comment({"是否将 ExtraUtils2 的 MachineInit.onOreRegister 从 O(N^2) 全量矿辞遍历与正则编译优化为 O(1) 增量匹配",
+            "消除启动阶段大量矿辞注册（JAOPCA / CraftTweaker）触发的约 3 秒卡顿与数 GB 正则对象分配，保留全部原有粉碎机配方"})
+    @Config.Name("Enable ExtraUtils2 OreDict Optimization")
+    @Config.RequiresMcRestart
+    public static boolean enableExtraUtils2OreDictOptimization = true;
+
+    @Config.Comment({"是否为 ZenUtils / CodeChickenLib / RecurrentComplex 的只读 JAR 扫描启用 accessMode=readOnly ZipFileSystem",
+            "避免 JDK 23+ 在 Windows 上打开每个模组 JAR 时调用 Files.isWritable -> GetVolumePathName0（合计可减少约 1.5~1.8 秒 I/O 开销）"})
+    @Config.Name("Enable Read-Only ZipFileSystem Optimization")
+    @Config.RequiresMcRestart
+    public static boolean enableReadOnlyZipFileSystem = true;
 
     static {
         ConfigAnytime.register(GCTMixinConfig.class);
