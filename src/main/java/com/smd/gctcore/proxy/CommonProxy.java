@@ -7,6 +7,7 @@ import com.smd.gctcore.common.events.TimeLockedSyncHandler;
 import com.smd.gctcore.common.events.YmirForceHandler;
 import com.smd.gctcore.common.integration.aether.AetherZephyrNameFix;
 import com.smd.gctcore.common.integration.WorldDimensionIntegrations;
+import com.smd.gctcore.common.integration.ThermalIntegrations;
 import com.smd.gctcore.common.integration.extendedcrafting.ExtendedCraftingAutomation;
 import com.smd.gctcore.common.integration.extendedcrafting.ExtendedCraftingGuiHandler;
 import com.smd.gctcore.common.integration.astralsorcery.RadiantQuartzLiquefaction;
@@ -43,6 +44,7 @@ import com.smd.gctcore.gctcore;
 public class CommonProxy {
 
     public void preInit(FMLPreInitializationEvent event) {
+        ThermalIntegrations.preInit();
         GctNetworkHandler.init();
         PotionsItemRegistry.init();
         BlockRegistry.init();

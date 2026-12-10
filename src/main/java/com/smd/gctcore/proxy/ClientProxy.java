@@ -29,6 +29,7 @@ import com.smd.gctcore.common.tile.botania.TileGctManaSpreader;
 import com.smd.gctcore.misc.BlockRegistry;
 import com.smd.gctcore.misc.ItemRegistry;
 import com.smd.gctcore.client.integration.astralsorcery.AstralSorceryClientModels;
+import com.smd.gctcore.client.integration.ThermalClientIntegrations;
 import com.smd.gctcore.misc.Mods;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockLeaves;
@@ -65,6 +66,7 @@ public class ClientProxy extends CommonProxy {
 
         // 注册事件监听器
         MinecraftForge.EVENT_BUS.register(this);
+        MinecraftForge.EVENT_BUS.register(new ThermalClientIntegrations());
 
         MinecraftForge.EVENT_BUS.register(new MiningSpeedHandler());
         MinecraftForge.EVENT_BUS.register(new YmirForceOverlay());
@@ -85,6 +87,7 @@ public class ClientProxy extends CommonProxy {
     @Override
     public void init(FMLInitializationEvent event) {
         super.init(event);
+        ThermalClientIntegrations.init();
     }
 
     @Override

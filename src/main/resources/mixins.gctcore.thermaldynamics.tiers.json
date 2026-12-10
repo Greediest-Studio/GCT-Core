@@ -7,15 +7,7 @@
   "mixins": [
     "MixinAttachmentTiers",
     "MixinConnectionTier",
-    "MixinAttachmentRecipes",
-    "MixinServoItemStats",
-    "MixinServoFluidStats",
-    "MixinServoRedstone",
-    "MixinFilterStats",
     "MixinFilterGrid"
   ],
-  "client": [
-    "MixinAttachmentModels",
-    "MixinAttachmentTextures"
-  ]
+  "client": []
 }

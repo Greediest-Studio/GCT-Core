@@ -2,6 +2,11 @@
  * It is advised that you do not edit anything in the build.gradle; unless you are sure of what you are doing
  */
 import com.gtnewhorizons.retrofuturagradle.mcp.InjectTagsTask
+import com.gtnewhorizons.retrofuturagradle.util.RenamedAccessMapFG23
+import com.gtnewhorizons.retrofuturagradle.fg23shadow.net.md_5.specialsource.Jar
+import com.gtnewhorizons.retrofuturagradle.fg23shadow.net.md_5.specialsource.JarMapping
+import com.gtnewhorizons.retrofuturagradle.fg23shadow.net.md_5.specialsource.JarRemapper
+import com.gtnewhorizons.retrofuturagradle.fg23shadow.net.md_5.specialsource.RemapperProcessor
 import org.jetbrains.changelog.Changelog
 import org.jetbrains.gradle.ext.Gradle
 
@@ -242,6 +247,53 @@ dependencies {
 }
 
 apply from: 'gradle/scripts/dependencies.gradle'
+
+// RFG 的依赖反混淆不应用本项目 AT；编译副本使用与 Forge 运行时相同的配置。
+def thermalPrefixes = ['cofh-core-', 'thermal-foundation-', 'thermal-expansion-',
+                       'thermal-dynamics-', 'thermal-cultivation-', 'thermal-innovation-']
+def isThermalJar = { File file -> thermalPrefixes.any { file.name.toLowerCase(Locale.ROOT).startsWith(it) } }
+def thermalJars = configurations.compileClasspath.filter(isThermalJar)
+def thermalAtFile = file('src/main/resources/gctcore_at.cfg')
+def thermalAtDirectory = layout.buildDirectory.dir('thermal-at')
+def prepareThermalClasspath = tasks.register('prepareThermalCompileClasspath') {
+    inputs.files(thermalJars)
+    inputs.file(thermalAtFile)
+    outputs.dir(thermalAtDirectory)
+    doLast {
+        def accessMap = new RenamedAccessMapFG23(Collections.emptyMap())
+        accessMap.loadAccessTransformer(thermalAtFile)
+        def remapper = new JarRemapper(null, new JarMapping(), new RemapperProcessor(null, null, accessMap))
+        def directory = thermalAtDirectory.get().asFile
+        directory.mkdirs()
+        thermalJars.each { File input ->
+            def source = Jar.init(input)
+            try {
+                remapper.remapJar(source, new File(directory, input.name))
+            } finally {
+                source.close()
+            }
+        }
+    }
+}
+def thermalPatchedJars = files(provider {
+    thermalJars.collect { new File(thermalAtDirectory.get().asFile, it.name) }
+}).builtBy(prepareThermalClasspath)
+tasks.withType(JavaCompile).configureEach {
+    classpath = classpath.filter { !isThermalJar(it) } + thermalPatchedJars
+}
+tasks.withType(Javadoc).configureEach {
+    classpath = classpath.filter { !isThermalJar(it) } + thermalPatchedJars
+}
+// 开发启动使用类目录，Forge 不扫描其中的 FMLAT；只替换已启用的热力运行依赖。
+tasks.withType(JavaExec).configureEach {
+    dependsOn(prepareThermalClasspath)
+    doFirst {
+        def original = classpath
+        classpath = original.filter { !isThermalJar(it) } + files(original.filter(isThermalJar).collect {
+            new File(thermalAtDirectory.get().asFile, it.name)
+        })
+    }
+}
 
 // Adds Access Transformer files to tasks
 if (propertyBool('use_access_transformer')) {

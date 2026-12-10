@@ -78,10 +78,6 @@ public class MixinConfig implements ILateMixinLoader {
                 () -> modLoaded("thermalexpansion") && modLoaded("thermalfoundation") && modLoaded("cofhcore"));
         addMixinCFG("mixins.gctcore.thermaldynamics.tiers.json",
                 () -> modLoaded("thermaldynamics") && modLoaded("thermalfoundation") && modLoaded("cofhcore"));
-        addMixinCFG("mixins.gctcore.thermalcultivation.tiers.json",
-                () -> modLoaded("thermalcultivation") && modLoaded("thermalfoundation") && modLoaded("cofhcore"));
-        addMixinCFG("mixins.gctcore.thermalinnovation.tiers.json",
-                () -> modLoaded("thermalinnovation") && modLoaded("thermalfoundation") && modLoaded("cofhcore"));
         addMixinCFG("mixins.gctcore.forestry.json", () -> modLoaded("forestry") && modLoaded("jei"));
         addMixinCFG("mixins.gctcore.smelteryio.json", () -> modLoaded("smelteryio") && modLoaded("jei"));
         addMixinCFG("mixins.gctcore.embers.json", () -> modLoaded("embers") && modLoaded("jei"));
