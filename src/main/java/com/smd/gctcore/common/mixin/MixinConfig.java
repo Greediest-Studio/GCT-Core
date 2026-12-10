@@ -103,6 +103,9 @@ public class MixinConfig implements ILateMixinLoader {
         addModdedMixinCFG("mixins.gctcore.betterendforge.json", "betterendforge");
         addModdedMixinCFG("mixins.gctcore.defaultworldgenerator.json", "defaultworldgenerator-port");
         addModdedMixinCFG("mixins.gctcore.theoneprobe.json", "theoneprobe");
+        addMixinCFG("mixins.gctcore.topalldependents.thermalexpansion.json",
+                () -> modLoaded("topalldependents") && modLoaded("theoneprobe") && modLoaded("thermalexpansion")
+                        && modLoaded("thermalfoundation") && modLoaded("cofhcore"));
         addModdedMixinCFG("mixins.gctcore.mekanism.json", "mekanism");
         addModdedMixinCFG("mixins.gctcore.mekceumoremachine.json", "mekceumoremachine");
         addModdedMixinCFG("mixins.gctcore.quantumthings.json", "randomthings");

@@ -13,3 +13,14 @@ item.thermalinnovation.injector.standard7.name=Potion Injector (Thermal Entropy)
 item.thermalinnovation.quiver.standard5.name=Quiver (Conductive)
 item.thermalinnovation.quiver.standard6.name=Quiver (Crystalline)
 item.thermalinnovation.quiver.standard7.name=Quiver (Thermal Entropy)
+
+info.thermalinnovation.drill.c.5=Area: 5x5x3
+info.thermalinnovation.drill.c.6=Area: 7x7
+info.thermalinnovation.drill.c.7=Area: 5x5x5
+info.thermalinnovation.drill.c.8=Area: 9x9
+info.thermalinnovation.drill.c.9=Area: 7x7x3
+info.thermalinnovation.saw.c.5=Area: 5x5x3
+info.thermalinnovation.saw.c.6=Area: 7x7
+info.thermalinnovation.saw.c.7=Area: 5x5x5
+info.thermalinnovation.saw.c.8=Area: 9x9
+info.thermalinnovation.saw.c.9=Area: 7x7x3

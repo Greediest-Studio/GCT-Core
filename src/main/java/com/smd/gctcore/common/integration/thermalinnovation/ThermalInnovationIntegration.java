@@ -30,13 +30,13 @@ public final class ThermalInnovationIntegration {
                 TIItems.itemDrill.addEntryItem(tier.level, name, ItemDrill.HARVEST_LEVEL[resonant],
                         ItemDrill.EFFICIENCY[resonant] + 1.5F * step, ItemDrill.ATTACK_DAMAGE[resonant] + 0.5F * step,
                         ItemDrill.ENCHANTABILITY[resonant], tier.scaleCapacity(ItemDrill.CAPACITY[resonant]),
-                        tier.scaleCapacity(ItemDrill.XFER[resonant]), ItemDrill.NUM_MODES[resonant], EnumRarity.RARE);
+                        tier.scaleCapacity(ItemDrill.XFER[resonant]), FluxToolMiningMode.modeCount(tier), EnumRarity.RARE);
             }
             if (ItemSaw.enable) {
                 TIItems.itemSaw.addEntryItem(tier.level, name, ItemSaw.HARVEST_LEVEL[resonant],
                         ItemSaw.EFFICIENCY[resonant] + 1.5F * step, ItemSaw.ATTACK_DAMAGE[resonant] + 0.5F * step,
                         ItemSaw.ENCHANTABILITY[resonant], tier.scaleCapacity(ItemSaw.CAPACITY[resonant]),
-                        tier.scaleCapacity(ItemSaw.XFER[resonant]), ItemSaw.NUM_MODES[resonant], EnumRarity.RARE);
+                        tier.scaleCapacity(ItemSaw.XFER[resonant]), FluxToolMiningMode.modeCount(tier), EnumRarity.RARE);
             }
             if (ItemMagnet.enable) {
                 TIItems.itemMagnet.addEntryItem(tier.level, name, tier.scaleCapacity(ItemMagnet.CAPACITY[resonant]),

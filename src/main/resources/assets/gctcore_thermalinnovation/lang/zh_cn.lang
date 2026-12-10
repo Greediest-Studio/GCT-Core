@@ -13,3 +13,14 @@ item.thermalinnovation.injector.standard7.name=药水注射器（热熵）
 item.thermalinnovation.quiver.standard5.name=箭袋（电导）
 item.thermalinnovation.quiver.standard6.name=箭袋（晶体）
 item.thermalinnovation.quiver.standard7.name=箭袋（热熵）
+
+info.thermalinnovation.drill.c.5=区域：5x5x3
+info.thermalinnovation.drill.c.6=区域：7x7
+info.thermalinnovation.drill.c.7=区域：5x5x5
+info.thermalinnovation.drill.c.8=区域：9x9
+info.thermalinnovation.drill.c.9=区域：7x7x3
+info.thermalinnovation.saw.c.5=区域：5x5x3
+info.thermalinnovation.saw.c.6=区域：7x7
+info.thermalinnovation.saw.c.7=区域：5x5x5
+info.thermalinnovation.saw.c.8=区域：9x9
+info.thermalinnovation.saw.c.9=区域：7x7x3
