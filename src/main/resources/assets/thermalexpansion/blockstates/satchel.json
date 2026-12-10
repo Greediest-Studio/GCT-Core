@@ -1,0 +1,581 @@
+{
+  "forge_marker": 1,
+  "variants": {
+    "access=public,color0=0,color1=0,type=standard5": [
+      {
+        "model": "builtin/generated",
+        "textures": {
+          "layer0": "gctcore:items/satchel/satchel_5",
+          "layer2": "thermalexpansion:items/blank",
+          "layer3": "thermalexpansion:items/blank",
+          "layer1": "thermalexpansion:items/satchel/satchel_access_public"
+        },
+        "transform": "forge:default-item"
+      }
+    ],
+    "access=public,color0=0,color1=1,type=standard5": [
+      {
+        "model": "builtin/generated",
+        "textures": {
+          "layer0": "gctcore:items/satchel/satchel_5",
+          "layer2": "thermalexpansion:items/blank",
+          "layer3": "thermalexpansion:items/satchel/satchel_color_1",
+          "layer1": "thermalexpansion:items/satchel/satchel_access_public"
+        },
+        "transform": "forge:default-item"
+      }
+    ],
+    "access=public,color0=1,color1=0,type=standard5": [
+      {
+        "model": "builtin/generated",
+        "textures": {
+          "layer0": "gctcore:items/satchel/satchel_5",
+          "layer2": "thermalexpansion:items/satchel/satchel_color_0",
+          "layer3": "thermalexpansion:items/blank",
+          "layer1": "thermalexpansion:items/satchel/satchel_access_public"
+        },
+        "transform": "forge:default-item"
+      }
+    ],
+    "access=public,color0=1,color1=1,type=standard5": [
+      {
+        "model": "builtin/generated",
+        "textures": {
+          "layer0": "gctcore:items/satchel/satchel_5",
+          "layer2": "thermalexpansion:items/satchel/satchel_color_0",
+          "layer3": "thermalexpansion:items/satchel/satchel_color_1",
+          "layer1": "thermalexpansion:items/satchel/satchel_access_public"
+        },
+        "transform": "forge:default-item"
+      }
+    ],
+    "access=friends,color0=0,color1=0,type=standard5": [
+      {
+        "model": "builtin/generated",
+        "textures": {
+          "layer0": "gctcore:items/satchel/satchel_5",
+          "layer2": "thermalexpansion:items/blank",
+          "layer3": "thermalexpansion:items/blank",
+          "layer1": "thermalexpansion:items/satchel/satchel_access_friends"
+        },
+        "transform": "forge:default-item"
+      }
+    ],
+    "access=friends,color0=0,color1=1,type=standard5": [
+      {
+        "model": "builtin/generated",
+        "textures": {
+          "layer0": "gctcore:items/satchel/satchel_5",
+          "layer2": "thermalexpansion:items/blank",
+          "layer3": "thermalexpansion:items/satchel/satchel_color_1",
+          "layer1": "thermalexpansion:items/satchel/satchel_access_friends"
+        },
+        "transform": "forge:default-item"
+      }
+    ],
+    "access=friends,color0=1,color1=0,type=standard5": [
+      {
+        "model": "builtin/generated",
+        "textures": {
+          "layer0": "gctcore:items/satchel/satchel_5",
+          "layer2": "thermalexpansion:items/satchel/satchel_color_0",
+          "layer3": "thermalexpansion:items/blank",
+          "layer1": "thermalexpansion:items/satchel/satchel_access_friends"
+        },
+        "transform": "forge:default-item"
+      }
+    ],
+    "access=friends,color0=1,color1=1,type=standard5": [
+      {
+        "model": "builtin/generated",
+        "textures": {
+          "layer0": "gctcore:items/satchel/satchel_5",
+          "layer2": "thermalexpansion:items/satchel/satchel_color_0",
+          "layer3": "thermalexpansion:items/satchel/satchel_color_1",
+          "layer1": "thermalexpansion:items/satchel/satchel_access_friends"
+        },
+        "transform": "forge:default-item"
+      }
+    ],
+    "access=team,color0=0,color1=0,type=standard5": [
+      {
+        "model": "builtin/generated",
+        "textures": {
+          "layer0": "gctcore:items/satchel/satchel_5",
+          "layer2": "thermalexpansion:items/blank",
+          "layer3": "thermalexpansion:items/blank",
+          "layer1": "thermalexpansion:items/satchel/satchel_access_team"
+        },
+        "transform": "forge:default-item"
+      }
+    ],
+    "access=team,color0=0,color1=1,type=standard5": [
+      {
+        "model": "builtin/generated",
+        "textures": {
+          "layer0": "gctcore:items/satchel/satchel_5",
+          "layer2": "thermalexpansion:items/blank",
+          "layer3": "thermalexpansion:items/satchel/satchel_color_1",
+          "layer1": "thermalexpansion:items/satchel/satchel_access_team"
+        },
+        "transform": "forge:default-item"
+      }
+    ],
+    "access=team,color0=1,color1=0,type=standard5": [
+      {
+        "model": "builtin/generated",
+        "textures": {
+          "layer0": "gctcore:items/satchel/satchel_5",
+          "layer2": "thermalexpansion:items/satchel/satchel_color_0",
+          "layer3": "thermalexpansion:items/blank",
+          "layer1": "thermalexpansion:items/satchel/satchel_access_team"
+        },
+        "transform": "forge:default-item"
+      }
+    ],
+    "access=team,color0=1,color1=1,type=standard5": [
+      {
+        "model": "builtin/generated",
+        "textures": {
+          "layer0": "gctcore:items/satchel/satchel_5",
+          "layer2": "thermalexpansion:items/satchel/satchel_color_0",
+          "layer3": "thermalexpansion:items/satchel/satchel_color_1",
+          "layer1": "thermalexpansion:items/satchel/satchel_access_team"
+        },
+        "transform": "forge:default-item"
+      }
+    ],
+    "access=private,color0=0,color1=0,type=standard5": [
+      {
+        "model": "builtin/generated",
+        "textures": {
+          "layer0": "gctcore:items/satchel/satchel_5",
+          "layer2": "thermalexpansion:items/blank",
+          "layer3": "thermalexpansion:items/blank",
+          "layer1": "thermalexpansion:items/satchel/satchel_access_private"
+        },
+        "transform": "forge:default-item"
+      }
+    ],
+    "access=private,color0=0,color1=1,type=standard5": [
+      {
+        "model": "builtin/generated",
+        "textures": {
+          "layer0": "gctcore:items/satchel/satchel_5",
+          "layer2": "thermalexpansion:items/blank",
+          "layer3": "thermalexpansion:items/satchel/satchel_color_1",
+          "layer1": "thermalexpansion:items/satchel/satchel_access_private"
+        },
+        "transform": "forge:default-item"
+      }
+    ],
+    "access=private,color0=1,color1=0,type=standard5": [
+      {
+        "model": "builtin/generated",
+        "textures": {
+          "layer0": "gctcore:items/satchel/satchel_5",
+          "layer2": "thermalexpansion:items/satchel/satchel_color_0",
+          "layer3": "thermalexpansion:items/blank",
+          "layer1": "thermalexpansion:items/satchel/satchel_access_private"
+        },
+        "transform": "forge:default-item"
+      }
+    ],
+    "access=private,color0=1,color1=1,type=standard5": [
+      {
+        "model": "builtin/generated",
+        "textures": {
+          "layer0": "gctcore:items/satchel/satchel_5",
+          "layer2": "thermalexpansion:items/satchel/satchel_color_0",
+          "layer3": "thermalexpansion:items/satchel/satchel_color_1",
+          "layer1": "thermalexpansion:items/satchel/satchel_access_private"
+        },
+        "transform": "forge:default-item"
+      }
+    ],
+    "access=public,color0=0,color1=0,type=standard6": [
+      {
+        "model": "builtin/generated",
+        "textures": {
+          "layer0": "gctcore:items/satchel/satchel_6",
+          "layer2": "thermalexpansion:items/blank",
+          "layer3": "thermalexpansion:items/blank",
+          "layer1": "thermalexpansion:items/satchel/satchel_access_public"
+        },
+        "transform": "forge:default-item"
+      }
+    ],
+    "access=public,color0=0,color1=0,type=standard7": [
+      {
+        "model": "builtin/generated",
+        "textures": {
+          "layer0": "gctcore:items/satchel/satchel_7",
+          "layer2": "thermalexpansion:items/blank",
+          "layer3": "thermalexpansion:items/blank",
+          "layer1": "thermalexpansion:items/satchel/satchel_access_public"
+        },
+        "transform": "forge:default-item"
+      }
+    ],
+    "access=public,color0=0,color1=1,type=standard6": [
+      {
+        "model": "builtin/generated",
+        "textures": {
+          "layer0": "gctcore:items/satchel/satchel_6",
+          "layer2": "thermalexpansion:items/blank",
+          "layer3": "thermalexpansion:items/satchel/satchel_color_1",
+          "layer1": "thermalexpansion:items/satchel/satchel_access_public"
+        },
+        "transform": "forge:default-item"
+      }
+    ],
+    "access=public,color0=0,color1=1,type=standard7": [
+      {
+        "model": "builtin/generated",
+        "textures": {
+          "layer0": "gctcore:items/satchel/satchel_7",
+          "layer2": "thermalexpansion:items/blank",
+          "layer3": "thermalexpansion:items/satchel/satchel_color_1",
+          "layer1": "thermalexpansion:items/satchel/satchel_access_public"
+        },
+        "transform": "forge:default-item"
+      }
+    ],
+    "access=public,color0=1,color1=0,type=standard6": [
+      {
+        "model": "builtin/generated",
+        "textures": {
+          "layer0": "gctcore:items/satchel/satchel_6",
+          "layer2": "thermalexpansion:items/satchel/satchel_color_0",
+          "layer3": "thermalexpansion:items/blank",
+          "layer1": "thermalexpansion:items/satchel/satchel_access_public"
+        },
+        "transform": "forge:default-item"
+      }
+    ],
+    "access=public,color0=1,color1=0,type=standard7": [
+      {
+        "model": "builtin/generated",
+        "textures": {
+          "layer0": "gctcore:items/satchel/satchel_7",
+          "layer2": "thermalexpansion:items/satchel/satchel_color_0",
+          "layer3": "thermalexpansion:items/blank",
+          "layer1": "thermalexpansion:items/satchel/satchel_access_public"
+        },
+        "transform": "forge:default-item"
+      }
+    ],
+    "access=public,color0=1,color1=1,type=standard6": [
+      {
+        "model": "builtin/generated",
+        "textures": {
+          "layer0": "gctcore:items/satchel/satchel_6",
+          "layer2": "thermalexpansion:items/satchel/satchel_color_0",
+          "layer3": "thermalexpansion:items/satchel/satchel_color_1",
+          "layer1": "thermalexpansion:items/satchel/satchel_access_public"
+        },
+        "transform": "forge:default-item"
+      }
+    ],
+    "access=public,color0=1,color1=1,type=standard7": [
+      {
+        "model": "builtin/generated",
+        "textures": {
+          "layer0": "gctcore:items/satchel/satchel_7",
+          "layer2": "thermalexpansion:items/satchel/satchel_color_0",
+          "layer3": "thermalexpansion:items/satchel/satchel_color_1",
+          "layer1": "thermalexpansion:items/satchel/satchel_access_public"
+        },
+        "transform": "forge:default-item"
+      }
+    ],
+    "access=friends,color0=0,color1=0,type=standard6": [
+      {
+        "model": "builtin/generated",
+        "textures": {
+          "layer0": "gctcore:items/satchel/satchel_6",
+          "layer2": "thermalexpansion:items/blank",
+          "layer3": "thermalexpansion:items/blank",
+          "layer1": "thermalexpansion:items/satchel/satchel_access_friends"
+        },
+        "transform": "forge:default-item"
+      }
+    ],
+    "access=friends,color0=0,color1=0,type=standard7": [
+      {
+        "model": "builtin/generated",
+        "textures": {
+          "layer0": "gctcore:items/satchel/satchel_7",
+          "layer2": "thermalexpansion:items/blank",
+          "layer3": "thermalexpansion:items/blank",
+          "layer1": "thermalexpansion:items/satchel/satchel_access_friends"
+        },
+        "transform": "forge:default-item"
+      }
+    ],
+    "access=friends,color0=0,color1=1,type=standard6": [
+      {
+        "model": "builtin/generated",
+        "textures": {
+          "layer0": "gctcore:items/satchel/satchel_6",
+          "layer2": "thermalexpansion:items/blank",
+          "layer3": "thermalexpansion:items/satchel/satchel_color_1",
+          "layer1": "thermalexpansion:items/satchel/satchel_access_friends"
+        },
+        "transform": "forge:default-item"
+      }
+    ],
+    "access=friends,color0=0,color1=1,type=standard7": [
+      {
+        "model": "builtin/generated",
+        "textures": {
+          "layer0": "gctcore:items/satchel/satchel_7",
+          "layer2": "thermalexpansion:items/blank",
+          "layer3": "thermalexpansion:items/satchel/satchel_color_1",
+          "layer1": "thermalexpansion:items/satchel/satchel_access_friends"
+        },
+        "transform": "forge:default-item"
+      }
+    ],
+    "access=friends,color0=1,color1=0,type=standard6": [
+      {
+        "model": "builtin/generated",
+        "textures": {
+          "layer0": "gctcore:items/satchel/satchel_6",
+          "layer2": "thermalexpansion:items/satchel/satchel_color_0",
+          "layer3": "thermalexpansion:items/blank",
+          "layer1": "thermalexpansion:items/satchel/satchel_access_friends"
+        },
+        "transform": "forge:default-item"
+      }
+    ],
+    "access=friends,color0=1,color1=0,type=standard7": [
+      {
+        "model": "builtin/generated",
+        "textures": {
+          "layer0": "gctcore:items/satchel/satchel_7",
+          "layer2": "thermalexpansion:items/satchel/satchel_color_0",
+          "layer3": "thermalexpansion:items/blank",
+          "layer1": "thermalexpansion:items/satchel/satchel_access_friends"
+        },
+        "transform": "forge:default-item"
+      }
+    ],
+    "access=friends,color0=1,color1=1,type=standard6": [
+      {
+        "model": "builtin/generated",
+        "textures": {
+          "layer0": "gctcore:items/satchel/satchel_6",
+          "layer2": "thermalexpansion:items/satchel/satchel_color_0",
+          "layer3": "thermalexpansion:items/satchel/satchel_color_1",
+          "layer1": "thermalexpansion:items/satchel/satchel_access_friends"
+        },
+        "transform": "forge:default-item"
+      }
+    ],
+    "access=friends,color0=1,color1=1,type=standard7": [
+      {
+        "model": "builtin/generated",
+        "textures": {
+          "layer0": "gctcore:items/satchel/satchel_7",
+          "layer2": "thermalexpansion:items/satchel/satchel_color_0",
+          "layer3": "thermalexpansion:items/satchel/satchel_color_1",
+          "layer1": "thermalexpansion:items/satchel/satchel_access_friends"
+        },
+        "transform": "forge:default-item"
+      }
+    ],
+    "access=team,color0=0,color1=0,type=standard6": [
+      {
+        "model": "builtin/generated",
+        "textures": {
+          "layer0": "gctcore:items/satchel/satchel_6",
+          "layer2": "thermalexpansion:items/blank",
+          "layer3": "thermalexpansion:items/blank",
+          "layer1": "thermalexpansion:items/satchel/satchel_access_team"
+        },
+        "transform": "forge:default-item"
+      }
+    ],
+    "access=team,color0=0,color1=0,type=standard7": [
+      {
+        "model": "builtin/generated",
+        "textures": {
+          "layer0": "gctcore:items/satchel/satchel_7",
+          "layer2": "thermalexpansion:items/blank",
+          "layer3": "thermalexpansion:items/blank",
+          "layer1": "thermalexpansion:items/satchel/satchel_access_team"
+        },
+        "transform": "forge:default-item"
+      }
+    ],
+    "access=team,color0=0,color1=1,type=standard6": [
+      {
+        "model": "builtin/generated",
+        "textures": {
+          "layer0": "gctcore:items/satchel/satchel_6",
+          "layer2": "thermalexpansion:items/blank",
+          "layer3": "thermalexpansion:items/satchel/satchel_color_1",
+          "layer1": "thermalexpansion:items/satchel/satchel_access_team"
+        },
+        "transform": "forge:default-item"
+      }
+    ],
+    "access=team,color0=0,color1=1,type=standard7": [
+      {
+        "model": "builtin/generated",
+        "textures": {
+          "layer0": "gctcore:items/satchel/satchel_7",
+          "layer2": "thermalexpansion:items/blank",
+          "layer3": "thermalexpansion:items/satchel/satchel_color_1",
+          "layer1": "thermalexpansion:items/satchel/satchel_access_team"
+        },
+        "transform": "forge:default-item"
+      }
+    ],
+    "access=team,color0=1,color1=0,type=standard6": [
+      {
+        "model": "builtin/generated",
+        "textures": {
+          "layer0": "gctcore:items/satchel/satchel_6",
+          "layer2": "thermalexpansion:items/satchel/satchel_color_0",
+          "layer3": "thermalexpansion:items/blank",
+          "layer1": "thermalexpansion:items/satchel/satchel_access_team"
+        },
+        "transform": "forge:default-item"
+      }
+    ],
+    "access=team,color0=1,color1=0,type=standard7": [
+      {
+        "model": "builtin/generated",
+        "textures": {
+          "layer0": "gctcore:items/satchel/satchel_7",
+          "layer2": "thermalexpansion:items/satchel/satchel_color_0",
+          "layer3": "thermalexpansion:items/blank",
+          "layer1": "thermalexpansion:items/satchel/satchel_access_team"
+        },
+        "transform": "forge:default-item"
+      }
+    ],
+    "access=team,color0=1,color1=1,type=standard6": [
+      {
+        "model": "builtin/generated",
+        "textures": {
+          "layer0": "gctcore:items/satchel/satchel_6",
+          "layer2": "thermalexpansion:items/satchel/satchel_color_0",
+          "layer3": "thermalexpansion:items/satchel/satchel_color_1",
+          "layer1": "thermalexpansion:items/satchel/satchel_access_team"
+        },
+        "transform": "forge:default-item"
+      }
+    ],
+    "access=team,color0=1,color1=1,type=standard7": [
+      {
+        "model": "builtin/generated",
+        "textures": {
+          "layer0": "gctcore:items/satchel/satchel_7",
+          "layer2": "thermalexpansion:items/satchel/satchel_color_0",
+          "layer3": "thermalexpansion:items/satchel/satchel_color_1",
+          "layer1": "thermalexpansion:items/satchel/satchel_access_team"
+        },
+        "transform": "forge:default-item"
+      }
+    ],
+    "access=private,color0=0,color1=0,type=standard6": [
+      {
+        "model": "builtin/generated",
+        "textures": {
+          "layer0": "gctcore:items/satchel/satchel_6",
+          "layer2": "thermalexpansion:items/blank",
+          "layer3": "thermalexpansion:items/blank",
+          "layer1": "thermalexpansion:items/satchel/satchel_access_private"
+        },
+        "transform": "forge:default-item"
+      }
+    ],
+    "access=private,color0=0,color1=0,type=standard7": [
+      {
+        "model": "builtin/generated",
+        "textures": {
+          "layer0": "gctcore:items/satchel/satchel_7",
+          "layer2": "thermalexpansion:items/blank",
+          "layer3": "thermalexpansion:items/blank",
+          "layer1": "thermalexpansion:items/satchel/satchel_access_private"
+        },
+        "transform": "forge:default-item"
+      }
+    ],
+    "access=private,color0=0,color1=1,type=standard6": [
+      {
+        "model": "builtin/generated",
+        "textures": {
+          "layer0": "gctcore:items/satchel/satchel_6",
+          "layer2": "thermalexpansion:items/blank",
+          "layer3": "thermalexpansion:items/satchel/satchel_color_1",
+          "layer1": "thermalexpansion:items/satchel/satchel_access_private"
+        },
+        "transform": "forge:default-item"
+      }
+    ],
+    "access=private,color0=0,color1=1,type=standard7": [
+      {
+        "model": "builtin/generated",
+        "textures": {
+          "layer0": "gctcore:items/satchel/satchel_7",
+          "layer2": "thermalexpansion:items/blank",
+          "layer3": "thermalexpansion:items/satchel/satchel_color_1",
+          "layer1": "thermalexpansion:items/satchel/satchel_access_private"
+        },
+        "transform": "forge:default-item"
+      }
+    ],
+    "access=private,color0=1,color1=0,type=standard6": [
+      {
+        "model": "builtin/generated",
+        "textures": {
+          "layer0": "gctcore:items/satchel/satchel_6",
+          "layer2": "thermalexpansion:items/satchel/satchel_color_0",
+          "layer3": "thermalexpansion:items/blank",
+          "layer1": "thermalexpansion:items/satchel/satchel_access_private"
+        },
+        "transform": "forge:default-item"
+      }
+    ],
+    "access=private,color0=1,color1=0,type=standard7": [
+      {
+        "model": "builtin/generated",
+        "textures": {
+          "layer0": "gctcore:items/satchel/satchel_7",
+          "layer2": "thermalexpansion:items/satchel/satchel_color_0",
+          "layer3": "thermalexpansion:items/blank",
+          "layer1": "thermalexpansion:items/satchel/satchel_access_private"
+        },
+        "transform": "forge:default-item"
+      }
+    ],
+    "access=private,color0=1,color1=1,type=standard6": [
+      {
+        "model": "builtin/generated",
+        "textures": {
+          "layer0": "gctcore:items/satchel/satchel_6",
+          "layer2": "thermalexpansion:items/satchel/satchel_color_0",
+          "layer3": "thermalexpansion:items/satchel/satchel_color_1",
+          "layer1": "thermalexpansion:items/satchel/satchel_access_private"
+        },
+        "transform": "forge:default-item"
+      }
+    ],
+    "access=private,color0=1,color1=1,type=standard7": [
+      {
+        "model": "builtin/generated",
+        "textures": {
+          "layer0": "gctcore:items/satchel/satchel_7",
+          "layer2": "thermalexpansion:items/satchel/satchel_color_0",
+          "layer3": "thermalexpansion:items/satchel/satchel_color_1",
+          "layer1": "thermalexpansion:items/satchel/satchel_access_private"
+        },
+        "transform": "forge:default-item"
+      }
+    ]
+  }
+}

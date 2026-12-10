@@ -1,0 +1,11 @@
+High tier sprites are recolored from the Resonant sprites of Thermal Expansion,
+Thermal Foundation, Thermal Dynamics, Thermal Cultivation and Thermal Innovation
+by Team CoFH. Original artwork and these derivatives:
+Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International.
+
+https://github.com/CoFH/ThermalExpansion-1.12-Legacy
+https://github.com/CoFH/ThermalFoundation-1.12-Legacy
+https://github.com/CoFH/ThermalDynamics-1.12-Legacy
+https://github.com/CoFH/ThermalCultivation-1.12-Legacy
+https://github.com/CoFH/ThermalInnovation-1.12-Legacy
+https://creativecommons.org/licenses/by-nc-sa/4.0/

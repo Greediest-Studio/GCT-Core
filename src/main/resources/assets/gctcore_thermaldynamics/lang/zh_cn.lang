@@ -1,0 +1,9 @@
+item.thermaldynamics.servo.5.name=电导伺服器
+item.thermaldynamics.servo.6.name=晶体伺服器
+item.thermaldynamics.servo.7.name=热熵伺服器
+item.thermaldynamics.filter.5.name=电导过滤器
+item.thermaldynamics.filter.6.name=晶体过滤器
+item.thermaldynamics.filter.7.name=热熵过滤器
+item.thermaldynamics.retriever.5.name=电导检索器
+item.thermaldynamics.retriever.6.name=晶体检索器
+item.thermaldynamics.retriever.7.name=热熵检索器

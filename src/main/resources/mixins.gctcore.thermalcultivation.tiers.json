@@ -1,0 +1,10 @@
+{
+  "required": true,
+  "minVersion": "0.8.5",
+  "package": "com.smd.gctcore.common.mixin.thermalcultivation",
+  "compatibilityLevel": "JAVA_8",
+  "refmap": "mixins.gctcore.refmap.json",
+  "mixins": [
+    "MixinWateringCanTier"
+  ]
+}

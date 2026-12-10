@@ -1,0 +1,21 @@
+{
+  "required": true,
+  "minVersion": "0.8.5",
+  "package": "com.smd.gctcore.common.mixin.thermaldynamics",
+  "compatibilityLevel": "JAVA_8",
+  "refmap": "mixins.gctcore.refmap.json",
+  "mixins": [
+    "MixinAttachmentTiers",
+    "MixinConnectionTier",
+    "MixinAttachmentRecipes",
+    "MixinServoItemStats",
+    "MixinServoFluidStats",
+    "MixinServoRedstone",
+    "MixinFilterStats",
+    "MixinFilterGrid"
+  ],
+  "client": [
+    "MixinAttachmentModels",
+    "MixinAttachmentTextures"
+  ]
+}

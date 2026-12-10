@@ -1,0 +1,401 @@
+{
+  "forge_marker": 1,
+  "variants": {
+    "color0=0,mode=0_0,type=standard5": [
+      {
+        "model": "builtin/generated",
+        "textures": {
+          "layer0": "gctcore:items/capacitor/capacitor_5",
+          "layer2": "thermalexpansion:items/blank",
+          "layer1": "thermalexpansion:items/capacitor/capacitor_mode_0_0"
+        },
+        "transform": "forge:default-item"
+      }
+    ],
+    "color0=0,mode=0_1,type=standard5": [
+      {
+        "model": "builtin/generated",
+        "textures": {
+          "layer0": "gctcore:items/capacitor/capacitor_5",
+          "layer2": "thermalexpansion:items/blank",
+          "layer1": "thermalexpansion:items/capacitor/capacitor_mode_0_1"
+        },
+        "transform": "forge:default-item"
+      }
+    ],
+    "color0=0,mode=0_2,type=standard5": [
+      {
+        "model": "builtin/generated",
+        "textures": {
+          "layer0": "gctcore:items/capacitor/capacitor_5",
+          "layer2": "thermalexpansion:items/blank",
+          "layer1": "thermalexpansion:items/capacitor/capacitor_mode_0_2"
+        },
+        "transform": "forge:default-item"
+      }
+    ],
+    "color0=0,mode=1_0,type=standard5": [
+      {
+        "model": "builtin/generated",
+        "textures": {
+          "layer0": "gctcore:items/capacitor/capacitor_5",
+          "layer2": "thermalexpansion:items/blank",
+          "layer1": "thermalexpansion:items/capacitor/capacitor_mode_1_0"
+        },
+        "transform": "forge:default-item"
+      }
+    ],
+    "color0=0,mode=1_1,type=standard5": [
+      {
+        "model": "builtin/generated",
+        "textures": {
+          "layer0": "gctcore:items/capacitor/capacitor_5",
+          "layer2": "thermalexpansion:items/blank",
+          "layer1": "thermalexpansion:items/capacitor/capacitor_mode_1_1"
+        },
+        "transform": "forge:default-item"
+      }
+    ],
+    "color0=0,mode=1_2,type=standard5": [
+      {
+        "model": "builtin/generated",
+        "textures": {
+          "layer0": "gctcore:items/capacitor/capacitor_5",
+          "layer2": "thermalexpansion:items/blank",
+          "layer1": "thermalexpansion:items/capacitor/capacitor_mode_1_2"
+        },
+        "transform": "forge:default-item"
+      }
+    ],
+    "color0=1,mode=0_0,type=standard5": [
+      {
+        "model": "builtin/generated",
+        "textures": {
+          "layer0": "gctcore:items/capacitor/capacitor_5",
+          "layer2": "thermalexpansion:items/capacitor/capacitor_color_0",
+          "layer1": "thermalexpansion:items/capacitor/capacitor_mode_0_0"
+        },
+        "transform": "forge:default-item"
+      }
+    ],
+    "color0=1,mode=0_1,type=standard5": [
+      {
+        "model": "builtin/generated",
+        "textures": {
+          "layer0": "gctcore:items/capacitor/capacitor_5",
+          "layer2": "thermalexpansion:items/capacitor/capacitor_color_0",
+          "layer1": "thermalexpansion:items/capacitor/capacitor_mode_0_1"
+        },
+        "transform": "forge:default-item"
+      }
+    ],
+    "color0=1,mode=0_2,type=standard5": [
+      {
+        "model": "builtin/generated",
+        "textures": {
+          "layer0": "gctcore:items/capacitor/capacitor_5",
+          "layer2": "thermalexpansion:items/capacitor/capacitor_color_0",
+          "layer1": "thermalexpansion:items/capacitor/capacitor_mode_0_2"
+        },
+        "transform": "forge:default-item"
+      }
+    ],
+    "color0=1,mode=1_0,type=standard5": [
+      {
+        "model": "builtin/generated",
+        "textures": {
+          "layer0": "gctcore:items/capacitor/capacitor_5",
+          "layer2": "thermalexpansion:items/capacitor/capacitor_color_0",
+          "layer1": "thermalexpansion:items/capacitor/capacitor_mode_1_0"
+        },
+        "transform": "forge:default-item"
+      }
+    ],
+    "color0=1,mode=1_1,type=standard5": [
+      {
+        "model": "builtin/generated",
+        "textures": {
+          "layer0": "gctcore:items/capacitor/capacitor_5",
+          "layer2": "thermalexpansion:items/capacitor/capacitor_color_0",
+          "layer1": "thermalexpansion:items/capacitor/capacitor_mode_1_1"
+        },
+        "transform": "forge:default-item"
+      }
+    ],
+    "color0=1,mode=1_2,type=standard5": [
+      {
+        "model": "builtin/generated",
+        "textures": {
+          "layer0": "gctcore:items/capacitor/capacitor_5",
+          "layer2": "thermalexpansion:items/capacitor/capacitor_color_0",
+          "layer1": "thermalexpansion:items/capacitor/capacitor_mode_1_2"
+        },
+        "transform": "forge:default-item"
+      }
+    ],
+    "color0=0,mode=0_0,type=standard6": [
+      {
+        "model": "builtin/generated",
+        "textures": {
+          "layer0": "gctcore:items/capacitor/capacitor_6",
+          "layer2": "thermalexpansion:items/blank",
+          "layer1": "thermalexpansion:items/capacitor/capacitor_mode_0_0"
+        },
+        "transform": "forge:default-item"
+      }
+    ],
+    "color0=0,mode=0_0,type=standard7": [
+      {
+        "model": "builtin/generated",
+        "textures": {
+          "layer0": "gctcore:items/capacitor/capacitor_7",
+          "layer2": "thermalexpansion:items/blank",
+          "layer1": "thermalexpansion:items/capacitor/capacitor_mode_0_0"
+        },
+        "transform": "forge:default-item"
+      }
+    ],
+    "color0=0,mode=0_1,type=standard6": [
+      {
+        "model": "builtin/generated",
+        "textures": {
+          "layer0": "gctcore:items/capacitor/capacitor_6",
+          "layer2": "thermalexpansion:items/blank",
+          "layer1": "thermalexpansion:items/capacitor/capacitor_mode_0_1"
+        },
+        "transform": "forge:default-item"
+      }
+    ],
+    "color0=0,mode=0_1,type=standard7": [
+      {
+        "model": "builtin/generated",
+        "textures": {
+          "layer0": "gctcore:items/capacitor/capacitor_7",
+          "layer2": "thermalexpansion:items/blank",
+          "layer1": "thermalexpansion:items/capacitor/capacitor_mode_0_1"
+        },
+        "transform": "forge:default-item"
+      }
+    ],
+    "color0=0,mode=0_2,type=standard6": [
+      {
+        "model": "builtin/generated",
+        "textures": {
+          "layer0": "gctcore:items/capacitor/capacitor_6",
+          "layer2": "thermalexpansion:items/blank",
+          "layer1": "thermalexpansion:items/capacitor/capacitor_mode_0_2"
+        },
+        "transform": "forge:default-item"
+      }
+    ],
+    "color0=0,mode=0_2,type=standard7": [
+      {
+        "model": "builtin/generated",
+        "textures": {
+          "layer0": "gctcore:items/capacitor/capacitor_7",
+          "layer2": "thermalexpansion:items/blank",
+          "layer1": "thermalexpansion:items/capacitor/capacitor_mode_0_2"
+        },
+        "transform": "forge:default-item"
+      }
+    ],
+    "color0=0,mode=1_0,type=standard6": [
+      {
+        "model": "builtin/generated",
+        "textures": {
+          "layer0": "gctcore:items/capacitor/capacitor_6",
+          "layer2": "thermalexpansion:items/blank",
+          "layer1": "thermalexpansion:items/capacitor/capacitor_mode_1_0"
+        },
+        "transform": "forge:default-item"
+      }
+    ],
+    "color0=0,mode=1_0,type=standard7": [
+      {
+        "model": "builtin/generated",
+        "textures": {
+          "layer0": "gctcore:items/capacitor/capacitor_7",
+          "layer2": "thermalexpansion:items/blank",
+          "layer1": "thermalexpansion:items/capacitor/capacitor_mode_1_0"
+        },
+        "transform": "forge:default-item"
+      }
+    ],
+    "color0=0,mode=1_1,type=standard6": [
+      {
+        "model": "builtin/generated",
+        "textures": {
+          "layer0": "gctcore:items/capacitor/capacitor_6",
+          "layer2": "thermalexpansion:items/blank",
+          "layer1": "thermalexpansion:items/capacitor/capacitor_mode_1_1"
+        },
+        "transform": "forge:default-item"
+      }
+    ],
+    "color0=0,mode=1_1,type=standard7": [
+      {
+        "model": "builtin/generated",
+        "textures": {
+          "layer0": "gctcore:items/capacitor/capacitor_7",
+          "layer2": "thermalexpansion:items/blank",
+          "layer1": "thermalexpansion:items/capacitor/capacitor_mode_1_1"
+        },
+        "transform": "forge:default-item"
+      }
+    ],
+    "color0=0,mode=1_2,type=standard6": [
+      {
+        "model": "builtin/generated",
+        "textures": {
+          "layer0": "gctcore:items/capacitor/capacitor_6",
+          "layer2": "thermalexpansion:items/blank",
+          "layer1": "thermalexpansion:items/capacitor/capacitor_mode_1_2"
+        },
+        "transform": "forge:default-item"
+      }
+    ],
+    "color0=0,mode=1_2,type=standard7": [
+      {
+        "model": "builtin/generated",
+        "textures": {
+          "layer0": "gctcore:items/capacitor/capacitor_7",
+          "layer2": "thermalexpansion:items/blank",
+          "layer1": "thermalexpansion:items/capacitor/capacitor_mode_1_2"
+        },
+        "transform": "forge:default-item"
+      }
+    ],
+    "color0=1,mode=0_0,type=standard6": [
+      {
+        "model": "builtin/generated",
+        "textures": {
+          "layer0": "gctcore:items/capacitor/capacitor_6",
+          "layer2": "thermalexpansion:items/capacitor/capacitor_color_0",
+          "layer1": "thermalexpansion:items/capacitor/capacitor_mode_0_0"
+        },
+        "transform": "forge:default-item"
+      }
+    ],
+    "color0=1,mode=0_0,type=standard7": [
+      {
+        "model": "builtin/generated",
+        "textures": {
+          "layer0": "gctcore:items/capacitor/capacitor_7",
+          "layer2": "thermalexpansion:items/capacitor/capacitor_color_0",
+          "layer1": "thermalexpansion:items/capacitor/capacitor_mode_0_0"
+        },
+        "transform": "forge:default-item"
+      }
+    ],
+    "color0=1,mode=0_1,type=standard6": [
+      {
+        "model": "builtin/generated",
+        "textures": {
+          "layer0": "gctcore:items/capacitor/capacitor_6",
+          "layer2": "thermalexpansion:items/capacitor/capacitor_color_0",
+          "layer1": "thermalexpansion:items/capacitor/capacitor_mode_0_1"
+        },
+        "transform": "forge:default-item"
+      }
+    ],
+    "color0=1,mode=0_1,type=standard7": [
+      {
+        "model": "builtin/generated",
+        "textures": {
+          "layer0": "gctcore:items/capacitor/capacitor_7",
+          "layer2": "thermalexpansion:items/capacitor/capacitor_color_0",
+          "layer1": "thermalexpansion:items/capacitor/capacitor_mode_0_1"
+        },
+        "transform": "forge:default-item"
+      }
+    ],
+    "color0=1,mode=0_2,type=standard6": [
+      {
+        "model": "builtin/generated",
+        "textures": {
+          "layer0": "gctcore:items/capacitor/capacitor_6",
+          "layer2": "thermalexpansion:items/capacitor/capacitor_color_0",
+          "layer1": "thermalexpansion:items/capacitor/capacitor_mode_0_2"
+        },
+        "transform": "forge:default-item"
+      }
+    ],
+    "color0=1,mode=0_2,type=standard7": [
+      {
+        "model": "builtin/generated",
+        "textures": {
+          "layer0": "gctcore:items/capacitor/capacitor_7",
+          "layer2": "thermalexpansion:items/capacitor/capacitor_color_0",
+          "layer1": "thermalexpansion:items/capacitor/capacitor_mode_0_2"
+        },
+        "transform": "forge:default-item"
+      }
+    ],
+    "color0=1,mode=1_0,type=standard6": [
+      {
+        "model": "builtin/generated",
+        "textures": {
+          "layer0": "gctcore:items/capacitor/capacitor_6",
+          "layer2": "thermalexpansion:items/capacitor/capacitor_color_0",
+          "layer1": "thermalexpansion:items/capacitor/capacitor_mode_1_0"
+        },
+        "transform": "forge:default-item"
+      }
+    ],
+    "color0=1,mode=1_0,type=standard7": [
+      {
+        "model": "builtin/generated",
+        "textures": {
+          "layer0": "gctcore:items/capacitor/capacitor_7",
+          "layer2": "thermalexpansion:items/capacitor/capacitor_color_0",
+          "layer1": "thermalexpansion:items/capacitor/capacitor_mode_1_0"
+        },
+        "transform": "forge:default-item"
+      }
+    ],
+    "color0=1,mode=1_1,type=standard6": [
+      {
+        "model": "builtin/generated",
+        "textures": {
+          "layer0": "gctcore:items/capacitor/capacitor_6",
+          "layer2": "thermalexpansion:items/capacitor/capacitor_color_0",
+          "layer1": "thermalexpansion:items/capacitor/capacitor_mode_1_1"
+        },
+        "transform": "forge:default-item"
+      }
+    ],
+    "color0=1,mode=1_1,type=standard7": [
+      {
+        "model": "builtin/generated",
+        "textures": {
+          "layer0": "gctcore:items/capacitor/capacitor_7",
+          "layer2": "thermalexpansion:items/capacitor/capacitor_color_0",
+          "layer1": "thermalexpansion:items/capacitor/capacitor_mode_1_1"
+        },
+        "transform": "forge:default-item"
+      }
+    ],
+    "color0=1,mode=1_2,type=standard6": [
+      {
+        "model": "builtin/generated",
+        "textures": {
+          "layer0": "gctcore:items/capacitor/capacitor_6",
+          "layer2": "thermalexpansion:items/capacitor/capacitor_color_0",
+          "layer1": "thermalexpansion:items/capacitor/capacitor_mode_1_2"
+        },
+        "transform": "forge:default-item"
+      }
+    ],
+    "color0=1,mode=1_2,type=standard7": [
+      {
+        "model": "builtin/generated",
+        "textures": {
+          "layer0": "gctcore:items/capacitor/capacitor_7",
+          "layer2": "thermalexpansion:items/capacitor/capacitor_color_0",
+          "layer1": "thermalexpansion:items/capacitor/capacitor_mode_1_2"
+        },
+        "transform": "forge:default-item"
+      }
+    ]
+  }
+}

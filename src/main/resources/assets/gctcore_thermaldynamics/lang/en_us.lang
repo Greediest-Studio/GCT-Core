@@ -1,0 +1,9 @@
+item.thermaldynamics.servo.5.name=Conductive Servo
+item.thermaldynamics.servo.6.name=Crystalline Servo
+item.thermaldynamics.servo.7.name=Thermal Entropy Servo
+item.thermaldynamics.filter.5.name=Conductive Filter
+item.thermaldynamics.filter.6.name=Crystalline Filter
+item.thermaldynamics.filter.7.name=Thermal Entropy Filter
+item.thermaldynamics.retriever.5.name=Conductive Retriever
+item.thermaldynamics.retriever.6.name=Crystalline Retriever
+item.thermaldynamics.retriever.7.name=Thermal Entropy Retriever

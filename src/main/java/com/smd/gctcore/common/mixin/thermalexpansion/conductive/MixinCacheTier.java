@@ -1,0 +1,28 @@
+package com.smd.gctcore.common.mixin.thermalexpansion.conductive;
+
+import cofh.thermalexpansion.block.storage.TileCache;
+import com.smd.gctcore.common.integration.thermalexpansion.ConductiveTier;
+import org.spongepowered.asm.mixin.Final;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Mutable;
+import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Constant;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.ModifyConstant;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+
+@Mixin(value = TileCache.class, remap = false)
+abstract class MixinCacheTier {
+    @Shadow(remap = false) @Final @Mutable public static int[] CAPACITY;
+
+    @Inject(method = "config", at = @At("RETURN"), require = 1)
+    private static void gctcore$extendCapacity(CallbackInfo ci) {
+        CAPACITY = ConductiveTier.extendCapacities(CAPACITY);
+    }
+
+    @ModifyConstant(method = "getMaxCapacity", constant = @Constant(intValue = 4), require = 2)
+    private static int gctcore$extendCapacityLimit(int limit) {
+        return ConductiveTier.MAX_LEVEL;
+    }
+}

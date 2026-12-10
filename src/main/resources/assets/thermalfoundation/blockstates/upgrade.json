@@ -1,0 +1,59 @@
+{
+  "forge_marker": 1,
+  "variants": {
+    "type=incremental5": [
+      {
+        "model": "builtin/generated",
+        "transform": "forge:default-item",
+        "textures": {
+          "layer0": "gctcore:items/upgrade/incremental_5"
+        }
+      }
+    ],
+    "type=full5": [
+      {
+        "model": "builtin/generated",
+        "transform": "forge:default-item",
+        "textures": {
+          "layer0": "gctcore:items/upgrade/full_5"
+        }
+      }
+    ],
+    "type=incremental6": [
+      {
+        "model": "builtin/generated",
+        "transform": "forge:default-item",
+        "textures": {
+          "layer0": "gctcore:items/upgrade/incremental_6"
+        }
+      }
+    ],
+    "type=incremental7": [
+      {
+        "model": "builtin/generated",
+        "transform": "forge:default-item",
+        "textures": {
+          "layer0": "gctcore:items/upgrade/incremental_7"
+        }
+      }
+    ],
+    "type=full6": [
+      {
+        "model": "builtin/generated",
+        "transform": "forge:default-item",
+        "textures": {
+          "layer0": "gctcore:items/upgrade/full_6"
+        }
+      }
+    ],
+    "type=full7": [
+      {
+        "model": "builtin/generated",
+        "transform": "forge:default-item",
+        "textures": {
+          "layer0": "gctcore:items/upgrade/full_7"
+        }
+      }
+    ]
+  }
+}

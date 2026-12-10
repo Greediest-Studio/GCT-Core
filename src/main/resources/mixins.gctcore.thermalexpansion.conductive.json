@@ -1,0 +1,18 @@
+{
+  "required": true,
+  "minVersion": "0.8.5",
+  "package": "com.smd.gctcore.common.mixin.thermalexpansion.conductive",
+  "compatibilityLevel": "JAVA_8",
+  "refmap": "mixins.gctcore.refmap.json",
+  "mixins": [
+    "MixinTileTier", "MixinMachineTier", "MixinChargerTier", "MixinTankTier", "MixinCellTier",
+    "MixinCacheTier", "MixinDynamoTier",
+    "MixinItemBlockTier", "MixinCreativeTierStacks",
+    "MixinCapacitorItem", "MixinReservoirItem", "MixinSatchelItem", "MixinSatchelFilter",
+    "MixinFrameItem", "MixinUpgradeItem", "MixinConductiveRecipes"
+  ],
+  "client": [
+    "MixinConductiveTextures", "MixinStorageBakery", "MixinReservoirBakery", "MixinFrameBakery",
+    "MixinSatchelFilterGui", "MixinAugmentTab", "MixinStrongboxRenderer"
+  ]
+}
