@@ -174,7 +174,7 @@ dependencies {
 
     runtimeOnly "curse.maven:guide-api-228832:2645992"
 
-    implementation 'mezz:jei:4.32.0'
+    implementation 'mezz:jei:4.39.0'
     implementation 'com.cleanroommc:configanytime:1.0'
     implementation rfg.deobf("curse.maven:DungeonsMod-359619:3435076")
     implementation rfg.deobf("curse.maven:bountifulbaubles-313536:3568240")

@@ -36,6 +36,8 @@
     "resources.MixinFMLClientHandlerResourceReload",
     "MixinPlayerControllerMP",
     "MixinClientCommandHandler",
+    "MixinMinecraftHeiWait",
+    "MixinGuiConnectingHeiWait",
     "renderer.AccessorBufferBuilder",
     "renderer.MixinChunkRenderDispatcher"
   ]

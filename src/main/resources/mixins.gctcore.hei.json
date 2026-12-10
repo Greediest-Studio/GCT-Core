@@ -13,6 +13,7 @@
     "MixinIngredientFilter",
     "MixinHashCache",
     "MixinJeiStarter",
+    "MixinProxyCommonClient",
     "MixinRecipeStages"
   ],
   "server": []

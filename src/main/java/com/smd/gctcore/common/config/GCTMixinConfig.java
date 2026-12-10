@@ -65,6 +65,12 @@ public class GCTMixinConfig {
     @Config.Name("Enable HEI Collapsed Size Fast Path")
     public static boolean enableHEICollapsedSizeCache = true;
 
+    @Config.Comment({"是否在 HEI 开启 startInBackground 时取消对单人世界列表与多人服务器列表的阻断",
+            "允许直接打开世界/服务器列表并选择进入；若进图或连服时 HEI 仍未加载完成，则停留在原版加载世界/连接服务器界面等待其结束"})
+    @Config.Name("Enable HEI Background World List Unlock")
+    @Config.RequiresMcRestart
+    public static boolean enableHEIBackgroundWorldListUnlock = true;
+
     @Config.Comment({"是否禁用匠魂进化法杖右键的投射物属性"})
     @Config.Name("Enable Mixin")
     @Config.RequiresMcRestart

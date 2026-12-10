@@ -63,6 +63,11 @@ public class MixinPlugin implements IMixinConfigPlugin {
                 () -> GCTMixinConfig.enableClientCommandAutoCompleteFix,
                 "MixinClientCommandHandler"
         );
+        addMixinGroup(
+                () -> GCTMixinConfig.enableHEIBackgroundWorldListUnlock,
+                "MixinMinecraftHeiWait",
+                "MixinGuiConnectingHeiWait"
+        );
     }
 
     private static boolean isKirinoScanPresent() {
