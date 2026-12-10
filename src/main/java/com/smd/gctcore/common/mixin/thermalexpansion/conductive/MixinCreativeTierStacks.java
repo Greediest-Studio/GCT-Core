@@ -1,6 +1,7 @@
 package com.smd.gctcore.common.mixin.thermalexpansion.conductive;
 
 import com.smd.gctcore.common.integration.thermalexpansion.ConductiveTier;
+import com.smd.gctcore.common.integration.thermalexpansion.ThermalExpansionIntegration;
 import cofh.thermalexpansion.block.ItemBlockTEBase;
 import cofh.thermalexpansion.block.dynamo.BlockDynamo;
 import cofh.thermalexpansion.block.machine.BlockMachine;
@@ -28,6 +29,7 @@ abstract class MixinCreativeTierStacks {
     private void gctcore$conductiveCreativeStacks(CreativeTabs tab, NonNullList<ItemStack> stacks, CallbackInfo ci) {
         Item item = Item.getItemFromBlock((Block) (Object) this);
         if (!(item instanceof ItemBlockTEBase)) return;
+        ThermalExpansionIntegration.ensureTierTablesConfigured();
         Set<Integer> types = new LinkedHashSet<>();
         for (ItemStack stack : stacks) {
             if (stack.getItem() == item) types.add(stack.getMetadata());

@@ -5,14 +5,25 @@
   "compatibilityLevel": "JAVA_8",
   "refmap": "mixins.gctcore.refmap.json",
   "mixins": [
-    "MixinTileTier", "MixinMachineTier", "MixinMachineThroughput", "MixinChargerTier", "MixinTankTier", "MixinCellTier",
-    "MixinCacheTier", "MixinDynamoTier",
-    "MixinItemBlockTier", "MixinCreativeTierStacks",
-    "MixinCapacitorItem", "MixinReservoirItem", "MixinSatchelItem", "MixinSatchelFilter",
-    "MixinFrameItem", "MixinUpgradeItem", "MixinConductiveRecipes"
+    "MixinTileTier",
+    "MixinMachineTier",
+    "MixinMachineThroughput",
+    "MixinChargerTier",
+    "MixinTankTier",
+    "MixinCellTier",
+    "MixinCacheTier",
+    "MixinDynamoTier",
+    "MixinItemBlockTier",
+    "MixinCreativeTierStacks",
+    "MixinSatchelFilter",
+    "MixinUpgradeItem"
   ],
   "client": [
-    "MixinConductiveTextures", "MixinStorageBakery", "MixinReservoirBakery", "MixinFrameBakery",
-    "MixinSatchelFilterGui", "MixinAugmentTab", "MixinStrongboxRenderer"
+    "MixinStorageBakery",
+    "MixinReservoirBakery",
+    "MixinFrameBakery",
+    "MixinSatchelFilterGui",
+    "MixinAugmentTab",
+    "MixinStrongboxRenderer"
   ]
 }

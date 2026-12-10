@@ -1,0 +1,16 @@
+{
+  "package": "com.smd.gctcore.common.mixin.thebetweenlands",
+  "refmap": "mixins.gctcore.refmap.json",
+  "target": "@env(DEFAULT)",
+  "minVersion": "0.8",
+  "compatibilityLevel": "JAVA_8",
+  "mixins": [
+    "MixinCompostRecipe",
+    "MixinPestleAndMortarRecipe",
+    "MixinAnimatorRecipe",
+    "MixinPurifierRecipe"
+  ],
+  "client": [
+    "MixinItemTooltipHandler"
+  ]
+}

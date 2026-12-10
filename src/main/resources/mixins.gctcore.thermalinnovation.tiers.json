@@ -5,11 +5,7 @@
   "compatibilityLevel": "JAVA_8",
   "refmap": "mixins.gctcore.refmap.json",
   "mixins": [
-    "MixinSawTier",
-    "MixinDrillTier",
-    "MixinMagnetTier",
-    "MixinInjectorTier",
-    "MixinQuiverTier"
+    "MixinMagnetTier"
   ],
   "client": [
     "MixinMagnetFilterGui"

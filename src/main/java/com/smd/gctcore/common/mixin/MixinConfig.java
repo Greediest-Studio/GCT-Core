@@ -78,8 +78,6 @@ public class MixinConfig implements ILateMixinLoader {
                 () -> modLoaded("thermalexpansion") && modLoaded("thermalfoundation") && modLoaded("cofhcore"));
         addMixinCFG("mixins.gctcore.thermaldynamics.tiers.json",
                 () -> modLoaded("thermaldynamics") && modLoaded("thermalfoundation") && modLoaded("cofhcore"));
-        addMixinCFG("mixins.gctcore.thermalcultivation.tiers.json",
-                () -> modLoaded("thermalcultivation") && modLoaded("thermalfoundation") && modLoaded("cofhcore"));
         addMixinCFG("mixins.gctcore.thermalinnovation.tiers.json",
                 () -> modLoaded("thermalinnovation") && modLoaded("thermalfoundation") && modLoaded("cofhcore"));
         addMixinCFG("mixins.gctcore.forestry.json", () -> modLoaded("forestry") && modLoaded("jei"));
@@ -171,6 +169,18 @@ public class MixinConfig implements ILateMixinLoader {
         addMixinCFG("mixins.gctcore.thebetweenlands.json",
                 () -> modLoaded("thebetweenlands")
                         && GCTMixinConfig.enableBetweenlandsSteepingPotTooltipOptimization);
+        addMixinCFG("mixins.gctcore.thebetweenlands.tooltip.json",
+                () -> modLoaded("thebetweenlands")
+                        && GCTMixinConfig.enableBetweenlandsTooltipOptimization);
+        addMixinCFG("mixins.gctcore.endercore.json",
+                () -> modLoaded("endercore")
+                        && GCTMixinConfig.enableEnderCoreTooltipOptimization);
+        addMixinCFG("mixins.gctcore.enderio.tooltip.json",
+                () -> modLoaded("enderio")
+                        && GCTMixinConfig.enableEnderCoreTooltipOptimization);
+        addMixinCFG("mixins.gctcore.evilcraft.json",
+                () -> modLoaded("evilcraft")
+                        && GCTMixinConfig.enableEvilCraftBroomTooltipOptimization);
     }
 
     @Override

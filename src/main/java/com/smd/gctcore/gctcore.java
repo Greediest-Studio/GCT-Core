@@ -18,7 +18,7 @@ import software.bernie.geckolib3.GeckoLib;
         modid = Tags.MOD_ID,
         name = Tags.MOD_NAME,
         version = Tags.VERSION,
-        dependencies = "required-after:modularui;required-after:geckolib3;required-after:hooked;after:astralsorcery;after:appliedenergistics2;after:extendedcrafting;after:gct_additions;after:witherstormmod"
+        dependencies = "required-after:modularui;required-after:geckolib3;required-after:hooked;after:astralsorcery;after:appliedenergistics2;after:extendedcrafting;after:gct_additions;after:witherstormmod;after:thermalfoundation;after:thermalexpansion;after:thermaldynamics;after:thermalcultivation;after:thermalinnovation"
 )
 public class gctcore {
 
