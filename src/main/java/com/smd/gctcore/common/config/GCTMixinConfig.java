@@ -211,6 +211,12 @@ public class GCTMixinConfig {
     @Config.RequiresMcRestart
     public static boolean enableReadOnlyZipFileSystem = true;
 
+    @Config.Comment({"是否在 JAOPCA (NightConfig) 保存配置文件前先在内存中比对字节内容，若与磁盘已有文件完全一致则跳过截断与重写",
+            "消除启动阶段反复重写上百个未变更 TOML 配置文件带来的 Windows 磁盘 I/O 开销"})
+    @Config.Name("Enable JAOPCA Skip Unchanged Config Write")
+    @Config.RequiresMcRestart
+    public static boolean enableJAOPCASkipUnchangedConfigWrite = true;
+
     static {
         ConfigAnytime.register(GCTMixinConfig.class);
     }

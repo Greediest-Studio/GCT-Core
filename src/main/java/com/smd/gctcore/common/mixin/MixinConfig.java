@@ -148,6 +148,9 @@ public class MixinConfig implements ILateMixinLoader {
         addMixinCFG("mixins.gctcore.reccomplex.json",
                 () -> modLoaded("reccomplex")
                         && GCTMixinConfig.enableReadOnlyZipFileSystem);
+        addMixinCFG("mixins.gctcore.jaopca.config.json",
+                () -> modLoaded("jaopca")
+                        && GCTMixinConfig.enableJAOPCASkipUnchangedConfigWrite);
     }
 
     @Override
