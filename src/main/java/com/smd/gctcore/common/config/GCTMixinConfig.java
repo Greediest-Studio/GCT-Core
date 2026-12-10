@@ -241,6 +241,26 @@ public class GCTMixinConfig {
     @Config.RequiresMcRestart
     public static boolean enableBetweenlandsSteepingPotTooltipOptimization = true;
 
+    @Config.Comment({"是否优化 EnderCore / EnderIO 的物品 Tooltip 查询热点",
+            "1) FluidUtil.getFluidTypeFromItem 先检查原 ItemStack 的流体能力，避免对 99% 非流体物品无条件 stack.copy() 并重复触发 gatherCapabilities",
+            "2) SagMillRecipeManager.getGrindballFromStack 建立按 Item 的 O(1) 索引，消除每个物品线性遍历研磨球触发 Things WeakHashMap 扩容",
+            "3) TooltipHandlerBurnTime 在非 GUI 且关闭熔炉燃料提示时提前跳过燃烧时间查询"})
+    @Config.Name("Enable EnderCore Tooltip Optimization")
+    @Config.RequiresMcRestart
+    public static boolean enableEnderCoreTooltipOptimization = true;
+
+    @Config.Comment({"是否为邪恶工艺 (EvilCraft) BroomPartRegistry.getPartFromItem 建立按 Item 的 O(1) 索引",
+            "避免 HEI Tooltip 索引构建与物品悬停时为每个物品线性遍历全部扫帚部件注册表，保留完全一致的物品与 NBT 匹配顺序"})
+    @Config.Name("Enable EvilCraft Broom Tooltip Optimization")
+    @Config.RequiresMcRestart
+    public static boolean enableEvilCraftBroomTooltipOptimization = true;
+
+    @Config.Comment({"是否为交错次元 (TheBetweenlands) ItemTooltipHandler 涉及的配方表建立按 Item 的 O(1) 索引",
+            "覆盖堆肥桶 (CompostRecipe)、研钵 (PestleAndMortarRecipe，并消除无效 ItemStack.copy())、活化器 (AnimatorRecipe)、净化器 (PurifierRecipe) 与浸泡锅 (SteepingPotRecipes)"})
+    @Config.Name("Enable Betweenlands Tooltip Recipe Index Optimization")
+    @Config.RequiresMcRestart
+    public static boolean enableBetweenlandsTooltipOptimization = true;
+
     static {
         ConfigAnytime.register(GCTMixinConfig.class);
     }

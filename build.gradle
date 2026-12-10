@@ -326,6 +326,8 @@ jar {
     exclude 'com/shiver/gct_additions/**'
     exclude 'com/wdcftgg/witherstormmod/**'
     exclude 'io/github/classgraph/**'
+    exclude 'thebetweenlands/**'
+    exclude 'info/loenwind/**'
 }
 
 idea {

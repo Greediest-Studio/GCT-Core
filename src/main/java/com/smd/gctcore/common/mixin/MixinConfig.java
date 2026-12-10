@@ -171,6 +171,18 @@ public class MixinConfig implements ILateMixinLoader {
         addMixinCFG("mixins.gctcore.thebetweenlands.json",
                 () -> modLoaded("thebetweenlands")
                         && GCTMixinConfig.enableBetweenlandsSteepingPotTooltipOptimization);
+        addMixinCFG("mixins.gctcore.thebetweenlands.tooltip.json",
+                () -> modLoaded("thebetweenlands")
+                        && GCTMixinConfig.enableBetweenlandsTooltipOptimization);
+        addMixinCFG("mixins.gctcore.endercore.json",
+                () -> modLoaded("endercore")
+                        && GCTMixinConfig.enableEnderCoreTooltipOptimization);
+        addMixinCFG("mixins.gctcore.enderio.tooltip.json",
+                () -> modLoaded("enderio")
+                        && GCTMixinConfig.enableEnderCoreTooltipOptimization);
+        addMixinCFG("mixins.gctcore.evilcraft.json",
+                () -> modLoaded("evilcraft")
+                        && GCTMixinConfig.enableEvilCraftBroomTooltipOptimization);
     }
 
     @Override

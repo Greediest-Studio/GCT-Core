@@ -1,0 +1,15 @@
+{
+  "package": "com.smd.gctcore.common.mixin.enderio",
+  "refmap": "mixins.gctcore.refmap.json",
+  "target": "@env(DEFAULT)",
+  "minVersion": "0.8",
+  "compatibilityLevel": "JAVA_8",
+  "mixins": [
+    "AccessorGrindingBall",
+    "AccessorThingsRecipeInput",
+    "MixinSagMillRecipeManager"
+  ],
+  "client": [
+    "MixinTooltipHandlerBurnTime"
+  ]
+}
