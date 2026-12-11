@@ -3,6 +3,8 @@ package com.smd.gctcore.common.integration.extendedcrafting;
 import com.smd.gctcore.client.extendedcrafting.GuiExtendedMolecularAssembler;
 import com.smd.gctcore.client.extendedcrafting.GuiExtendedInterface;
 import com.smd.gctcore.client.extendedcrafting.GuiExtendedPatternTerminal;
+import com.smd.gctcore.common.integration.smeltery.AlloyControls;
+import com.smd.gctcore.common.integration.smeltery.TileAlloyBlocker;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.math.BlockPos;
@@ -21,6 +23,10 @@ public final class ExtendedCraftingGuiHandler implements IGuiHandler {
     @Override
     public Object getServerGuiElement(int id, EntityPlayer player, World world, int x, int y, int z) {
         TileEntity tile = world.getTileEntity(new BlockPos(x, y, z));
+        if (id == AlloyControls.GUI_ID && AlloyControls.enabled() && tile instanceof TileAlloyBlocker) {
+            return ((TileAlloyBlocker) tile).createContainer(player.inventory, world, tile.getPos());
+        }
+        if (!ExtendedCraftingAutomation.enabled()) return null;
         if (id > TERMINAL_BASE && id <= TERMINAL_BASE + 4 && tile instanceof TileExtendedPatternTerminal)
             return new ContainerExtendedPatternTerminal(player.inventory, (TileExtendedPatternTerminal) tile);
         if (id > INTERFACE_BASE && id <= INTERFACE_BASE + 4 && tile instanceof TileExtendedInterface)
@@ -34,6 +40,12 @@ public final class ExtendedCraftingGuiHandler implements IGuiHandler {
 
     @Override
     public Object getClientGuiElement(int id, EntityPlayer player, World world, int x, int y, int z) {
+        if (id == AlloyControls.GUI_ID && AlloyControls.enabled()) {
+            BlockPos pos = new BlockPos(x, y, z);
+            TileEntity tile = world.getTileEntity(pos);
+            return tile instanceof TileAlloyBlocker
+                    ? ((TileAlloyBlocker) tile).createGui(player.inventory, world, pos) : null;
+        }
         Object container = getServerGuiElement(id, player, world, x, y, z);
         if (container instanceof ContainerExtendedPatternTerminal)
             return new GuiExtendedPatternTerminal((ContainerExtendedPatternTerminal) container);

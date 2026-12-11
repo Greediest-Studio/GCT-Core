@@ -9,6 +9,8 @@
     "MixinToolHelper",
     "MixinTileHeatingStructure",
     "MixinTileSmeltery",
+    "MixinAlloyRecipe",
+    "MixinMultiblockSmeltery",
     "MixinToolPart",
     "MixinTConstructConfig",
     "MixinExploder"

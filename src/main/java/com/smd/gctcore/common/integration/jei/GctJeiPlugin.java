@@ -9,6 +9,9 @@ import com.smd.gctcore.misc.ItemRegistry;
 import com.smd.gctcore.common.integration.extendedcrafting.BlockExtendedCraftingAutomation;
 import com.smd.gctcore.common.integration.extendedcrafting.ExtendedCraftingAutomation;
 import com.smd.gctcore.common.integration.extendedcrafting.ExtendedCraftingTier;
+import com.smd.gctcore.common.integration.smeltery.AlloyBlockerGhostHandler;
+import com.smd.gctcore.common.integration.smeltery.AlloyControls;
+import com.smd.gctcore.common.integration.smeltery.GuiAlloyBlocker;
 import mezz.jei.api.IGuiHelper;
 import mezz.jei.api.IModPlugin;
 import mezz.jei.api.IModRegistry;
@@ -46,6 +49,9 @@ public class GctJeiPlugin implements IModPlugin {
         registry.addRecipeCatalyst(new ItemStack(BlockRegistry.RADIANT_RESONATOR), RADIANT_RESONATOR);
         hideNonRawSoulGems(registry);
         registerExtendedCraftingAutomation(registry);
+        if (AlloyControls.enabled()) {
+            registry.addGhostIngredientHandler(GuiAlloyBlocker.class, new AlloyBlockerGhostHandler());
+        }
     }
 
     private static void registerExtendedCraftingAutomation(IModRegistry registry) {
