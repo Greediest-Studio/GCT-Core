@@ -154,6 +154,8 @@ public class MixinConfig implements ILateMixinLoader {
         addMixinCFG("mixins.gctcore.zenutils.json",
                 () -> modLoaded("zenutils")
                         && GCTMixinConfig.enableReadOnlyZipFileSystem);
+        addMixinCFG("mixins.gctcore.zenutils.classnames.json",
+                () -> modLoaded("zenutils") && modLoaded("crafttweaker"));
         addMixinCFG("mixins.gctcore.codechickenlib.json",
                 () -> modLoaded("codechickenlib")
                         && GCTMixinConfig.enableReadOnlyZipFileSystem);

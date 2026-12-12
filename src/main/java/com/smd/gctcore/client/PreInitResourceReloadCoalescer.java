@@ -33,7 +33,7 @@ public final class PreInitResourceReloadCoalescer {
     }
 
     public static void registerFallbackReloadCallback(Runnable callback) {
-        if (callback != null && isPreInitActive()) {
+        if (callback != null && !pendingFullReload && isPreInitActive()) {
             FALLBACK_RELOAD_CALLBACKS.add(callback);
         }
     }
@@ -58,7 +58,10 @@ public final class PreInitResourceReloadCoalescer {
         if (mc == null || !mc.isCallingFromMinecraftThread()) {
             return false;
         }
+        // A full reload already runs the listeners; no selective filters or fallback work is needed.
         pendingFullReload = true;
+        PENDING_SELECTIVE.clear();
+        FALLBACK_RELOAD_CALLBACKS.clear();
         deferredCount++;
         return true;
     }
@@ -72,7 +75,14 @@ public final class PreInitResourceReloadCoalescer {
             return false;
         }
         if (!pendingFullReload) {
-            PENDING_SELECTIVE.add(filter);
+            boolean seen = false;
+            for (Predicate<IResourceType> existing : PENDING_SELECTIVE) {
+                if (existing == filter) {
+                    seen = true;
+                    break;
+                }
+            }
+            if (!seen) PENDING_SELECTIVE.add(filter);
         }
         deferredCount++;
         return true;
