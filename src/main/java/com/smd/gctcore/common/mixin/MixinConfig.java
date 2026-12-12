@@ -74,6 +74,9 @@ public class MixinConfig implements ILateMixinLoader {
                 () -> modLoaded("tcomplement") && modLoaded("jei") && GCTMixinConfig.enableJEIStartupOptimizations);
         addMixinCFG("mixins.gctcore.thermalexpansion.jei.categories.json",
                 () -> modLoaded("thermalexpansion") && modLoaded("jei"));
+        addModdedMixinCFG("mixins.gctcore.thermalfoundation.json", "thermalfoundation");
+        addMixinCFG("mixins.gctcore.thermalexpansion.recycling.json",
+                () -> modLoaded("thermalexpansion") && modLoaded("thermalfoundation"));
         addMixinCFG("mixins.gctcore.thermalexpansion.conductive.json",
                 () -> modLoaded("thermalexpansion") && modLoaded("thermalfoundation") && modLoaded("cofhcore"));
         addMixinCFG("mixins.gctcore.thermaldynamics.tiers.json",
