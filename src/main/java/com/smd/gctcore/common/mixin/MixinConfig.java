@@ -131,6 +131,7 @@ public class MixinConfig implements ILateMixinLoader {
                 () -> modLoaded("draconicevolution") && modLoaded("gct_additions"));
         addMixinCFG("mixins.gctcore.hammercore.json",
                 () -> modLoaded("hammercore") && GCTMixinConfig.disableHammerLibLinkRepository);
+        addModdedMixinCFG("mixins.gctcore.hammercore.chat.json", "hammercore");
         addMixinCFG("mixins.gctcore.compactmachines3.json",
                 () -> modLoaded("compactmachines3") && GCTMixinConfig.enableCompactMachinesASMDataCleanup);
         addMixinCFG("mixins.gctcore.astralsorcery.perktree.json",

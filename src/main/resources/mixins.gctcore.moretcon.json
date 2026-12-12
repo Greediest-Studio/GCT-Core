@@ -12,5 +12,7 @@
     "MixinGravitating"
   ],
   "server": [],
-  "client": []
+  "client": [
+    "MixinEventWatcherMain"
+  ]
 }
