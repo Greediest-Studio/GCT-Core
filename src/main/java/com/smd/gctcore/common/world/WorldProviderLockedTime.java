@@ -1,5 +1,6 @@
 package com.smd.gctcore.common.world;
 
+import com.smd.gctcore.gctcore;
 import net.minecraft.world.WorldProvider;
 
 public abstract class WorldProviderLockedTime extends WorldProvider {
@@ -10,6 +11,7 @@ public abstract class WorldProviderLockedTime extends WorldProvider {
     private boolean timeLocked = true;
     private int dayOffset;
     private boolean dayOffsetLoaded;
+    private boolean dayOffsetPersistenceUnavailable;
 
     protected WorldProviderLockedTime(long frozenTimeOfDay) {
         this.frozenTimeOfDay = frozenTimeOfDay;
@@ -19,8 +21,8 @@ public abstract class WorldProviderLockedTime extends WorldProvider {
     }
 
     public int getDayOffset() {
-        if (!dayOffsetLoaded && !world.isRemote) {
-            TimeLockedDimensionData data = TimeLockedDimensionData.get(world);
+        if (!dayOffsetLoaded) {
+            TimeLockedDimensionData data = getDayOffsetData();
             if (data != null) {
                 this.dayOffset = data.getDayOffset(getDimension());
                 this.dayOffsetLoaded = true;
@@ -32,11 +34,26 @@ public abstract class WorldProviderLockedTime extends WorldProvider {
     public void setDayOffset(int dayOffset) {
         this.dayOffset = Math.max(0, dayOffset);
         this.dayOffsetLoaded = true;
-        if (!world.isRemote) {
-            TimeLockedDimensionData data = TimeLockedDimensionData.get(world);
-            if (data != null) {
-                data.setDayOffset(getDimension(), this.dayOffset);
+        TimeLockedDimensionData data = getDayOffsetData();
+        if (data != null) {
+            data.setDayOffset(getDimension(), this.dayOffset);
+        }
+    }
+
+    private TimeLockedDimensionData getDayOffsetData() {
+        if (world == null || world.isRemote || dayOffsetPersistenceUnavailable) {
+            return null;
+        }
+        try {
+            return TimeLockedDimensionData.get(world);
+        } catch (NoClassDefFoundError error) {
+            if (!"com/smd/gctcore/common/world/TimeLockedDimensionData".equals(error.getMessage())) {
+                throw error;
             }
+            dayOffsetPersistenceUnavailable = true;
+            gctcore.LOGGER.warn("TimeLockedDimensionData unavailable for dimension {}. Day offsets will only be kept in memory.",
+                    getDimension(), error);
+            return null;
         }
     }
 
