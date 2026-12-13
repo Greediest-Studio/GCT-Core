@@ -20,7 +20,8 @@ public class MixinPlugin implements IMixinConfigPlugin {
 
     static {
         addMixinGroup(
-                () -> GCTMixinConfig.enableJAOPCAResourceCache,
+                () -> GCTMixinConfig.enableJAOPCAResourceCache
+                        || GCTMixinConfig.enableDirectoryResourcePackOptimization,
                 "resources.MixinSimpleReloadableResourceManager"
         );
         addMixinGroup(

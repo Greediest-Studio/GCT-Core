@@ -214,6 +214,15 @@ public class MixinConfig implements ILateMixinLoader {
         addMixinCFG("mixins.gctcore.nuclearcraft.fluids.json",
                 () -> modLoaded("nuclearcraft")
                         && GCTMixinConfig.enableNuclearCraftValidFluidsOptimization);
+        addMixinCFG("mixins.gctcore.chiselsandbits.json",
+                () -> modLoaded("chiselsandbits")
+                        && GCTMixinConfig.enableChiselsAndBitsReflectionCache);
+        addMixinCFG("mixins.gctcore.base.json",
+                () -> modLoaded("base")
+                        && GCTMixinConfig.enableDirectoryResourcePackOptimization);
+        addMixinCFG("mixins.gctcore.resourceloader.json",
+                () -> modLoaded("resourceloader")
+                        && GCTMixinConfig.enableDirectoryResourcePackOptimization);
     }
 
     @Override

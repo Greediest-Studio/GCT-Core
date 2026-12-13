@@ -305,6 +305,23 @@ public class GCTMixinConfig {
     @Config.RequiresMcRestart
     public static boolean enableNuclearCraftValidFluidsOptimization = true;
 
+    @Config.Comment({"是否缓存匠魂 TinkerRegistry.getTools() 不可变集合视图，并为 ToolPart.canUseMaterial 建立按部件过滤的 PartMaterialType 索引",
+            "消除每次查询部件可用材料时重复执行 ImmutableSet.copyOf(tools) 与全工具遍历"})
+    @Config.Name("Enable TConstruct Tool Registry Cache")
+    @Config.RequiresMcRestart
+    public static boolean enableTinkerToolCache = true;
+
+    @Config.Comment({"是否缓存 Chisels & Bits 的 ReflectionHelperBlock 方法名解析与 BlockBitInfo.getDeclaringClass 类级结果",
+            "消除启动期数百次 Throwable 栈填充与 NoSuchMethodException 反射异常"})
+    @Config.Name("Enable ChiselsAndBits BlockBitInfo Cache")
+    @Config.RequiresMcRestart
+    public static boolean enableChiselsAndBitsReflectionCache = true;
+
+    @Config.Comment({"是否为 B.A.S.E DirectoryResourcePack 与 ResourceLoader 目录型资源包建立内存文件路径索引，资源重载时更新"})
+    @Config.Name("Enable Directory ResourcePack Index")
+    @Config.RequiresMcRestart
+    public static boolean enableDirectoryResourcePackOptimization = true;
+
     static {
         ConfigAnytime.register(GCTMixinConfig.class);
     }

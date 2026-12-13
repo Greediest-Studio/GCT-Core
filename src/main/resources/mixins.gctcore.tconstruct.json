@@ -12,6 +12,7 @@
     "MixinTileSmeltery",
     "MixinAlloyRecipe",
     "MixinMultiblockSmeltery",
+    "MixinTinkerRegistry",
     "MixinToolPart",
     "MixinTConstructConfig",
     "MixinExploder"
