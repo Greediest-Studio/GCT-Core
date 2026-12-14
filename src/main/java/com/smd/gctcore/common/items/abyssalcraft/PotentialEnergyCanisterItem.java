@@ -153,23 +153,24 @@ public final class PotentialEnergyCanisterItem extends Item implements IBauble {
         if (fuel == null || !isPotentialEnergy(fuel)) {
             return;
         }
-        if (tank.drain(fuel, true) == null) {
-            return;
-        }
-
+        boolean charged = false;
         // InventoryPlayer includes the hotbar, armor and offhand.
         for (int slot = 0; slot < player.inventory.getSizeInventory(); slot++) {
-            charge(player.inventory.getStackInSlot(slot));
+            charged |= charge(player.inventory.getStackInSlot(slot));
         }
         IBaublesItemHandler baubles = player.getCapability(BaublesCapabilities.CAPABILITY_BAUBLES, null);
         if (baubles != null) {
             for (int slot = 0; slot < baubles.getSlots(); slot++) {
                 if (charge(baubles.getStackInSlot(slot))) {
+                    charged = true;
                     baubles.setChanged(slot, true);
                 }
             }
         }
-        player.inventory.markDirty();
+        if (charged) {
+            tank.drain(fuel, true);
+            player.inventory.markDirty();
+        }
     }
 
     private static boolean charge(ItemStack stack) {
@@ -180,12 +181,13 @@ public final class PotentialEnergyCanisterItem extends Item implements IBauble {
         if (!container.canAcceptPE(stack)) {
             return false;
         }
-        float amount = Math.min(ENERGY_PER_TICK, container.getMaxEnergy(stack) - container.getContainedEnergy(stack));
+        float stored = container.getContainedEnergy(stack);
+        float amount = Math.min(ENERGY_PER_TICK, container.getMaxEnergy(stack) - stored);
         if (!(amount > 0)) {
             return false;
         }
         container.addEnergy(stack, amount);
-        return true;
+        return container.getContainedEnergy(stack) > stored;
     }
 
     private static boolean isPotentialEnergy(FluidStack fluid) {
