@@ -1,6 +1,7 @@
 package com.smd.gctcore.misc;
 
 import com.smd.gctcore.common.items.*;
+import com.smd.gctcore.common.items.abyssalcraft.PotentialEnergyCanisterItem;
 import com.smd.gctcore.common.items.bloodmagic.soulgem.SoulGem;
 import com.smd.gctcore.common.items.botania.ItemAlfSpark;
 import com.smd.gctcore.common.items.botania.ItemGaiaSpark;
@@ -19,6 +20,9 @@ import net.minecraftforge.oredict.OreDictionary;
 import net.minecraftforge.event.RegistryEvent;
 import net.minecraftforge.fml.common.Loader;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public class ItemRegistry {
 
@@ -48,6 +52,7 @@ public class ItemRegistry {
     public static Item ENERGY_MK2_UPGRADE;
     public static Item MINER_RANGE_UPGRADE;
     public static Item VOID_HOOK;
+    public static final List<PotentialEnergyCanisterItem> POTENTIAL_ENERGY_CANISTERS = new ArrayList<>();
 
     public static void init() {
         CHAOTIC_FLUX_CAPACITOR = new ChaoticFluxCapacitor();
@@ -91,6 +96,11 @@ public class ItemRegistry {
         GIANT_TALISMAN = new ItemGiantTalisman();
         if (Loader.isModLoaded("hooked")) {
             VOID_HOOK = new VoidHookItem();
+        }
+        if (Loader.isModLoaded("abyssalcraft") && Loader.isModLoaded("baubles")) {
+            for (PotentialEnergyCanisterItem.Tier tier : PotentialEnergyCanisterItem.Tier.values()) {
+                POTENTIAL_ENERGY_CANISTERS.add(new PotentialEnergyCanisterItem(tier));
+            }
         }
         OreDictionary.registerOre("gemHighfield", HIGHFIELD_GEM);
         if (Loader.isModLoaded("mekanism")) {
@@ -138,5 +148,6 @@ public class ItemRegistry {
         if (VOID_HOOK != null) {
             event.getRegistry().register(VOID_HOOK);
         }
+        POTENTIAL_ENERGY_CANISTERS.forEach(event.getRegistry()::register);
     }
 }

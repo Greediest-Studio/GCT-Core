@@ -22,6 +22,7 @@ import com.smd.gctcore.client.JotunheimBlockModels;
 import com.smd.gctcore.client.YmirBlockModels;
 import com.smd.gctcore.client.YmirForceOverlay;
 import com.smd.gctcore.common.items.ItemGiantTalisman;
+import com.smd.gctcore.common.items.abyssalcraft.PotentialEnergyCanisterItem;
 import com.smd.gctcore.common.tile.NilfheimPortalTileEntity;
 import com.smd.gctcore.common.tile.JotunheimPortalTileEntity;
 import com.smd.gctcore.common.tile.botania.TileGctManaPool;
@@ -107,6 +108,9 @@ public class ClientProxy extends CommonProxy {
 
         @SubscribeEvent
         public static void registerItemColors(ColorHandlerEvent.Item event) {
+            for (PotentialEnergyCanisterItem canister : ItemRegistry.POTENTIAL_ENERGY_CANISTERS) {
+                event.getItemColors().registerItemColorHandler(canister::getTint, canister);
+            }
             // 精灵火花 #C0CCE0
             event.getItemColors().registerItemColorHandler(
                     (stack, tintIndex) -> tintIndex == 0 ? 0xC0CCE0 : -1,
@@ -143,6 +147,9 @@ public class ClientProxy extends CommonProxy {
 
         @SubscribeEvent
         public static void registerModels(ModelRegistryEvent event) {
+            for (PotentialEnergyCanisterItem canister : ItemRegistry.POTENTIAL_ENERGY_CANISTERS) {
+                registerItemModel(canister, "potential_energy_canister");
+            }
             registerItemModel(ItemRegistry.CHAOTIC_FLUX_CAPACITOR, "dragonevolution/chaotic_flux_capacitor");
             registerItemModel(ItemRegistry.ORDERED_FLUX_CAPACITOR, "dragonevolution/ordered_flux_capacitor");
             registerItemModel(ItemRegistry.FROSTBURN_FLUX_CAPACITOR, "dragonevolution/frostburn_flux_capacitor");

@@ -1,0 +1,8 @@
+{
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "gctcore:items/potential_energy_canister/casing",
+    "layer1": "gctcore:items/potential_energy_canister/trim",
+    "layer2": "gctcore:items/potential_energy_canister/liquid"
+  }
+}

@@ -21,7 +21,7 @@ public abstract class MixinTilePool extends TileEntity {
     @Shadow(remap = false)
     public int manaCap;
 
-    @Inject(method = "func_73660_a()V", at = @At("HEAD"), remap = false, require = 1)
+    @Inject(method = "update", at = @At("HEAD"), require = 1)
     private void gctcore$fixFabulousCapacityBeforeTick(CallbackInfo ci) {
         gctcore$fixFabulousCapacity();
     }
