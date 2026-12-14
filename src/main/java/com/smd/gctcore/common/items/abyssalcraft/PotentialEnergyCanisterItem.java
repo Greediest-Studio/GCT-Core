@@ -58,7 +58,8 @@ public final class PotentialEnergyCanisterItem extends Item implements IBauble {
     }
 
     private static final String POTENTIAL_ENERGY_FLUID = "pe";
-    private static final int ENERGY_PER_TICK = 65;
+    private static final int CHARGE_INTERVAL = 20;
+    private static final int ENERGY_PER_MB = 65;
 
     private final Tier tier;
 
@@ -141,7 +142,7 @@ public final class PotentialEnergyCanisterItem extends Item implements IBauble {
     }
 
     private void tickCanister(ItemStack stack, EntityPlayer player) {
-        if (player.world.isRemote || !stack.hasTagCompound()) {
+        if (player.world.isRemote || player.ticksExisted % CHARGE_INTERVAL != 0 || !stack.hasTagCompound()) {
             return;
         }
 
@@ -149,45 +150,48 @@ public final class PotentialEnergyCanisterItem extends Item implements IBauble {
         if (tank == null) {
             return;
         }
-        FluidStack fuel = tank.drain(1, false);
+        FluidStack fuel = tank.drain(CHARGE_INTERVAL, false);
         if (fuel == null || !isPotentialEnergy(fuel)) {
             return;
         }
-        boolean charged = false;
+        int energyLimit = fuel.amount * ENERGY_PER_MB;
+        float maxEnergyAdded = 0;
         // InventoryPlayer includes the hotbar, armor and offhand.
         for (int slot = 0; slot < player.inventory.getSizeInventory(); slot++) {
-            charged |= charge(player.inventory.getStackInSlot(slot));
+            maxEnergyAdded = Math.max(maxEnergyAdded, charge(player.inventory.getStackInSlot(slot), energyLimit));
         }
         IBaublesItemHandler baubles = player.getCapability(BaublesCapabilities.CAPABILITY_BAUBLES, null);
         if (baubles != null) {
             for (int slot = 0; slot < baubles.getSlots(); slot++) {
-                if (charge(baubles.getStackInSlot(slot))) {
-                    charged = true;
+                float energyAdded = charge(baubles.getStackInSlot(slot), energyLimit);
+                if (energyAdded > 0) {
+                    maxEnergyAdded = Math.max(maxEnergyAdded, energyAdded);
                     baubles.setChanged(slot, true);
                 }
             }
         }
-        if (charged) {
+        if (maxEnergyAdded > 0) {
+            fuel.amount = Math.min(fuel.amount, (int) Math.ceil(maxEnergyAdded / (double) ENERGY_PER_MB));
             tank.drain(fuel, true);
             player.inventory.markDirty();
         }
     }
 
-    private static boolean charge(ItemStack stack) {
+    private static float charge(ItemStack stack, int energyLimit) {
         if (stack.isEmpty() || !(stack.getItem() instanceof IEnergyContainerItem)) {
-            return false;
+            return 0;
         }
         IEnergyContainerItem container = (IEnergyContainerItem) stack.getItem();
         if (!container.canAcceptPE(stack)) {
-            return false;
+            return 0;
         }
         float stored = container.getContainedEnergy(stack);
-        float amount = Math.min(ENERGY_PER_TICK, container.getMaxEnergy(stack) - stored);
+        float amount = Math.min(energyLimit, container.getMaxEnergy(stack) - stored);
         if (!(amount > 0)) {
-            return false;
+            return 0;
         }
         container.addEnergy(stack, amount);
-        return container.getContainedEnergy(stack) > stored;
+        return Math.min(amount, container.getContainedEnergy(stack) - stored);
     }
 
     private static boolean isPotentialEnergy(FluidStack fluid) {
