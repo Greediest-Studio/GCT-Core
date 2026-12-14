@@ -129,6 +129,7 @@ item.gctcore.energy_mk2_upgrade.name=Energy Upgrade MK2
 item.gctcore.miner_range_upgrade.name=Mining Range Upgrade
 item.gctcore.bird_of_edwin.name=mc_Edwin's Bird
 item.gctcore.time_adjuster.name=Time Adjuster
+item.gctcore.full_gc_trigger.name=Full GC Trigger
 item.gctcore.diamond_dungeon_key.name=Diamond Key
 item.gctcore.highfield_gem.name=Highfield Gem
 item.gctcore.giant_spirit_dust.name=Giant Spirit Dust
@@ -182,6 +183,8 @@ tooltip.gctcore.bird_of_edwin.1=The bird of Greed 2 author mc_Edwin
 tooltip.gctcore.bird_of_edwin.2=--by Nuoyan
 tooltip.gctcore.time_adjuster.1=Right click: advance the Airport/Nothingness dimension by one day
 tooltip.gctcore.time_adjuster.2=Sneak right click: go back one day (never earlier than day 1)
+tooltip.gctcore.full_gc_trigger.1=Right click: trigger a full garbage collection
+tooltip.gctcore.full_gc_trigger.2=Cooldown: %s seconds
 
 info.gct.energy=Energy
 

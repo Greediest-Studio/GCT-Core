@@ -39,6 +39,7 @@ public class ItemRegistry {
     public static Item CLOUD_SACRIFICIAL_EYE;
     public static Item BIRD_OF_EDWIN;
     public static Item TIME_ADJUSTER;
+    public static Item FULL_GC_TRIGGER;
     public static Item DIAMOND_DUNGEON_KEY;
     public static Item HIGHFIELD_GEM;
     public static Item GIANT_SPIRIT_DUST;
@@ -73,6 +74,7 @@ public class ItemRegistry {
                 .setMaxStackSize(16);
         BIRD_OF_EDWIN = new BirdOfEdwin();
         TIME_ADJUSTER = new TimeAdjusterItem();
+        FULL_GC_TRIGGER = new FullGcItem();
         DIAMOND_DUNGEON_KEY = new Item()
                 .setRegistryName("diamond_dungeon_key")
                 .setTranslationKey("gctcore.diamond_dungeon_key")
@@ -118,6 +120,7 @@ public class ItemRegistry {
                 CLOUD_SACRIFICIAL_EYE,
                 BIRD_OF_EDWIN,
                 TIME_ADJUSTER,
+                FULL_GC_TRIGGER,
                 DIAMOND_DUNGEON_KEY,
                 HIGHFIELD_GEM,
                 GIANT_SPIRIT_DUST,

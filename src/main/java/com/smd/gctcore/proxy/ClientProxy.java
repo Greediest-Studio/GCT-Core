@@ -17,6 +17,7 @@ import com.smd.gctcore.common.integration.extendedcrafting.ExtendedCraftingAutom
 import com.smd.gctcore.common.integration.extendedcrafting.ExtendedCraftingTier;
 import com.smd.gctcore.common.integration.extendedcrafting.ExtendedPatternData;
 import com.smd.gctcore.common.events.MiningSpeedHandler;
+import com.smd.gctcore.client.ClientFullGcHandler;
 import com.smd.gctcore.client.JotunheimBlockModels;
 import com.smd.gctcore.client.YmirBlockModels;
 import com.smd.gctcore.client.YmirForceOverlay;
@@ -35,6 +36,7 @@ import net.minecraft.block.Block;
 import net.minecraft.block.BlockLeaves;
 import net.minecraft.client.renderer.block.model.ModelResourceLocation;
 import net.minecraft.client.renderer.block.statemap.StateMap;
+import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.Item;
 import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.client.event.ColorHandlerEvent;
@@ -93,6 +95,11 @@ public class ClientProxy extends CommonProxy {
     @Override
     public void postInit(FMLPostInitializationEvent event) {
         super.postInit(event);
+    }
+
+    @Override
+    public void triggerClientFullGc(EntityPlayer player, Item item) {
+        ClientFullGcHandler.trigger(player, item);
     }
 
     @Mod.EventBusSubscriber(value = Side.CLIENT, modid = Tags.MOD_ID)
@@ -154,6 +161,7 @@ public class ClientProxy extends CommonProxy {
             ModelLoader.registerItemVariants(ItemRegistry.BIRD_OF_EDWIN,
                     new ModelResourceLocation(new ResourceLocation(Tags.MOD_ID, "bird_of_edwin_cage"), "inventory"));
             registerItemModel(ItemRegistry.TIME_ADJUSTER);
+            registerItemModel(ItemRegistry.FULL_GC_TRIGGER);
             registerItemModel(ItemRegistry.DIAMOND_DUNGEON_KEY);
             registerItemModel(ItemRegistry.HIGHFIELD_GEM);
             registerItemModel(ItemRegistry.GIANT_SPIRIT_DUST);

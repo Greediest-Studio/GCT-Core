@@ -32,6 +32,8 @@ import com.smd.gctcore.common.world.biome.nilfheim.NilfheimBiomes;
 import com.smd.gctcore.common.world.biome.jotunheim.JotunheimBiomes;
 import com.smd.gctcore.common.world.jotunheim.JotunheimDimension;
 
+import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.item.Item;
 import net.minecraftforge.common.DimensionManager;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.fml.common.event.FMLInitializationEvent;
@@ -137,5 +139,8 @@ public class CommonProxy {
     public void postInit(FMLPostInitializationEvent event) {
         AetherZephyrNameFix.apply();
         MaterialRenderingDebugHelper.logMaterialShaderFixSummary();
+    }
+
+    public void triggerClientFullGc(EntityPlayer player, Item item) {
     }
 }
