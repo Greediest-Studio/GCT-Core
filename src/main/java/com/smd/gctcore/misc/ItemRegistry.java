@@ -1,5 +1,6 @@
 package com.smd.gctcore.misc;
 
+import com.smd.gctcore.common.config.GCTMixinConfig;
 import com.smd.gctcore.common.items.*;
 import com.smd.gctcore.common.items.abyssalcraft.PotentialEnergyCanisterItem;
 import com.smd.gctcore.common.items.bloodmagic.soulgem.SoulGem;
@@ -98,7 +99,9 @@ public class ItemRegistry {
         if (Loader.isModLoaded("hooked")) {
             VOID_HOOK = new VoidHookItem();
         }
-        DAMAGE_TRACE = new DamageTraceItem();
+        if (GCTMixinConfig.enableDamageTrace) {
+            DAMAGE_TRACE = new DamageTraceItem();
+        }
         if (Loader.isModLoaded("abyssalcraft") && Loader.isModLoaded("baubles")) {
             for (PotentialEnergyCanisterItem.Tier tier : PotentialEnergyCanisterItem.Tier.values()) {
                 POTENTIAL_ENERGY_CANISTERS.add(new PotentialEnergyCanisterItem(tier));
@@ -150,7 +153,9 @@ public class ItemRegistry {
         if (VOID_HOOK != null) {
             event.getRegistry().register(VOID_HOOK);
         }
-        event.getRegistry().register(DAMAGE_TRACE);
+        if (DAMAGE_TRACE != null) {
+            event.getRegistry().register(DAMAGE_TRACE);
+        }
         POTENTIAL_ENERGY_CANISTERS.forEach(event.getRegistry()::register);
     }
 }

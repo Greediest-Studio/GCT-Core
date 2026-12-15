@@ -30,6 +30,17 @@ public class MixinPlugin implements IMixinConfigPlugin {
                 "damageparticle.MixinEntity"
         );
         addMixinGroup(
+                () -> GCTMixinConfig.enableDamageTrace,
+                "damagetrace.MixinServerPlayerDamage",
+                "damagetrace.MixinPlayerDamage",
+                "damagetrace.MixinLivingDamage",
+                "damagetrace.MixinArmorDamage",
+                "damagetrace.MixinDamageEventBus",
+                "damagetrace.MixinPlayerDamageSource",
+                "damagetrace.MixinMeleeSource",
+                "damagetrace.MixinArrowDamageSource"
+        );
+        addMixinGroup(
                 () -> GCTMixinConfig.enableWitherLootMixin,
                 "entity.MixinEntityWither"
         );
