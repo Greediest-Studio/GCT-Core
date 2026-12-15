@@ -18,10 +18,9 @@ abstract class MixinPlayerDamage {
     private float gctcore$hurt(EntityLivingBase player, DamageSource source, float amount,
                               Operation<Float> original) {
         DamageTrace trace = DamageTrace.current(player, source);
-        if (trace != null) trace.defenseInput(amount);
-        float result = original.call(player, source, amount);
-        if (trace != null) trace.amount("hurt", amount, result);
-        return result;
+        if (trace == null) return original.call(player, source, amount);
+        trace.defenseInput(amount);
+        return trace.measure("hurt", amount, () -> original.call(player, source, amount));
     }
 
     @WrapOperation(method = "damageEntity", at = @At(value = "INVOKE", remap = false,
@@ -29,9 +28,8 @@ abstract class MixinPlayerDamage {
     private float gctcore$armor(EntityLivingBase player, NonNullList<ItemStack> armor, DamageSource source,
                                double amount, Operation<Float> original) {
         DamageTrace trace = DamageTrace.current(player, source);
-        float result = original.call(player, armor, source, amount);
-        if (trace != null) trace.amount("armor", (float) amount, result);
-        return result;
+        if (trace == null) return original.call(player, armor, source, amount);
+        return trace.measure("armor", (float) amount, () -> original.call(player, armor, source, amount));
     }
 
     @WrapOperation(method = "damageEntity", at = @At(value = "INVOKE", remap = false,
@@ -39,11 +37,9 @@ abstract class MixinPlayerDamage {
     private float gctcore$finalDamage(EntityLivingBase player, DamageSource source, float amount,
                                      Operation<Float> original) {
         DamageTrace trace = DamageTrace.current(player, source);
-        if (trace != null) trace.absorption(amount);
-        float result = original.call(player, source, amount);
-        if (trace == null) return result;
-        trace.amount("final_event", amount, result);
-        return trace.prevent(result);
+        if (trace == null) return original.call(player, source, amount);
+        trace.absorption(amount);
+        return trace.prevent(trace.measure("final_event", amount, () -> original.call(player, source, amount)));
     }
 
     @WrapOperation(method = "damageEntity", at = @At(value = "INVOKE",

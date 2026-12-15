@@ -34,6 +34,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Objects;
 import java.util.function.Consumer;
+import java.util.function.Supplier;
 
 public final class DamageTrace {
     private static final ThreadLocal<DamageTrace> ACTIVE = new ThreadLocal<>();
@@ -45,6 +46,8 @@ public final class DamageTrace {
     private final EntityPlayerMP player;
     private final DamageSource source;
     private final List<ITextComponent> lines = new ArrayList<>();
+    private final DamageTraceReport.Entry report = new DamageTraceReport.Entry(null);
+    private DamageTraceReport.Entry section = report;
     private final float healthBefore;
     private boolean damageAnimation;
     private boolean reachedDamage;
@@ -53,10 +56,11 @@ public final class DamageTrace {
     private final float incoming;
     private float afterDifficulty;
     private float resistanceInput;
+    private DamageTraceReport.Entry resistanceParent;
     private float afterPotions;
     private boolean protectionApplied;
 
-    private DamageTrace(EntityPlayerMP player, DamageSource source, float amount) {
+    private DamageTrace(EntityPlayerMP player, DamageSource source, float amount, @Nullable PlayerAttack attack) {
         this.player = player;
         this.source = source;
         this.incoming = this.afterDifficulty = amount;
@@ -64,11 +68,11 @@ public final class DamageTrace {
         Entity attacker = source.getTrueSource();
         Entity immediate = source.getImmediateSource();
         line("header", source.getDamageType(), name(attacker), name(immediate), number(amount));
-        PlayerAttack attack = PLAYER_ATTACK.get();
-        if (attack != null && attack.target == player && attack.attacker == attacker) {
+        DamageTraceReport.Entry originSection = beginSection("report_origin");
+        if (attack != null) {
             lines.addAll(attack.lines);
             attack.lines.clear();
-            attack.hit = true;
+            attack.report.moveChildrenTo(section);
         }
         Origin origin = ORIGIN.get();
         if (origin != null && origin.target == player && origin.source == source) {
@@ -80,6 +84,7 @@ public final class DamageTrace {
             line("origin_unobserved");
         }
         line("traits", source.isUnblockable(), source.isDamageAbsolute(), source.isMagicDamage());
+        section = originSection;
     }
 
     public static boolean traceHit(EntityPlayerMP player, DamageSource source, float amount, Operation<Boolean> hit) {
@@ -94,11 +99,15 @@ public final class DamageTrace {
             }
         }
 
-        DamageTrace trace = new DamageTrace(player, source, amount);
+        PlayerAttack attack = PLAYER_ATTACK.get();
+        if (attack != null && (attack.target != player || attack.attacker != source.getTrueSource())) attack = null;
+        DamageTrace trace = new DamageTrace(player, source, amount, attack);
         ACTIVE.set(trace);
         try {
             boolean accepted = hit.call(source, amount);
             trace.finish(accepted);
+            if (attack == null) DamageTraceReport.save(player, trace.report, trace.lines);
+            else attack.hits.add(trace);
             return accepted;
         } finally {
             if (previous == null) ACTIVE.remove();
@@ -153,9 +162,22 @@ public final class DamageTrace {
         try {
             original.call(target);
             if (!attack.lines.isEmpty()) {
-                attack.target.sendMessage(message(attack.hit ? "listener_followup" : "listener_no_hit", name(attacker)));
+                ITextComponent header = message(attack.hits.isEmpty() ? "listener_no_hit" : "listener_followup", name(attacker));
+                attack.target.sendMessage(header);
                 for (ITextComponent line : attack.lines) attack.target.sendMessage(line);
+                if (attack.hits.isEmpty()) {
+                    DamageTraceReport.Entry canceled = new DamageTraceReport.Entry(null);
+                    attack.report.moveChildrenTo(canceled.add(header));
+                    attack.lines.add(0, header);
+                    DamageTraceReport.save(attack.target, canceled, attack.lines);
+                } else {
+                    DamageTrace last = attack.hits.get(attack.hits.size() - 1);
+                    attack.report.moveChildrenTo(last.report.add(header));
+                    last.lines.add(header);
+                    last.lines.addAll(attack.lines);
+                }
             }
+            for (DamageTrace hit : attack.hits) DamageTraceReport.save(hit.player, hit.report, hit.lines);
         } finally {
             if (previous == null) PLAYER_ATTACK.remove();
             else PLAYER_ATTACK.set(previous);
@@ -191,20 +213,54 @@ public final class DamageTrace {
         EntityLivingBase victim = hitEvent ? trace.player : attack.target;
         Entity attacker = hitEvent ? trace.source.getTrueSource() : attack.attacker;
         List<ITextComponent> output = hitEvent ? trace.lines : attack.lines;
+        DamageTraceReport.Entry parent = hitEvent ? trace.section : attack.section;
         double directBefore = hitEvent ? trace.directPrevented : 0;
         Object[] before = snapshot(event, victim, attacker);
         original.call(listener, event);
         Object[] after = snapshot(event, victim, attacker);
         double direct = hitEvent ? trace.directPrevented - directBefore : 0;
         if (!Arrays.equals(before, after) || direct > 0) {
-            output.add(message("listener", event.getClass().getName(), listener.toString()));
+            ITextComponent label = message("listener", event.getClass().getName(), listener.toString());
+            output.add(label);
+            DamageTraceReport.Entry handler = parent.add(label);
             for (int i = 0; i < LISTENER_FIELDS.length; i++) {
                 if (!Objects.equals(before[i], after[i])) {
-                    output.add(message("listener_change", message("field." + LISTENER_FIELDS[i]),
-                            display(before[i]), display(after[i])));
+                    ITextComponent change = message("listener_change", message("field." + LISTENER_FIELDS[i]),
+                            display(before[i]), display(after[i]));
+                    output.add(change);
+                    handler.add(change);
                 }
             }
-            if (direct > 0) output.add(message("listener_direct", number(direct)));
+            if (direct > 0) {
+                ITextComponent change = message("listener_direct", number(direct));
+                output.add(change);
+                handler.add(change);
+            }
+        }
+    }
+
+    public static boolean reportEvent(Event event, Operation<Boolean> original) {
+        DamageTrace trace = ACTIVE.get();
+        PlayerAttack attack = PLAYER_ATTACK.get();
+        boolean hitEvent = trace != null && trace.matches(event);
+        if (!hitEvent && (attack == null || !attack.matches(event))) return original.call(event);
+
+        DamageTraceReport.Entry parent = hitEvent ? trace.section : attack.section;
+        String name = event.getClass().getSimpleName();
+        DamageTraceReport.Entry group = parent.add(message("report_event", name));
+        Float before = eventValue(event);
+        if (hitEvent) trace.section = group;
+        else attack.section = group;
+        try {
+            boolean canceled = original.call(event);
+            Float after = eventValue(event);
+            group.complete(before == null ? message("report_event", name)
+                            : message("report_event_total", name, display(before), display(after)),
+                    canceled ? message("report_canceled") : null);
+            return canceled;
+        } finally {
+            if (hitEvent) trace.section = parent;
+            else attack.section = parent;
         }
     }
 
@@ -280,6 +336,7 @@ public final class DamageTrace {
     public void beginResistance(float amount) {
         resistanceInput = amount;
         protectionApplied = false;
+        resistanceParent = beginSection("report_potions");
     }
 
     public void protection(float amount, float protection, float result) {
@@ -290,6 +347,8 @@ public final class DamageTrace {
 
     public void finishResistance(float result) {
         if (!protectionApplied) amount("resistance", resistanceInput, result);
+        section.complete(message("report_potions_total", number(resistanceInput), number(result)), null);
+        section = resistanceParent;
         afterPotions = result;
     }
 
@@ -298,7 +357,29 @@ public final class DamageTrace {
     }
 
     public void line(String key, Object... values) {
-        lines.add(message(key, values));
+        ITextComponent entry = message(key, values);
+        lines.add(entry);
+        section.add(entry);
+    }
+
+    private DamageTraceReport.Entry beginSection(String key) {
+        DamageTraceReport.Entry parent = section;
+        section = parent.add(message(key));
+        return parent;
+    }
+
+    public float measure(String key, float input, Supplier<Float> calculation) {
+        DamageTraceReport.Entry parent = beginSection(key);
+        DamageTraceReport.Entry group = section;
+        try {
+            float output = calculation.get();
+            ITextComponent summary = message(key, number(input), number(output), number(output - input));
+            lines.add(summary);
+            group.complete(summary, null);
+            return output;
+        } finally {
+            section = parent;
+        }
     }
 
     private static ITextComponent message(String key, Object... values) {
@@ -352,7 +433,9 @@ public final class DamageTrace {
         private final EntityPlayer attacker;
         private final EntityPlayerMP target;
         private final List<ITextComponent> lines = new ArrayList<>();
-        private boolean hit;
+        private final List<DamageTrace> hits = new ArrayList<>();
+        private final DamageTraceReport.Entry report = new DamageTraceReport.Entry(null);
+        private DamageTraceReport.Entry section = report;
 
         private PlayerAttack(EntityPlayer attacker, EntityPlayerMP target) {
             this.attacker = attacker;
