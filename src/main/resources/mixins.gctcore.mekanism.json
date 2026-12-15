@@ -12,6 +12,7 @@
     "MixinThreadMinerSearch",
     "MixinTileComponentUpgrade",
     "MixinMekanismUtils",
+    "MixinMultiblockJournal",
     "MixinTileEntityRestrictedTick"
   ],
   "server": [],
