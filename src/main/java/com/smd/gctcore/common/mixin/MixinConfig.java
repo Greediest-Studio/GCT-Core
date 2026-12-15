@@ -17,6 +17,10 @@ public class MixinConfig implements ILateMixinLoader {
                 () -> modLoaded("ambientsounds") && GCTMixinConfig.enableAmbientSoundsBiomeCache);
         addModdedMixinCFG("mixins.gctcore.babymobs.json", "babymobs");
         addModdedMixinCFG("mixins.gctcore.aether.json", "aether_legacy");
+        addMixinCFG("mixins.gctcore.thermalexpansion.aether.json",
+                () -> modLoaded("aether_legacy") && modLoaded("thermalexpansion") && modLoaded("cofhcore"));
+        addMixinCFG("mixins.gctcore.draconicevolution.aether.json",
+                () -> modLoaded("aether_legacy") && modLoaded("draconicevolution"));
         addModdedMixinCFG("mixins.gctcore.battletowers.json", "battletowers");
         addModdedMixinCFG("mixins.gctcore.cyclopstek.json", "cyclopstek");
         addMixinCFG("mixins.gctcore.cyclops_truce.json",
