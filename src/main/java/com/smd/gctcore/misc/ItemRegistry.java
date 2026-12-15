@@ -52,6 +52,7 @@ public class ItemRegistry {
     public static Item ENERGY_MK2_UPGRADE;
     public static Item MINER_RANGE_UPGRADE;
     public static Item VOID_HOOK;
+    public static Item DAMAGE_TRACE;
     public static final List<PotentialEnergyCanisterItem> POTENTIAL_ENERGY_CANISTERS = new ArrayList<>();
 
     public static void init() {
@@ -97,6 +98,7 @@ public class ItemRegistry {
         if (Loader.isModLoaded("hooked")) {
             VOID_HOOK = new VoidHookItem();
         }
+        DAMAGE_TRACE = new DamageTraceItem();
         if (Loader.isModLoaded("abyssalcraft") && Loader.isModLoaded("baubles")) {
             for (PotentialEnergyCanisterItem.Tier tier : PotentialEnergyCanisterItem.Tier.values()) {
                 POTENTIAL_ENERGY_CANISTERS.add(new PotentialEnergyCanisterItem(tier));
@@ -148,6 +150,7 @@ public class ItemRegistry {
         if (VOID_HOOK != null) {
             event.getRegistry().register(VOID_HOOK);
         }
+        event.getRegistry().register(DAMAGE_TRACE);
         POTENTIAL_ENERGY_CANISTERS.forEach(event.getRegistry()::register);
     }
 }
