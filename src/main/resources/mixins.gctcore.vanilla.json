@@ -49,6 +49,7 @@
     "MixinPlayerControllerMP",
     "MixinClientCommandHandler",
     "MixinMinecraftHeiWait",
+    "MixinMinecraftWorldLoadGc",
     "MixinGuiConnectingHeiWait",
     "renderer.AccessorBufferBuilder",
     "renderer.MixinChunkRenderDispatcher"

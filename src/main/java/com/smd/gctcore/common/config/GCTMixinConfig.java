@@ -71,6 +71,13 @@ public class GCTMixinConfig {
     @Config.RequiresMcRestart
     public static boolean enableHEIBackgroundWorldListUnlock = true;
 
+    @Config.Comment({"是否优化单人进存档阶段的垃圾回收时机",
+            "1) 跳过原版 launchIntegratedServer 开头会阻塞主线程约 1.5 秒的 System.gc() 调用",
+            "2) 替换为在每次启动首次进入单人存档、内置服务端准备完毕即将连入时触发一次真正的 STW Full GC"})
+    @Config.Name("Enable World Load Full GC Optimization")
+    @Config.RequiresMcRestart
+    public static boolean enableWorldLoadFullGcOptimization = true;
+
     @Config.Comment({"是否禁用匠魂进化法杖右键的投射物属性"})
     @Config.Name("Enable Mixin")
     @Config.RequiresMcRestart

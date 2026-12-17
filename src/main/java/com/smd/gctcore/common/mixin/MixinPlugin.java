@@ -81,6 +81,10 @@ public class MixinPlugin implements IMixinConfigPlugin {
                 "MixinGuiConnectingHeiWait"
         );
         addMixinGroup(
+                () -> GCTMixinConfig.enableWorldLoadFullGcOptimization,
+                "MixinMinecraftWorldLoadGc"
+        );
+        addMixinGroup(
                 () -> GCTMixinConfig.enableBetweenlandsRecipeConflictOptimization,
                 "AccessorOreIngredient"
         );
