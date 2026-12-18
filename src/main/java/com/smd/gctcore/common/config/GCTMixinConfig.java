@@ -329,6 +329,25 @@ public class GCTMixinConfig {
     @Config.RequiresMcRestart
     public static boolean enableDirectoryResourcePackOptimization = true;
 
+    @Config.Comment({"是否优化 Headcrumbs VIPHandler.init 的类发现方式",
+            "改为仅扫描 Headcrumbs 自身 JAR 内的 ganymedes01.headcrumbs.entity.vip 包，避免 Guava ClassPath.from() 遍历全部 JAR"})
+    @Config.Name("Enable Headcrumbs VIP Scan Optimization")
+    @Config.RequiresMcRestart
+    public static boolean enableHeadcrumbsVIPScanOptimization = true;
+
+    @Config.Comment({"是否将 Isorropia Config.initOreDictionary 的 O(N^2) 矿辞双层遍历优化为 O(N) 哈希查表",
+            "单次获取 OreDictionary.getOreNames() 并预建 ore* 索引"})
+    @Config.Name("Enable Isorropia OreDict Optimization")
+    @Config.RequiresMcRestart
+    public static boolean enableIsorropiaOreDictOptimization = true;
+
+    @Config.Comment({"是否优化 ZenUtils 日志过滤与文件写入 (LogOption / ZenUtilsFileLogger)",
+            "1) LogOption.isBlock 在 filters 为空或仅含 RegexLogFilter 时跳过 ScriptPosition.current() 堆栈抓取",
+            "2) ZenUtilsFileLogger 使用 64 KiB 缓冲写入替代逐行 autoFlush 与 printf/无格式码正则替换，并在报错、命令、脚本加载结束与 JVM 退出时自动刷盘"})
+    @Config.Name("Enable ZenUtils Logger Optimization")
+    @Config.RequiresMcRestart
+    public static boolean enableZenUtilsLoggerOptimization = true;
+
     @Config.Comment({"是否启用伤害曲线检测器（Damage Trace）及其相关 Mixin 与物品",
             "仅用于伤害计算链路调试；默认关闭，避免在日常游玩时对全局 EventBus.post 与实体受伤流程产生额外性能开销或兼容问题"})
     @Config.Name("Enable Damage Trace")

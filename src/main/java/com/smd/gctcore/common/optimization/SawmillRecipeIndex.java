@@ -39,6 +39,12 @@ public final class SawmillRecipeIndex {
     private static final String FORESTRY_SHAPED_CLASS = "forestry.core.recipes.ShapedRecipeCustom";
     private static final String EIO_SHAPED_CLASS = "crazypants.enderio.base.config.recipes.ShapedRecipe";
     private static final String EIO_SHAPELESS_CLASS = "crazypants.enderio.base.config.recipes.ShapelessRecipe";
+    private static final String CB_BIT_SAW_CLASS = "mod.chiselsandbits.crafting.BitSawCrafting";
+    private static final String CB_CHISEL_BLOCK_CLASS = "mod.chiselsandbits.crafting.ChiselBlockCrafting";
+    private static final String CB_CHISEL_CLASS = "mod.chiselsandbits.crafting.ChiselCrafting";
+    private static final String CB_BAG_DYEING_CLASS = "mod.chiselsandbits.crafting.BagDyeing";
+    private static final String CB_MIRROR_CLASS = "mod.chiselsandbits.crafting.MirrorTransferCrafting";
+    private static final String CB_NEGATIVE_CLASS = "mod.chiselsandbits.crafting.NegativeInversionCrafting";
 
     private static volatile boolean recipeStageMethodResolved;
     private static Method recipeStageGetRecipeMethod;
@@ -55,11 +61,15 @@ public final class SawmillRecipeIndex {
     }
 
     public static SawmillRecipeIndex build() {
+        return build(CraftingManager.REGISTRY);
+    }
+
+    public static SawmillRecipeIndex build(Iterable<IRecipe> recipes) {
         Map<Item, List<IndexedRecipe>> byItem = new IdentityHashMap<>(512);
         List<IndexedRecipe> fallback = new ArrayList<>(64);
         int order = 0;
 
-        for (IRecipe outer : CraftingManager.REGISTRY) {
+        for (IRecipe outer : recipes) {
             IRecipe inner = unwrapRecipe(outer);
             if (inner == null) {
                 fallback.add(new IndexedRecipe(order++, outer));
@@ -85,10 +95,10 @@ public final class SawmillRecipeIndex {
         return new SawmillRecipeIndex(byItem, fallback);
     }
 
-    public ItemStack findMatchingResult(InventoryCrafting inv, World world) {
+    public IRecipe findMatchingRecipe(InventoryCrafting inv, World world) {
         ItemStack single = findSingleNonEmptyStack(inv);
         if (single == null) {
-            return CraftingManager.findMatchingResult(inv, world);
+            return CraftingManager.findMatchingRecipe(inv, world);
         }
 
         List<IndexedRecipe> bucket = this.byItem.get(single.getItem());
@@ -106,10 +116,15 @@ public final class SawmillRecipeIndex {
                 next = fb.get(fi++);
             }
             if (next.recipe.matches(inv, world)) {
-                return next.recipe.getCraftingResult(inv);
+                return next.recipe;
             }
         }
-        return ItemStack.EMPTY;
+        return null;
+    }
+
+    public ItemStack findMatchingResult(InventoryCrafting inv, World world) {
+        IRecipe matched = findMatchingRecipe(inv, world);
+        return matched != null ? matched.getCraftingResult(inv) : ItemStack.EMPTY;
     }
 
     private static ItemStack findSingleNonEmptyStack(InventoryCrafting inv) {
@@ -173,6 +188,26 @@ public final class SawmillRecipeIndex {
     private static Classification classify(IRecipe recipe) {
         Class<?> cls = recipe.getClass();
         String name = cls.getName();
+
+        // Known multi-slot dynamic recipes that can never match a 1-item crafting grid,
+        // and whose matches() performs heavy work (e.g. Chisels & Bits VoxelBlob lookups) on every block stack.
+        if (CB_BIT_SAW_CLASS.equals(name)
+                || CB_CHISEL_BLOCK_CLASS.equals(name)
+                || CB_CHISEL_CLASS.equals(name)
+                || CB_BAG_DYEING_CLASS.equals(name)
+                || CB_MIRROR_CLASS.equals(name)
+                || CB_NEGATIVE_CLASS.equals(name)) {
+            return Classification.IMPOSSIBLE;
+        }
+
+        // Standard IRecipe contract: a recipe that cannot fit in a 1x1 grid cannot match a 1-item input.
+        try {
+            if (!recipe.canFit(1, 1)) {
+                return Classification.IMPOSSIBLE;
+            }
+        } catch (Throwable ignored) {
+            // Fall through conservatively if a custom recipe throws in canFit.
+        }
 
         boolean exactStandard = cls == ShapedRecipes.class
                 || cls == ShapelessRecipes.class

@@ -3,47 +3,22 @@ package com.smd.gctcore.common.optimization;
 import net.minecraft.inventory.InventoryCrafting;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.crafting.IRecipe;
-import net.minecraft.item.crafting.Ingredient;
-import net.minecraft.item.crafting.ShapedRecipes;
-import net.minecraft.item.crafting.ShapelessRecipes;
 import net.minecraft.world.World;
-import net.minecraftforge.oredict.ShapedOreRecipe;
-import net.minecraftforge.oredict.ShapelessOreRecipe;
 
-import java.util.ArrayList;
-import java.util.List;
-
-/** One registration pass, with only the first slot occupied. Keep registry order and custom matches. */
+/**
+ * Single-input crafting lookup used by NuclearCraft's {@code ManufactoryRecipes.addLogRecipes()}.
+ * Delegates to {@link SawmillRecipeIndex} so {@code OreIngredient}, {@code RecipeStage}-wrapped
+ * recipes, {@code !canFit(1, 1)} multi-slot recipes, and Chisels &amp; Bits dynamic recipes are
+ * filtered and bucketed by {@code Item} in exact registration order.
+ */
 public final class LogRecipeCandidates {
-    private final List<IRecipe> candidates = new ArrayList<>();
+    private final SawmillRecipeIndex index;
 
     public LogRecipeCandidates(Iterable<IRecipe> recipes) {
-        for (IRecipe recipe : recipes) {
-            if (mayMatch(recipe)) candidates.add(recipe);
-        }
-    }
-
-    private static boolean mayMatch(IRecipe recipe) {
-        Class<?> type = recipe.getClass();
-        if (type == ShapelessRecipes.class || type == ShapelessOreRecipe.class) {
-            return recipe.getIngredients().size() == 1;
-        }
-        if (type == ShapedRecipes.class || type == ShapedOreRecipe.class) {
-            int required = 0;
-            for (Ingredient ingredient : recipe.getIngredients()) {
-                // Custom ingredients may match empty slots. Never invoke their predicates in the index.
-                if (ingredient != Ingredient.EMPTY && ingredient.getClass() == Ingredient.class && ++required > 1) {
-                    return false;
-                }
-            }
-        }
-        return true;
+        this.index = SawmillRecipeIndex.build(recipes);
     }
 
     public ItemStack find(InventoryCrafting grid, World world) {
-        for (IRecipe recipe : candidates) {
-            if (recipe.matches(grid, world)) return recipe.getCraftingResult(grid);
-        }
-        return ItemStack.EMPTY;
+        return this.index.findMatchingResult(grid, world);
     }
 }

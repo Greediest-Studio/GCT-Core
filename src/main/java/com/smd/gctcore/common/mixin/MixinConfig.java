@@ -227,6 +227,15 @@ public class MixinConfig implements ILateMixinLoader {
         addMixinCFG("mixins.gctcore.resourceloader.json",
                 () -> modLoaded("resourceloader")
                         && GCTMixinConfig.enableDirectoryResourcePackOptimization);
+        addMixinCFG("mixins.gctcore.headcrumbs.json",
+                () -> modLoaded("headcrumbs")
+                        && GCTMixinConfig.enableHeadcrumbsVIPScanOptimization);
+        addMixinCFG("mixins.gctcore.isorropia.json",
+                () -> modLoaded("isorropia")
+                        && GCTMixinConfig.enableIsorropiaOreDictOptimization);
+        addMixinCFG("mixins.gctcore.zenutils.logger.json",
+                () -> modLoaded("zenutils")
+                        && GCTMixinConfig.enableZenUtilsLoggerOptimization);
     }
 
     @Override
