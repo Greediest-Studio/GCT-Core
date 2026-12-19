@@ -318,6 +318,12 @@ public class GCTMixinConfig {
     @Config.RequiresMcRestart
     public static boolean enableTinkerToolCache = true;
 
+    @Config.Comment({"加速匠魂怀古初次启动或重建矿辞熔炼缓存时的配方扫描",
+            "扫描时为矿辞候选和已有熔炼配方建立临时索引"})
+    @Config.Name("Enable TConstruct Oredict Melting Optimization")
+    @Config.RequiresMcRestart
+    public static boolean enableTinkerOredictMeltingOptimization = true;
+
     @Config.Comment({"是否缓存 Chisels & Bits 的 ReflectionHelperBlock 方法名解析与 BlockBitInfo.getDeclaringClass 类级结果",
             "消除启动期数百次 Throwable 栈填充与 NoSuchMethodException 反射异常"})
     @Config.Name("Enable ChiselsAndBits BlockBitInfo Cache")

@@ -34,6 +34,8 @@ public class MixinConfig implements ILateMixinLoader {
         addModdedMixinCFG("mixins.gctcore.hooked.json", "hooked");
         addModdedMixinCFG("mixins.gctcore.astralsorcery.json", "astralsorcery");
         addModdedMixinCFG("mixins.gctcore.tconstruct.json", "tconstruct");
+        addMixinCFG("mixins.gctcore.tconstruct.oredictmelting.json",
+                () -> modLoaded("tconstruct") && GCTMixinConfig.enableTinkerOredictMeltingOptimization);
         addModdedMixinCFG("mixins.gctcore.biomesoplenty.json", "biomesoplenty");
         addModdedMixinCFG("mixins.gctcore.enderstorage.json", "enderstorage");
         addModdedMixinCFG("mixins.gctcore.enderutilities.json", "enderutilities");

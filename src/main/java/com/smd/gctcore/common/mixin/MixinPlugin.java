@@ -85,7 +85,8 @@ public class MixinPlugin implements IMixinConfigPlugin {
                 "MixinMinecraftWorldLoadGc"
         );
         addMixinGroup(
-                () -> GCTMixinConfig.enableBetweenlandsRecipeConflictOptimization,
+                () -> GCTMixinConfig.enableBetweenlandsRecipeConflictOptimization
+                        || GCTMixinConfig.enableTinkerOredictMeltingOptimization,
                 "AccessorOreIngredient"
         );
         addMixinGroup(
