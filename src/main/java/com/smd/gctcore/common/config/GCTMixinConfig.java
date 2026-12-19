@@ -354,6 +354,24 @@ public class GCTMixinConfig {
     @Config.RequiresMcRestart
     public static boolean enableZenUtilsLoggerOptimization = true;
 
+    @Config.Comment({"修复 ThaumcraftResearchPatcher 监听 ConfigChangedEvent 未校验 modID 的问题",
+            "避免 EnderCore 探测全部模组配置时触发 重复 ConfigManager.sync()"})
+    @Config.Name("Enable ConfigChangedEvent ModID Filter")
+    @Config.RequiresMcRestart
+    public static boolean enableConfigChangedEventModIdFilter = true;
+
+    @Config.Comment({"将 Lycanites Mobs 的 OBJ 模型改为首次渲染时按需懒加载",
+            "避免启动阶段在主线程同步解析上百个生物模型"})
+    @Config.Name("Enable Lycanites Lazy OBJ Models")
+    @Config.RequiresMcRestart
+    public static boolean enableLycanitesLazyObjModels = true;
+
+    @Config.Comment({"将深渊国度死灵之书页面图标校验改为轻量检查",
+            "避免启动期对每页图标执行完整 ImageIO PNG 软解并立即丢弃 BufferedImage"})
+    @Config.Name("Enable AbyssalCraft NecroData Verify Optimization")
+    @Config.RequiresMcRestart
+    public static boolean enableAbyssalCraftNecroVerifyOptimization = true;
+
     @Config.Comment({"是否启用伤害曲线检测器（Damage Trace）及其相关 Mixin 与物品",
             "仅用于伤害计算链路调试；默认关闭，避免在日常游玩时对全局 EventBus.post 与实体受伤流程产生额外性能开销或兼容问题"})
     @Config.Name("Enable Damage Trace")
