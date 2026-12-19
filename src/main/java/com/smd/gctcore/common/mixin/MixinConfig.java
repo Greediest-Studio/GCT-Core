@@ -238,9 +238,6 @@ public class MixinConfig implements ILateMixinLoader {
         addMixinCFG("mixins.gctcore.zenutils.logger.json",
                 () -> modLoaded("zenutils")
                         && GCTMixinConfig.enableZenUtilsLoggerOptimization);
-        addMixinCFG("mixins.gctcore.tcresearchpatcher.json",
-                () -> modLoaded("tcresearchpatcher")
-                        && GCTMixinConfig.enableConfigChangedEventModIdFilter);
         addMixinCFG("mixins.gctcore.lycanitesmobs.json",
                 () -> modLoaded("lycanitesmobs")
                         && GCTMixinConfig.enableLycanitesLazyObjModels);

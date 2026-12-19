@@ -354,12 +354,6 @@ public class GCTMixinConfig {
     @Config.RequiresMcRestart
     public static boolean enableZenUtilsLoggerOptimization = true;
 
-    @Config.Comment({"修复 ThaumcraftResearchPatcher 监听 ConfigChangedEvent 未校验 modID 的问题",
-            "避免 EnderCore 探测全部模组配置时触发 重复 ConfigManager.sync()"})
-    @Config.Name("Enable ConfigChangedEvent ModID Filter")
-    @Config.RequiresMcRestart
-    public static boolean enableConfigChangedEventModIdFilter = true;
-
     @Config.Comment({"将 Lycanites Mobs 的 OBJ 模型改为首次渲染时按需懒加载",
             "避免启动阶段在主线程同步解析上百个生物模型"})
     @Config.Name("Enable Lycanites Lazy OBJ Models")
