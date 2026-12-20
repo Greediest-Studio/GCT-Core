@@ -14,7 +14,9 @@
     "MixinHashCache",
     "MixinJeiStarter",
     "MixinProxyCommonClient",
-    "MixinRecipeStages"
+    "MixinRecipeStages",
+    "MixinTickedPrefixedSearchable",
+    "MixinIngredientListOverlay"
   ],
   "server": []
 }
