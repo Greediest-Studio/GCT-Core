@@ -155,6 +155,9 @@ public class MixinConfig implements ILateMixinLoader {
         addMixinCFG("mixins.gctcore.farmersfuturedelight.json",
                 () -> modLoaded("farmers_future_delight")
                         && GCTMixinConfig.enableFFDRawOreOreDictFix);
+        addMixinCFG("mixins.gctcore.farmersfuturedelight.torchmaster.json",
+                () -> modLoaded("farmers_future_delight") && modLoaded("torchmaster")
+                        && GCTMixinConfig.enableFFDPhantomMegaTorchProtection);
         addMixinCFG("mixins.gctcore.extrautils2.json",
                 () -> modLoaded("extrautils2")
                         && GCTMixinConfig.enableExtraUtils2OreDictOptimization);

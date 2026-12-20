@@ -200,6 +200,12 @@ public class GCTMixinConfig {
     @Config.RequiresMcRestart
     public static boolean enableFFDRawOreOreDictFix = true;
 
+    @Config.Comment({"是否让 Torchmaster 的巨型火把阻止未世之乐的幻翼自然生成",
+            "按幻翼生成点判定，X、Z 方向各沿用 MegaTorchRange，忽略 Y 轴高度"})
+    @Config.Name("Enable FFD Phantom Mega Torch Protection")
+    @Config.RequiresMcRestart
+    public static boolean enableFFDPhantomMegaTorchProtection = true;
+
     @Config.Comment({"是否跳过 Music Triggers 启动时注册 Twitch 远程音频源",
             "避免 LavaPlayer 的 TwitchStreamAudioSourceManager 在 init 阶段主线程同步请求 www.twitch.tv（约 1 秒启动阻塞）"})
     @Config.Name("Disable MusicTriggers Twitch Remote Source")
