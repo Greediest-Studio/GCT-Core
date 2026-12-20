@@ -1,5 +1,6 @@
 package com.smd.gctcore.common.integration.jei;
 
+import com.smd.gctcore.common.optimization.SingleItemNbtRecipeMatch;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import slimeknights.mantle.util.RecipeMatch;
@@ -30,7 +31,7 @@ public final class MeltingOverrideIndex {
             Class<?> matchClass = recipe.input.getClass();
             if (matchClass == RecipeMatch.Item.class || matchClass == RecipeMatch.Oredict.class) {
                 indexOreOrItemMatch(recipe);
-            } else if (matchClass == RecipeMatch.ItemCombination.class) {
+            } else if (matchClass == RecipeMatch.ItemCombination.class || matchClass == SingleItemNbtRecipeMatch.class) {
                 indexCombinationMatch(recipe);
             } else {
                 fallback.add(recipe);

@@ -117,7 +117,11 @@ public final class TinkerOredictMeltingOptimizer {
                 return;
             }
 
-            if (match.getClass() == RecipeMatch.ItemCombination.class) {
+            if (match instanceof SingleItemNbtRecipeMatch) {
+                ItemStack single = ((SingleItemNbtRecipeMatch) match).getTemplate();
+                if (single.isEmpty()) fallback.add(position);
+                else addToBucket(single, position);
+            } else if (match.getClass() == RecipeMatch.ItemCombination.class) {
                 // getMelting 只传入一个物品栈，每个非空需求都需要独立的输入。
                 ItemStack single = null;
                 for (ItemStack stack : match.getInputs()) {

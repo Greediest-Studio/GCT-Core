@@ -330,6 +330,20 @@ public class GCTMixinConfig {
     @Config.RequiresMcRestart
     public static boolean enableTinkerOredictMeltingOptimization = true;
 
+    @Config.Comment({"优化匠魂部件熔炼/浇筑配方的内存占用",
+            "1) 将按材料展开的“部件/碎片做模具”配方合并为每部件每模具流体 1 条通用匹配配方",
+            "2) 池化只读模具与无 NBT 流体栈，并用轻量单物品 NBT 匹配替代 RecipeMatch.ItemCombination",
+            "3) 在 HEI 加载期间共享匠魂冶炼炉、TComplement 焦黑熔炉/高炉与浇筑台 Wrapper 的只读列表并消除重复 FluidStack.copy()"})
+    @Config.Name("Enable TConstruct Recipe Memory Optimization")
+    @Config.RequiresMcRestart
+    public static boolean enableTinkerRecipeMemoryOptimization = true;
+
+    @Config.Comment({"在 JEI 中隐藏使用黏土模具铸造工具部件的展示页",
+            "游戏内黏土模具铸造与黏土模具制作配方均可用"})
+    @Config.Name("Hide TConstruct Clay Cast Tool Parts In JEI")
+    @Config.RequiresMcRestart
+    public static boolean hideTinkerClayCastToolPartsInJei = true;
+
     @Config.Comment({"是否缓存 Chisels & Bits 的 ReflectionHelperBlock 方法名解析与 BlockBitInfo.getDeclaringClass 类级结果",
             "消除启动期数百次 Throwable 栈填充与 NoSuchMethodException 反射异常"})
     @Config.Name("Enable ChiselsAndBits BlockBitInfo Cache")
