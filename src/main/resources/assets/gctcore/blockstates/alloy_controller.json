@@ -1,7 +1,10 @@
 {
   "variants": {
-    "normal": {
+    "active=false": {
       "model": "gctcore:alloy_controller"
+    },
+    "active=true": {
+      "model": "gctcore:alloy_controller_active"
     }
   }
 }

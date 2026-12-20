@@ -1,0 +1,6 @@
+{
+  "parent": "gctcore:block/alloy_controller",
+  "textures": {
+    "all": "gctcore:blocks/smeltery/alloy_controller_active"
+  }
+}
