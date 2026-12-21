@@ -76,6 +76,7 @@ public class MixinConfig implements ILateMixinLoader {
         addModdedMixinCFG("mixins.gctcore.konkrete.json","konkrete");
         addModdedMixinCFG("mixins.gctcore.fancymenu.json", "fancymenu");
         addModdedMixinCFG("mixins.gctcore.musictriggers.json", "musictriggers");
+        addModdedMixinCFG("mixins.gctcore.theimpossiblelibrary.json", "theimpossiblelibrary");
         addModdedMixinCFG("mixins.gctcore.quark.json", "quark");
         addModdedMixinCFG("mixins.gctcore.hei.json", "jei");
         addMixinCFG("mixins.gctcore.extratrees.jei.json",
