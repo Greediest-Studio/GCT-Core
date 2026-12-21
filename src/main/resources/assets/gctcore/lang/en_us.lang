@@ -1,4 +1,10 @@
 
+item.gctcore.rainbow_generator_voucher.name=Rainbow Generator Voucher
+tooltip.gctcore.rainbow_generator_voucher.1=§6Right-click to obtain a §cR§6a§ai§9n§5b§6ow Generator!
+tooltip.gctcore.rainbow_generator_voucher.2=§6Limited to §c5§6 per player
+message.gctcore.rainbow_generator_voucher.success=Redeemed successfully. Uses remaining: %s
+message.gctcore.rainbow_generator_voucher.limit=You have already used all 5 vouchers
+message.gctcore.rainbow_generator_voucher.missing=The Rainbow Generator is unavailable
 key.gctcore.categories=Gct Core
 tile.gctcore.apathy_ore.name=Apathy Ore
 item.gctcore.apathy_ingot.name=Apathy Ingot

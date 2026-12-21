@@ -168,6 +168,7 @@ public class ClientProxy extends CommonProxy {
             ModelLoader.registerItemVariants(ItemRegistry.BIRD_OF_EDWIN,
                     new ModelResourceLocation(new ResourceLocation(Tags.MOD_ID, "bird_of_edwin_cage"), "inventory"));
             registerItemModel(ItemRegistry.TIME_ADJUSTER);
+            registerItemModel(ItemRegistry.RAINBOW_GENERATOR_VOUCHER);
             if (ItemRegistry.DAMAGE_TRACE != null) {
                 registerItemModel(ItemRegistry.DAMAGE_TRACE);
             }
