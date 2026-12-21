@@ -49,6 +49,20 @@ public class GCTCompatConfig {
     @Config.Name("Battle Towers")
     public static BattleTowers battleTowers = new BattleTowers();
 
+    @Config.Comment("Rainbow Generator Voucher settings")
+    @Config.Name("Rainbow Generator Voucher")
+    public static RainbowGeneratorVoucher rainbowGeneratorVoucher = new RainbowGeneratorVoucher();
+
+    public static class RainbowGeneratorVoucher {
+        @Config.Comment({
+                "Maximum number of Rainbow Generators each player UUID may obtain from vouchers in one world save.",
+                "Reducing this value does not erase existing usage counts; players already at or above the new limit cannot redeem more."
+        })
+        @Config.Name("Maximum Generators Per Player")
+        @Config.RangeInt(min = 1, max = 1024)
+        public int maximumGeneratorsPerPlayer = 5;
+    }
+
     public static class BattleTowers {
         @Config.Comment({
                 "Apply the GCT-Core dimension filter to natural Battle Tower generation.",
