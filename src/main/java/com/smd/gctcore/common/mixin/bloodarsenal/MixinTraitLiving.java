@@ -86,7 +86,7 @@ public abstract class MixinTraitLiving extends AbstractTraitLeveled {
                 if (time > 0) {
                     int safeCost = Math.max(0, cost);
                     EntityPlayer player = (EntityPlayer) entity;
-                    if (world.getWorldTime() % (long) time == 0L
+                    if (world.getTotalWorldTime() % (long) time == 0L
                             && random.nextBoolean()
                             && NetworkHelper.getSoulNetwork(player)
                                     .syphonAndDamage(player, SoulTicket.item(tool, world, entity, safeCost))

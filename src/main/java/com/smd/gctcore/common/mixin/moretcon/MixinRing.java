@@ -6,13 +6,28 @@ import com.existingeevee.moretcon.item.tooltypes.Ring;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
+import net.minecraft.world.World;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(Ring.class)
 public abstract class MixinRing {
+
+    @Redirect(
+            method = "onWornTick",
+            at = @At(
+                    value = "INVOKE",
+                    target = "Lnet/minecraft/world/World;getWorldTime()J",
+                    remap = true
+            ),
+            remap = false
+    )
+    private long gctCore$useTotalWorldTime(World world) {
+        return world.getTotalWorldTime();
+    }
 
     @Inject(
             method = "shouldTick",
@@ -38,7 +53,7 @@ public abstract class MixinRing {
                 cir.setReturnValue(false);
                 return;
             }
-            cir.setReturnValue(player.getEntityWorld().getWorldTime() % ((long) count * count) == 0);
+            cir.setReturnValue(player.getEntityWorld().getTotalWorldTime() % ((long) count * count) == 0);
             return;
         }
         cir.setReturnValue(false);
