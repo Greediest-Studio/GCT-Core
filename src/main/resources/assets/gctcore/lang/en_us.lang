@@ -567,3 +567,4 @@ gui.gctcore.alloy_blocker.on=On
 gui.gctcore.alloy_blocker.off=Off
 gui.gctcore.alloy_blocker.toggle=Toggle alloy filtering
 gui.gctcore.hei.tooltip_building=Building tooltip search index...
+attribute.name.gctcore.erosion_resistance=Erosion Resistance

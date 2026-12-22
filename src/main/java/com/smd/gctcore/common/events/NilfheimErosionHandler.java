@@ -1,5 +1,6 @@
 package com.smd.gctcore.common.events;
 
+import com.smd.gctcore.api.NilfheimErosion;
 import com.smd.gctcore.common.network.GctNetworkHandler;
 import com.smd.gctcore.common.network.PacketNilfheimErosion;
 import com.smd.gctcore.common.world.biome.nilfheim.NilfheimBiomes;
@@ -19,10 +20,9 @@ import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.fml.common.gameevent.TickEvent;
 
 public class NilfheimErosionHandler {
-    private static final String KEY_EROSION = "gctcore:nilfheim_erosion";
     private static final String KEY_LAST_SYNC = "gctcore:nilfheim_erosion_last_sync";
     private static final String KEY_LAST_DAMAGE = "gctcore:nilfheim_erosion_last_damage";
-    private static final float MAX_EROSION = 2400.0F;
+    private static final String KEY_SYNC_PENDING = "gctcore:nilfheim_erosion_sync_pending";
     private static final float GROWTH_PER_TICK = 5.0F;
     private static final float FAST_GROWTH_PER_TICK = 8.5F;
     private static final float DECAY_PER_TICK = 9.0F;
@@ -37,12 +37,14 @@ public class NilfheimErosionHandler {
         EntityPlayer player = event.player;
         NBTTagCompound data = player.getEntityData();
         boolean inNilfheim = player.dimension == NilfheimBiomes.DIMENSION_ID;
-        float erosion = data.getFloat(KEY_EROSION);
+        float erosion = NilfheimErosion.getValue(player);
 
         if (!inNilfheim) {
             if (erosion > 0.0F) {
                 erosion = Math.max(0.0F, erosion - DECAY_PER_TICK * 2.0F);
-                data.setFloat(KEY_EROSION, erosion);
+                NilfheimErosion.setValue(player, erosion);
+                syncIfNeeded((EntityPlayerMP) player, erosion, false, true);
+            } else if (data.getBoolean(KEY_SYNC_PENDING)) {
                 syncIfNeeded((EntityPlayerMP) player, erosion, false, true);
             }
             return;
@@ -51,12 +53,15 @@ public class NilfheimErosionHandler {
         if (isNearMistRepellingLight(player.world, player.getPosition())) {
             erosion = Math.max(0.0F, erosion - DECAY_PER_TICK);
         } else {
-            erosion = Math.min(MAX_EROSION, erosion + growthFor(player));
+            double multiplier = NilfheimErosion.getGrowthMultiplier(player);
+            if (multiplier > 0.0D) {
+                erosion = (float) Math.min(NilfheimErosion.MAX_VALUE, erosion + growthFor(player) * multiplier);
+            }
         }
 
-        data.setFloat(KEY_EROSION, erosion);
+        NilfheimErosion.setValue(player, erosion);
 
-        if (erosion >= MAX_EROSION) {
+        if (erosion >= NilfheimErosion.MAX_VALUE) {
             player.addPotionEffect(new PotionEffect(MobEffects.SLOWNESS, 60, 0, true, true));
             long ticks = player.world.getTotalWorldTime();
             long lastDamage = data.getLong(KEY_LAST_DAMAGE);
@@ -119,6 +124,7 @@ public class NilfheimErosionHandler {
         }
 
         data.setLong(KEY_LAST_SYNC, now);
-        GctNetworkHandler.CHANNEL.sendTo(new PacketNilfheimErosion(erosion / MAX_EROSION, active), player);
+        data.removeTag(KEY_SYNC_PENDING);
+        GctNetworkHandler.CHANNEL.sendTo(new PacketNilfheimErosion(erosion / NilfheimErosion.MAX_VALUE, active), player);
     }
 }

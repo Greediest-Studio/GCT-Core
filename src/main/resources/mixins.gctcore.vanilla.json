@@ -24,6 +24,7 @@
     "damagetrace.MixinMeleeSource",
     "damagetrace.MixinArrowDamageSource",
     "entity.MixinEntityWither",
+    "entity.MixinPlayerErosionAttribute",
     "renderer.MixinRenderGlobal",
     "stats.MixinStatBase",
     "stats.MixinStatCrafting",
