@@ -1,4 +1,10 @@
 # Base
+item.gctcore.rainbow_generator_voucher.name=彩虹发电机兑换券
+tooltip.gctcore.rainbow_generator_voucher.1=§6右键使用以获得一个§c彩§6虹§a发§9电§5机§6！
+tooltip.gctcore.rainbow_generator_voucher.2=§6每名玩家限获得§c%s§6个
+message.gctcore.rainbow_generator_voucher.success=兑换成功，剩余可使用次数：%s
+message.gctcore.rainbow_generator_voucher.limit=你已经用完了该物品的 %s 次使用额度
+message.gctcore.rainbow_generator_voucher.missing=无法找到彩虹发电机！
 item.gctcore.void_hook.name=虚空勾爪
 tooltip.gctcore.void_hook.info=穿梭虚无，踏空而行。
 key.gctcore.categories=Gct Core
