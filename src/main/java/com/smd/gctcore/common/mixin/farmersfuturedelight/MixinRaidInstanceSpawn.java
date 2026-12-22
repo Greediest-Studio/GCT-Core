@@ -46,11 +46,13 @@ abstract class MixinRaidInstanceSpawn implements RaidSpawnContext {
         return contains(position);
     }
 
+    // FFD 1.8.1 只有一次 spawn 调用。仅在最后一次选址和生成之间拦截找不到位置导致的停止。
     @Inject(method = "tick()V", cancellable = true, require = 1, allow = 1,
             slice = @Slice(
-                    from = @At(value = "INVOKE", ordinal = 1, target = "Lxy177/farmersfuturedelight/common/raid/RaidWaveSpawner;findPosition(Lxy177/farmersfuturedelight/common/raid/RaidInstance;I)Lnet/minecraft/util/math/BlockPos;"),
-                    to = @At(value = "INVOKE", ordinal = 1, target = "Lxy177/farmersfuturedelight/common/raid/RaidInstance;spawn(Lnet/minecraft/util/math/BlockPos;)V")),
-            at = @At(value = "INVOKE", target = "Lxy177/farmersfuturedelight/common/raid/RaidInstance;finish(Lxy177/farmersfuturedelight/api/raid/RaidEventCallbacks$Outcome;)V"))
+                    from = @At(value = "INVOKE:LAST", target = "Lxy177/farmersfuturedelight/common/raid/RaidWaveSpawner;findPosition(Lxy177/farmersfuturedelight/common/raid/RaidInstance;I)Lnet/minecraft/util/math/BlockPos;"),
+                    to = @At(value = "INVOKE:LAST", target = "Lxy177/farmersfuturedelight/common/raid/RaidInstance;spawn(Lnet/minecraft/util/math/BlockPos;)V")),
+            at = @At(value = "FIELD", opcode = Opcodes.GETSTATIC,
+                    target = "Lxy177/farmersfuturedelight/api/raid/RaidEventCallbacks$Outcome;STOPPED:Lxy177/farmersfuturedelight/api/raid/RaidEventCallbacks$Outcome;"))
     private void gctcore$retryWhenNoPosition(CallbackInfo ci) {
         cooldown = 20;
         ci.cancel();

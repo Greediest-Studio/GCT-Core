@@ -28,7 +28,11 @@ import java.util.List;
 @Pseudo
 @Mixin(targets = "xy177.farmersfuturedelight.common.raid.RaidWaveSpawner", remap = false)
 abstract class MixinRaidWaveSpawner {
-    @WrapOperation(method = {"findPosition", "validVillagePosition", "validCustomGround"}, at = {
+    // 两参数的 findPosition 仅转发调用，地面检查位于三参数重载中。
+    @WrapOperation(method = {
+            "findPosition(Lxy177/farmersfuturedelight/common/raid/RaidInstance;II)Lnet/minecraft/util/math/BlockPos;",
+            "validVillagePosition", "validCustomGround"
+    }, at = {
             @At(value = "INVOKE", target = "Lnet/minecraft/world/WorldEntitySpawner;func_180267_a(Lnet/minecraft/entity/EntityLiving$SpawnPlacementType;Lnet/minecraft/world/World;Lnet/minecraft/util/math/BlockPos;)Z"),
             @At(value = "INVOKE", target = "Lnet/minecraft/world/WorldEntitySpawner;canCreatureTypeSpawnAtLocation(Lnet/minecraft/entity/EntityLiving$SpawnPlacementType;Lnet/minecraft/world/World;Lnet/minecraft/util/math/BlockPos;)Z")
     }, require = 2)

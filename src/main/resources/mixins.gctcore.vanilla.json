@@ -52,6 +52,8 @@
     "MixinMinecraftHeiWait",
     "MixinMinecraftWorldLoadGc",
     "MixinGuiConnectingHeiWait",
+    "GuiContainerInvoker",
+    "MixinGuiUtils",
     "renderer.AccessorBufferBuilder",
     "renderer.MixinChunkRenderDispatcher"
   ]

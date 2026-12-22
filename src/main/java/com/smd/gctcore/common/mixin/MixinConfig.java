@@ -129,6 +129,7 @@ public class MixinConfig implements ILateMixinLoader {
         addModdedMixinCFG("mixins.gctcore.dungeonsmod.json", "dungeonsmod");
         addModdedMixinCFG("mixins.gctcore.dungeonadditions.json", "da");
         addModdedMixinCFG("mixins.gctcore.scalingguis.json", "scalingguis");
+        addModdedMixinCFG("mixins.gctcore.neofontrender.json", "neofontrender_ui_enhancements");
         if(GCTMixinConfig.enableMixinItemToolSceptre) {
             addModdedMixinCFG("mixins.gctcore.tconevo.json", "tconevo");
         }
