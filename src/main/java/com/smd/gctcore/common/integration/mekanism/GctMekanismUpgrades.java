@@ -5,6 +5,7 @@ import com.smd.gctcore.misc.ItemRegistry;
 import mekanism.api.EnumColor;
 import mekanism.common.Upgrade;
 import mekanism.common.base.IUpgradeTile;
+import mekanism.common.config.MekanismConfig;
 import mekanism.common.tile.machine.TileEntityDigitalMiner;
 import mekanism.common.tile.prefab.TileEntityContainerBlock;
 import mekanism.common.util.LangUtils;
@@ -55,6 +56,7 @@ public final class GctMekanismUpgrades {
                 .color(EnumColor.AQUA)
                 .stack(GctMekanismUpgrades::createEnergyMk2Stack)
                 .info(GctMekanismUpgrades::energyMk2Info)
+                .onChanged(GctMekanismUpgrades::onEnergyMk2Changed)
                 .conflictsWith(Upgrade.ENERGY)
                 .register();
         MINER_RANGE = Upgrade.builder(Tags.MOD_ID, "miner_range")
@@ -100,12 +102,37 @@ public final class GctMekanismUpgrades {
         return new ItemStack(ItemRegistry.ENERGY_MK2_UPGRADE, Math.max(1, count));
     }
 
+    public static double getEnergyMk2ConsumptionMultiplier(IUpgradeTile tile) {
+        if (ENERGY_MK2 == null || tile == null) {
+            return 1.0D;
+        }
+        int level = tile.getInstalledUpgrades(ENERGY_MK2);
+        if (level <= 0 || tile.getInstalledUpgrades(Upgrade.ENERGY) > 0) {
+            return 1.0D;
+        }
+        float fraction = MekanismUtils.fractionUpgrades(tile, ENERGY_MK2);
+        if (fraction <= 0.0F) {
+            return 1.0D;
+        }
+        int maxMultiplier = MekanismConfig.current().general.maxUpgradeMultiplier.val();
+        if (maxMultiplier <= 0) {
+            return 1.0D;
+        }
+        return Math.pow(maxMultiplier, -fraction);
+    }
+
     public static List<String> energyMk2Info(Upgrade upgrade, IUpgradeTile tile) {
         List<String> info = new ArrayList<>(1);
         int installed = tile == null ? 0 : tile.getInstalledUpgrades(upgrade);
         double multiplier = Math.pow(2, installed);
         info.add(LangUtils.localize("gui.upgrades.effect") + ": " + MekanismUtils.exponential(multiplier) + "x");
         return info;
+    }
+
+    private static void onEnergyMk2Changed(Upgrade upgrade, TileEntityContainerBlock tile, int previousAmount, int amount) {
+        if (tile != null) {
+            tile.recalculateUpgradables(Upgrade.ENERGY);
+        }
     }
 
     public static boolean isEnergyMk2Upgrade(Upgrade upgrade) {

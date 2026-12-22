@@ -45,13 +45,6 @@ public abstract class MixinTileComponentUpgrade {
         }
     }
 
-    @Inject(method = "onUpgradeChanged", at = @At("TAIL"))
-    private void gct$recalculateOnEnergyMk2Changed(Upgrade upgrade, int previousAmount, int amount, CallbackInfo ci) {
-        if (GctMekanismUpgrades.isEnergyMk2Upgrade(upgrade) && this.tileEntity != null) {
-            this.tileEntity.recalculateUpgradables(Upgrade.ENERGY);
-        }
-    }
-
     @Inject(method = "onUpgradeInstalled", at = @At("TAIL"))
     private void gct$applyMiningLevelFromUpgrade(ItemStack stack, int amount, CallbackInfo ci) {
         if (amount <= 0 || stack == null || stack.isEmpty()) {
