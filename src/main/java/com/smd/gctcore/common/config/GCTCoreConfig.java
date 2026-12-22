@@ -17,13 +17,13 @@ public class GCTCoreConfig {
 
     public static class TooltipScroll {
 
-        @Config.Comment("是否自动滚动过长的物品提示框。显示 1 秒后开始滚动，到底后停留 1 秒，再回到顶部循环")
+        @Config.Comment("是否使用鼠标滚轮滚动过长的物品提示框")
         @Config.Name("启用提示框滚动")
         public boolean enabled = true;
 
         @Config.RangeDouble(min = Double.MIN_VALUE)
-        @Config.Comment("仅支持正数，数值越大滚动越快。默认为 1.0，每秒约滚动 3 行，无效值按默认速度处理")
-        @Config.Name("自动滚动灵敏度")
+        @Config.Comment("仅支持正数，数值越大每次滚轮滚动的距离越长。默认为 1.0，每格滚轮约滚动 3 行，无效值按默认灵敏度处理")
+        @Config.Name("滚轮滚动灵敏度")
         public double sensitivity = 1.0D;
     }
 
