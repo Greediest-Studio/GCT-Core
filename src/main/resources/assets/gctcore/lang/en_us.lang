@@ -267,6 +267,7 @@ message.crimson_anchor.found=§c A Bloody Energy Escaped And Pointed§f(%d, %d, 
 message.crimson_anchor.notfound=§c A Bloody Energy Escaped But Soon WentBack。
 
 tile.gctcore.rimesteel_stone.name=Rimesteel Stone
+tile.gctcore.thermal_evaporation_block.name=Thermal Evaporation Block (Decorative)
 tile.gctcore.black_rime_stone.name=Black Rime Stone
 tile.gctcore.mist_crystal_stone.name=Mist Crystal Stone
 item.gctcore.eternal_crystal.name=Eternal Crystal

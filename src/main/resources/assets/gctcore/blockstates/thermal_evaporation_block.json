@@ -1,0 +1,5 @@
+{
+  "variants": {
+    "normal": { "model": "gctcore:thermal_evaporation_block" }
+  }
+}

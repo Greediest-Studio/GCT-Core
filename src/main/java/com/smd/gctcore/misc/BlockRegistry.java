@@ -46,6 +46,7 @@ import com.smd.gctcore.common.tile.botania.TileGctManaSpreader;
 import net.minecraft.block.Block;
 import net.minecraft.block.SoundType;
 import net.minecraft.block.material.Material;
+import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemBlock;
 import net.minecraft.item.ItemSlab;
@@ -134,6 +135,7 @@ public class BlockRegistry {
     public static BlockGctManaPylon GCT_MANA_PYLON;
     public static BlockGctManaSpreader GCT_MANA_SPREADER;
     public static BlockGctManaWood GCT_MANA_WOOD;
+    public static Block THERMAL_EVAPORATION_BLOCK;
 
     public static void init() {
         FluidRegistry.enableUniversalBucket();
@@ -229,6 +231,12 @@ public class BlockRegistry {
         GCT_MANA_PYLON = new BlockGctManaPylon();
         GCT_MANA_SPREADER = new BlockGctManaSpreader();
         GCT_MANA_WOOD = new BlockGctManaWood();
+        THERMAL_EVAPORATION_BLOCK = new Block(Material.IRON)
+                .setRegistryName(Tags.MOD_ID, "thermal_evaporation_block")
+                .setTranslationKey(Tags.MOD_ID + ".thermal_evaporation_block")
+                .setCreativeTab(CreativeTabs.BUILDING_BLOCKS)
+                .setHardness(3.0F)
+                .setResistance(10.0F);
     }
 
     public static void registerTileEntities() {
@@ -318,7 +326,8 @@ public class BlockRegistry {
                 GCT_MANA_POOL,
                 GCT_MANA_PYLON,
                 GCT_MANA_SPREADER,
-                GCT_MANA_WOOD
+                GCT_MANA_WOOD,
+                THERMAL_EVAPORATION_BLOCK
         );
     }
 
@@ -399,7 +408,8 @@ public class BlockRegistry {
                 new ItemBlockGctManaTiered(GCT_MANA_POOL).setRegistryName(GCT_MANA_POOL.getRegistryName()),
                 new ItemBlockGctManaTiered(GCT_MANA_PYLON).setRegistryName(GCT_MANA_PYLON.getRegistryName()),
                 new ItemBlockGctManaTiered(GCT_MANA_SPREADER).setRegistryName(GCT_MANA_SPREADER.getRegistryName()),
-                new ItemBlockGctManaWood(GCT_MANA_WOOD).setRegistryName(GCT_MANA_WOOD.getRegistryName())
+                new ItemBlockGctManaWood(GCT_MANA_WOOD).setRegistryName(GCT_MANA_WOOD.getRegistryName()),
+                new ItemBlock(THERMAL_EVAPORATION_BLOCK).setRegistryName(THERMAL_EVAPORATION_BLOCK.getRegistryName())
         );
         registerOreDictionary();
     }

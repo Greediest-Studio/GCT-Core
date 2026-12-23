@@ -272,6 +272,7 @@ tile.gctcore.rimesteel_bricks.name=霜钢石砖
 tile.gctcore.rimesteel_slab.name=霜钢石台阶
 tile.gctcore.rimesteel_stairs.name=霜钢石楼梯
 tile.gctcore.rimesteel_stone.name=霜钢石
+tile.gctcore.thermal_evaporation_block.name=热力蒸馏方块（建筑用）
 tile.gctcore.rimesteel_wall.name=霜钢石墙
 tile.gctcore.shadowberry_bush.name=阴生浆果丛
 tile.gctcore.snowpine_fence.name=雪松栅栏

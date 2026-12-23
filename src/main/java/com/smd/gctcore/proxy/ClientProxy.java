@@ -299,6 +299,7 @@ public class ClientProxy extends CommonProxy {
             registerBlockModel(BlockRegistry.ASHEN_MUSHROOM);
             registerBlockModel(BlockRegistry.NILFHEIM_PORTAL_CORE);
             registerBlockModel(BlockRegistry.JOTUNHEIM_PORTAL_CORE);
+            registerBlockModel(BlockRegistry.THERMAL_EVAPORATION_BLOCK);
         }
 
         private static void registerGctManaTierModels() {
