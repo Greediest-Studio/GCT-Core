@@ -149,6 +149,7 @@ dependencies {
     }
 
     compileOnly rfg.deobf("curse.maven:scalingguis-319656:5150678")
+    compileOnly rfg.deobf("curse.maven:lycanites-mobs-224770:5750564")
     compileOnly rfg.deobf("curse.maven:cyclic-239286:4075832")
     compileOnly rfg.deobf("curse.maven:aether-255308:6316434")
     compileOnly rfg.deobf("curse.maven:AstralSorcery-241721:3044416")

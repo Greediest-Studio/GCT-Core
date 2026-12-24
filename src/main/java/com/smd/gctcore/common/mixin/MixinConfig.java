@@ -253,6 +253,7 @@ public class MixinConfig implements ILateMixinLoader {
         addMixinCFG("mixins.gctcore.lycanitesmobs.json",
                 () -> modLoaded("lycanitesmobs")
                         && GCTMixinConfig.enableLycanitesLazyObjModels);
+        addModdedMixinCFG("mixins.gctcore.lycanitesmobs.spawn.json", "lycanitesmobs");
         addMixinCFG("mixins.gctcore.abyssalcraft.necro.json",
                 () -> modLoaded("abyssalcraft")
                         && GCTMixinConfig.enableAbyssalCraftNecroVerifyOptimization);
