@@ -1,0 +1,11 @@
+{
+  "required": true,
+  "minVersion": "0.8.5",
+  "package": "com.smd.gctcore.common.mixin.iceandfire.mob",
+  "refmap": "mixins.gctcore.refmap.json",
+  "compatibilityLevel": "JAVA_8",
+  "target": "@env(DEFAULT)",
+  "mixins": [
+    "MixinDragonMobClassification"
+  ]
+}
