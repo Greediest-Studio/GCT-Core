@@ -37,6 +37,9 @@ public class GCTCompatConfig {
     @Config.Name("Astral Sorcery")
     public static AstralSorceryIntegration astralSorceryIntegration = new AstralSorceryIntegration();
 
+    @Config.Name("Ice and Fire")
+    public static IceAndFireIntegration iceAndFireIntegration = new IceAndFireIntegration();
+
     @Config.Comment("Mekanism CE balance patches (laser / digital miner harvest limits)")
     @Config.Name("Mekanism Integration")
     public static MekanismIntegration mekanismIntegration = new MekanismIntegration();
@@ -48,6 +51,12 @@ public class GCTCompatConfig {
     @Config.Comment("Battle Towers natural-generation dimension filter; compatible with Battle Towers Fixes")
     @Config.Name("Battle Towers")
     public static BattleTowers battleTowers = new BattleTowers();
+
+    public static class IceAndFireIntegration {
+        @Config.Comment("GCT Stages stage required to right-click dragon corpses. Leave blank to disable the restriction.")
+        @Config.Name("Dragon Corpse Required Stage")
+        public String dragonCorpseRequiredStage = "";
+    }
 
     public static class BattleTowers {
         @Config.Comment({

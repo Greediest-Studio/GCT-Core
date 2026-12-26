@@ -25,6 +25,8 @@ public class MixinConfig implements ILateMixinLoader {
         addModdedMixinCFG("mixins.gctcore.cyclopstek.json", "cyclopstek");
         addMixinCFG("mixins.gctcore.cyclops_truce.json",
                 () -> modLoaded("cyclopstek") && modLoaded("iceandfire"));
+        addMixinCFG("mixins.gctcore.iceandfire.json",
+                () -> modLoaded("iceandfire") && modLoaded("gctstages"));
         addModdedMixinCFG("mixins.gctcore.additions.json", "additions");
         addModdedMixinCFG("mixins.gctcore.avaritia.json", "avaritia");
         addModdedMixinCFG("mixins.gctcore.spiceoflife.json", "spiceoflife");
