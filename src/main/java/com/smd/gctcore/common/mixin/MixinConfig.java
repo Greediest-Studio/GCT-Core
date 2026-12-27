@@ -139,8 +139,7 @@ public class MixinConfig implements ILateMixinLoader {
         }
         addMixinCFG("mixins.gctcore.twilightforest.json",
                 () -> modLoaded("twilightforest") && (modLoaded("gct_additions") || modLoaded("gctcore") || modLoaded("gct_mobs")));
-        addMixinCFG("mixins.gctcore.ftbquests.json",
-                () -> modLoaded("ftbquests") && modLoaded("retro_sophisticated_backpacks"));
+        addModdedMixinCFG("mixins.gctcore.ftbquests.json", "ftbquests");
         addModdedMixinCFG("mixins.gctcore.retrosophisticatedbackpacks.json", "retro_sophisticated_backpacks");
         addMixinCFG("mixins.gctcore.witherstorm.json",
                 () -> modLoaded("ftbquests") && modLoaded("witherstormmod") && modLoaded("gct_additions"));
