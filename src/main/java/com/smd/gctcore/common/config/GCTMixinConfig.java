@@ -386,6 +386,13 @@ public class GCTMixinConfig {
     @Config.RequiresMcRestart
     public static boolean enableAbyssalCraftNecroVerifyOptimization = true;
 
+    @Config.Comment({"修复 End Reborn 的末地矿石/晶簇生成级联区块加载问题",
+            "1) 为 OreGen.runLormyteGenerator 补齐 +8/+8 区块填充偏移，避免向未加载的 (cx-1)/(cz-1) 邻块越界",
+            "2) 为 WorldGenLormyte.generate 的方块检查增加 isBlockLoaded 守卫，彻底阻断未加载邻块级联生成"})
+    @Config.Name("Enable EndReborn Cascading Worldgen Fix")
+    @Config.RequiresMcRestart
+    public static boolean enableEndRebornCascadingFix = true;
+
     @Config.Comment({"是否启用伤害曲线检测器（Damage Trace）及其相关 Mixin 与物品",
             "仅用于伤害计算链路调试；默认关闭，避免在日常游玩时对全局 EventBus.post 与实体受伤流程产生额外性能开销或兼容问题"})
     @Config.Name("Enable Damage Trace")

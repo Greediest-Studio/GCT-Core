@@ -259,6 +259,9 @@ public class MixinConfig implements ILateMixinLoader {
         addMixinCFG("mixins.gctcore.abyssalcraft.necro.json",
                 () -> modLoaded("abyssalcraft")
                         && GCTMixinConfig.enableAbyssalCraftNecroVerifyOptimization);
+        addMixinCFG("mixins.gctcore.endreborn.json",
+                () -> modLoaded("endreborn")
+                        && GCTMixinConfig.enableEndRebornCascadingFix);
     }
 
     @Override
