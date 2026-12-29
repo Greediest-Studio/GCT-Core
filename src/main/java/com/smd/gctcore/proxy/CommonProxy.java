@@ -9,6 +9,7 @@ import com.smd.gctcore.common.integration.aether.AetherZephyrNameFix;
 import com.smd.gctcore.common.integration.WorldDimensionIntegrations;
 import com.smd.gctcore.common.integration.ThermalIntegrations;
 import com.smd.gctcore.common.integration.extendedcrafting.ExtendedCraftingAutomation;
+import com.smd.gctcore.common.integration.celestial.AdvancedCelestial;
 import com.smd.gctcore.common.integration.extendedcrafting.ExtendedCraftingGuiHandler;
 import com.smd.gctcore.common.integration.smeltery.AlloyControls;
 import com.smd.gctcore.common.integration.astralsorcery.RadiantQuartzLiquefaction;
@@ -55,6 +56,7 @@ public class CommonProxy {
         JotunheimWoodBlocks.init();
         YmirBlocks.init();
         ExtendedCraftingAutomation.init();
+        AdvancedCelestial.init();
         NilfheimBiomes.init();
         JotunheimBiomes.init();
         // Mekanism upgrade types must exist before upgrade items are constructed
@@ -84,7 +86,7 @@ public class CommonProxy {
         if (AlloyControls.enabled()) {
             MinecraftForge.EVENT_BUS.register(new AlloyControls());
         }
-        if (AlloyControls.enabled() || ExtendedCraftingAutomation.enabled()) {
+        if (AlloyControls.enabled() || ExtendedCraftingAutomation.enabled() || AdvancedCelestial.enabled()) {
             NetworkRegistry.INSTANCE.registerGuiHandler(gctcore.INSTANCE, new ExtendedCraftingGuiHandler());
         }
         MinecraftForge.EVENT_BUS.register(new PotionsItemRegistry());

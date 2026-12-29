@@ -10,6 +10,7 @@ public class SoundRegistry {
 
     public static final SoundEvent BIRD = new SoundEvent(new ResourceLocation(Tags.MOD_ID, "bird"))
             .setRegistryName(Tags.MOD_ID, "bird");
+    public static final SoundEvent CELESTIAL_SEASON_CHANGE = sound("celestial_season_change");
     public static final SoundEvent CLOUD_GIANT_PRIEST_AMBIENT = sound("cloud_giant_priest_ambient");
     public static final SoundEvent CLOUD_GIANT_PRIEST_BLOCKED = sound("cloud_giant_priest_blocked");
     public static final SoundEvent CLOUD_GIANT_PRIEST_LIGHTNING = sound("cloud_giant_priest_lightning");
@@ -58,6 +59,7 @@ public class SoundRegistry {
     public void registerSounds(RegistryEvent.Register<SoundEvent> event) {
         event.getRegistry().registerAll(
                 BIRD,
+                CELESTIAL_SEASON_CHANGE,
                 CLOUD_GIANT_PRIEST_AMBIENT,
                 CLOUD_GIANT_PRIEST_BLOCKED,
                 CLOUD_GIANT_PRIEST_LIGHTNING,

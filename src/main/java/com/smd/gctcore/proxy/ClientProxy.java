@@ -31,6 +31,9 @@ import com.smd.gctcore.common.tile.botania.TileGctManaSpreader;
 import com.smd.gctcore.misc.BlockRegistry;
 import com.smd.gctcore.misc.ItemRegistry;
 import com.smd.gctcore.client.integration.astralsorcery.AstralSorceryClientModels;
+import com.smd.gctcore.client.integration.celestial.RenderAdvancedCelestial;
+import com.smd.gctcore.common.integration.celestial.AdvancedCelestial;
+import com.smd.gctcore.common.integration.celestial.TileAdvancedCelestial;
 import com.smd.gctcore.client.integration.ThermalClientIntegrations;
 import com.smd.gctcore.misc.Mods;
 import net.minecraft.block.Block;
@@ -81,6 +84,9 @@ public class ClientProxy extends CommonProxy {
         ClientRegistry.bindTileEntitySpecialRenderer(NilfheimPortalTileEntity.class, new RenderNilfheimPortal());
         ClientRegistry.bindTileEntitySpecialRenderer(JotunheimPortalTileEntity.class, new RenderJotunheimPortal());
         ClientRegistry.bindTileEntitySpecialRenderer(TileGctManaPylon.class, new RenderGctManaPylon());
+        if (AdvancedCelestial.enabled()) {
+            ClientRegistry.bindTileEntitySpecialRenderer(TileAdvancedCelestial.class, new RenderAdvancedCelestial());
+        }
         if (com.smd.gctcore.misc.Mods.BOT.isLoading()) {
             ClientRegistry.bindTileEntitySpecialRenderer(TileGctManaPool.class, new RenderTilePool());
             ClientRegistry.bindTileEntitySpecialRenderer(TileGctManaSpreader.class, new RenderGctManaSpreader());
@@ -193,6 +199,7 @@ public class ClientProxy extends CommonProxy {
                 registerItemModel(ItemRegistry.MINER_RANGE_UPGRADE);
             }
             registerBlockModel(BlockRegistry.RADIANT_RESONATOR);
+            if (AdvancedCelestial.enabled()) registerBlockModel(AdvancedCelestial.block());
             registerBlockModel(BlockRegistry.RAW_QUARTZ_CLUSTER);
             registerBlockModel(BlockRegistry.STORAGE_RAW_QUARTZ);
             registerBlockModel(BlockRegistry.STORAGE_SHAPED_QUARTZ);

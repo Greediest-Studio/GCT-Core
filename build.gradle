@@ -214,6 +214,7 @@ dependencies {
     implementation rfg.deobf("curse.maven:bloodmagic-224791:2822288")
     implementation rfg.deobf("curse.maven:CodeChickenLib-242818:2779848")
     implementation rfg.deobf("curse.maven:draconic-evolution-223565:3431261")
+    compileOnly rfg.deobf("curse.maven:serene-seasons-291874:2799213")
     implementation rfg.deobf("curse.maven:brandons-core-231382:3408276")
     implementation rfg.deobf("curse.maven:ae2-extended-life-570458:6302098")
     implementation rfg.deobf("curse.maven:mmce-817377:6945422")

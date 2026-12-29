@@ -3,6 +3,10 @@ package com.smd.gctcore.common.integration.extendedcrafting;
 import com.smd.gctcore.client.extendedcrafting.GuiExtendedMolecularAssembler;
 import com.smd.gctcore.client.extendedcrafting.GuiExtendedInterface;
 import com.smd.gctcore.client.extendedcrafting.GuiExtendedPatternTerminal;
+import com.smd.gctcore.client.integration.celestial.GuiAdvancedCelestial;
+import com.smd.gctcore.common.integration.celestial.AdvancedCelestial;
+import com.smd.gctcore.common.integration.celestial.TileAdvancedCelestial;
+import com.brandon3055.draconicevolution.inventory.ContainerDummy;
 import com.smd.gctcore.common.integration.smeltery.AlloyControls;
 import com.smd.gctcore.common.integration.smeltery.TileAlloyBlocker;
 import net.minecraft.entity.player.EntityPlayer;
@@ -23,6 +27,16 @@ public final class ExtendedCraftingGuiHandler implements IGuiHandler {
     @Override
     public Object getServerGuiElement(int id, EntityPlayer player, World world, int x, int y, int z) {
         TileEntity tile = world.getTileEntity(new BlockPos(x, y, z));
+        if (id == AdvancedCelestial.GUI_ID && AdvancedCelestial.enabled() && tile instanceof TileAdvancedCelestial) {
+            TileAdvancedCelestial machine = (TileAdvancedCelestial) tile;
+            if (!machine.canUse(player)) return null;
+            return new ContainerDummy(machine, player, 10, 120) {
+                @Override
+                public boolean canInteractWith(EntityPlayer playerIn) {
+                    return machine.canUse(playerIn);
+                }
+            };
+        }
         if (id == AlloyControls.GUI_ID && AlloyControls.enabled() && tile instanceof TileAlloyBlocker) {
             return ((TileAlloyBlocker) tile).createContainer(player.inventory, world, tile.getPos());
         }
@@ -40,6 +54,11 @@ public final class ExtendedCraftingGuiHandler implements IGuiHandler {
 
     @Override
     public Object getClientGuiElement(int id, EntityPlayer player, World world, int x, int y, int z) {
+        if (id == AdvancedCelestial.GUI_ID && AdvancedCelestial.enabled()) {
+            TileEntity tile = world.getTileEntity(new BlockPos(x, y, z));
+            return tile instanceof TileAdvancedCelestial
+                    ? new GuiAdvancedCelestial(player, (TileAdvancedCelestial) tile) : null;
+        }
         if (id == AlloyControls.GUI_ID && AlloyControls.enabled()) {
             BlockPos pos = new BlockPos(x, y, z);
             TileEntity tile = world.getTileEntity(pos);

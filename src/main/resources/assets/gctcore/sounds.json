@@ -1,4 +1,7 @@
 {
+  "celestial_season_change": {
+    "sounds": ["gctcore:celestial_season_change"]
+  },
   "bird": {
     "sounds": [
       "gctcore:bird"

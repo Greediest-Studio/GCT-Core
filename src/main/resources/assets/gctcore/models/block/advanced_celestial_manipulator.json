@@ -1,0 +1,7 @@
+{
+  "parent": "draconicevolution:block/celestial_manipulator",
+  "textures": {
+    "particle": "gctcore:blocks/advanced_celestial_manipulator",
+    "0": "gctcore:blocks/advanced_celestial_manipulator"
+  }
+}
